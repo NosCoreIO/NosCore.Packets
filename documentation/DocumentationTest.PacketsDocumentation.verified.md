@@ -349,6 +349,7 @@
 
 ### Exchanges
 - [exc_close](../src/NosCore.Packets/ServerPackets/Exchanges/ExcClosePacket.cs) *InGame*
+- [gbex](../src/NosCore.Packets/ServerPackets/Exchanges/GbexPacket.cs) *InTrade | InGame*
 - [exc_list](../src/NosCore.Packets/ServerPackets/Exchanges/ServerExcListPacket.cs) *InGame*
 
 ### Families
@@ -604,6 +605,7 @@
 - [twk](../src/NosCore.Packets/ServerPackets/UI/TwkPacket.cs) *InGame*
 - [umi](../src/NosCore.Packets/ServerPackets/UI/UmiPacket.cs) *InGame*
 - [umi_sub_packet](../src/NosCore.Packets/ServerPackets/UI/UmiSubPacket.cs) *InGame*
+- [wopen](../src/NosCore.Packets/ServerPackets/UI/WopenExtendedPacket.cs) *InGame*
 - [wopen](../src/NosCore.Packets/ServerPackets/UI/WopenPacket.cs) *InGame*
 - [zzim](../src/NosCore.Packets/ServerPackets/UI/ZzimPacket.cs) *InGame*
 

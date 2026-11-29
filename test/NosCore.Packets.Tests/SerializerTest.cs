@@ -678,7 +678,7 @@ namespace NosCore.Packets.Tests
 
             var packet = Serializer.Serialize(dlgTest);
             Assert.AreEqual(
-                "dlg #fins^1^1 #fins^2^1 question",
+                "dlg #fins^-1^1 #fins^-99^1 question",
                 packet);
         }
 

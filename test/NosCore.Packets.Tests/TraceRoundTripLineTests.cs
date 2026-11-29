@@ -66,12 +66,47 @@ namespace NosCore.Packets.Tests
         [DataRow("sayitemt 1 1000001 17 1 -8910 PlayerA {%s} e_info 4 -8910 0 -1 0 0 0 2")]
         [DataRow("sayitemt 1 1000001 17 1 575 PlayerA {%s} e_info 9 575 74 7 500 7 1.11.7 1.23.7 2.28.8 2.26.7 3.12.14 3.29.12 4.30.8")]
         [DataRow("exc_list 1 1000001 0 0 0.0.152.0.0.0.0 1.0.74.0.0.0.0 2.0.115.-1.0.0.0 8.2.2003.20.0 9.2.2010.30.0")]
+        [DataRow("dlgi2 #fins^-1^1000002 #fins^-99^1000002 243 1 PlayerB")]
+        [DataRow("wopen  9 0 0 0")]
+        [DataRow("wopen  27 0 0 0")]
+        [DataRow("wopen  28 9 1361 0")]
+        [DataRow("wopen 32 1 142")]
+        [DataRow("m_list 2 1002 1003 1004 1006 1007 1009 1010 180 181 2127 2178 1242 1243 1244 2504 2505 5849 1014 -100")]
+        [DataRow("m_list 3 10 1011 40 2029 20 2097 20 2193 3 2195 3 0")]
+        [DataRow("gbex  0 4397795 6 168000")]
         public void ATracedLineReadsBackUnchanged(string line)
         {
             var packet = ClientSide.Deserialize(line);
 
             Assert.IsNotInstanceOfType<UnresolvedPacket>(packet);
             Assert.AreEqual(line, Serializer.Serialize(packet));
+        }
+
+        [TestMethod]
+        public void AFriendRequestAnswersMinusOneToAcceptAndMinusNinetyNineToRefuse()
+        {
+            var question = (Dlgi2Packet)ClientSide.Deserialize("dlgi2 #fins^-1^1000002 #fins^-99^1000002 243 1 PlayerB");
+
+            Assert.AreEqual(FinsPacketType.Accepted, ((NosCore.Packets.ClientPackets.Relations.FinsPacket)question.YesPacket!).Type);
+            Assert.AreEqual(FinsPacketType.Rejected, ((NosCore.Packets.ClientPackets.Relations.FinsPacket)question.NoPacket!).Type);
+        }
+
+        [TestMethod]
+        public void AWopenLineWithAnEmptyFirstFieldCarriesTheWindowSecond()
+        {
+            var production = (WopenExtendedPacket)ClientSide.Deserialize("wopen  27 0 0 0");
+            var bazaar = (WopenPacket)ClientSide.Deserialize("wopen 32 1 142");
+
+            Assert.AreEqual(WindowType.Production, production.Type);
+            Assert.AreEqual(WindowType.NosBazaar, bazaar.Type);
+        }
+
+        [TestMethod]
+        public void AGbexLineCarriesThePlayersGold()
+        {
+            var gbex = (NosCore.Packets.ServerPackets.Exchanges.GbexPacket)ClientSide.Deserialize("gbex  0 4397795 6 168000");
+
+            Assert.AreEqual(4397795L, gbex.Gold);
         }
 
         [TestMethod]
