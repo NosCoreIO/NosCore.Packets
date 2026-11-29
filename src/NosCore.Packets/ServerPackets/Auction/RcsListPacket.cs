@@ -17,7 +17,11 @@ namespace NosCore.Packets.ServerPackets.Auction
         [PacketIndex(0)]
         public int PageNumber { get; set; }
 
-        [PacketListIndex(1, SpecialSeparator = "|")]
+        // The client reads this as the status filter the list answers and skips it before the rows.
+        [PacketIndex(1)]
+        public BazaarStatusType Filter { get; set; }
+
+        [PacketListIndex(2, SpecialSeparator = "|")]
         public List<RcsListElementPacket?>? Items { get; set; }
         public class RcsListElementPacket : PacketBase
         {
