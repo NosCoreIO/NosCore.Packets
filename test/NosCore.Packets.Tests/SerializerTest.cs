@@ -1301,7 +1301,7 @@ namespace NosCore.Packets.Tests
         [TestMethod]
         public void SerializeEsfPacketMatchesTrace()
         {
-            Assert.AreEqual("esf 4", Serializer.Serialize(new EsfPacket { Value = 4 }));
+            Assert.AreEqual("esf 4", Serializer.Serialize(new EsfPacket { Event = EsfEventType.AsgobasInstantCombat }));
         }
 
         [TestMethod]
