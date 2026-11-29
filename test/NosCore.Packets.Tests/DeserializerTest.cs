@@ -349,7 +349,7 @@ namespace NosCore.Packets.Tests
         public void DeserializeSpecialPacket()
         {
             var packet = (FinsPacket)Deserializer.Deserialize(
-                "#fins^1^2"
+                "#fins^-1^2"
             );
             Assert.AreEqual(FinsPacketType.Accepted, packet.Type);
             Assert.AreEqual(2, packet.CharacterId);
@@ -359,7 +359,7 @@ namespace NosCore.Packets.Tests
         public void DeserializeSpecialPacketAndKeepaliveId()
         {
             var packet = (FinsPacket)Deserializer.Deserialize(
-                "123 #fins^1^2"
+                "123 #fins^-1^2"
             );
             Assert.AreEqual(FinsPacketType.Accepted, packet.Type);
             Assert.AreEqual(2, packet.CharacterId);
@@ -409,7 +409,7 @@ namespace NosCore.Packets.Tests
         public void DeserializeInjectedSpecialPacket()
         {
             var packet = (DlgPacket)Deserializer.Deserialize(
-                "dlg #fins^1^2 #fins^2^2 test"
+                "dlg #fins^-1^2 #fins^-99^2 test"
             );
             Assert.AreEqual(FinsPacketType.Accepted, ((FinsPacket)packet.YesPacket!).Type);
             Assert.AreEqual(2, ((FinsPacket)packet.YesPacket!).CharacterId);

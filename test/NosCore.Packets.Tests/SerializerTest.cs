@@ -678,7 +678,7 @@ namespace NosCore.Packets.Tests
 
             var packet = Serializer.Serialize(dlgTest);
             Assert.AreEqual(
-                "dlg #fins^1^1 #fins^2^1 question",
+                "dlg #fins^-1^1 #fins^-99^1 question",
                 packet);
         }
 
@@ -1289,7 +1289,7 @@ namespace NosCore.Packets.Tests
         [TestMethod]
         public void SerializeFtptPacketMatchesTrace()
         {
-            Assert.AreEqual("ftpt -1", Serializer.Serialize(new FtptPacket { LeaderId = null }));
+            Assert.AreEqual("ftpt -1", Serializer.Serialize(new FtptPacket { Type = -1 }));
         }
 
         [TestMethod]

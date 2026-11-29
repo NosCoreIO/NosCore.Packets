@@ -9,11 +9,9 @@ using NosCore.Packets.Enumerations;
 
 namespace NosCore.Packets.ServerPackets.Inventory
 {
-    // e_info subtype 10 — response the server emits when a client sends
-    // req_info 5 (NPC monster) or req_info 6 (mate). OpenNos builds the
-    // same 26-field layout from NpcMonster.GenerateEInfo / Mate.GenerateEInfo,
-    // so we share a single packet class. Field order and types match the
-    // OpenNos format string verbatim — reordering will break the client tooltip.
+    // e_info subtype 10, the answer to req_info 5 (a monster) or req_info 6 (a pet or a partner). Field order
+    // matters: the client reads the tooltip by position. A pet's line ends with two more fields after its name
+    // ("... -1 PetA 0 0").
     [PacketHeader("e_info", Scope.InGame, AllowDuplicateHeader = true)]
     public class EInfoNpcMonsterPacket : PacketBase
     {
@@ -94,5 +92,11 @@ namespace NosCore.Packets.ServerPackets.Inventory
 
         [PacketIndex(25, EscapeSpaces = true)]
         public string? Name { get; set; }
+
+        [PacketIndex(26, IsOptional = true)]
+        public int? Unknown2 { get; set; }
+
+        [PacketIndex(27, IsOptional = true)]
+        public int? Unknown3 { get; set; }
     }
 }
