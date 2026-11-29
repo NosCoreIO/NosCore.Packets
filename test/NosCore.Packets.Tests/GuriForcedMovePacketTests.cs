@@ -30,7 +30,7 @@ namespace NosCore.Packets.Tests
                 VisualId = 9836127,
                 X = 13,
                 Y = 169,
-                Unknown9 = 1,
+                IsPlayer = true,
             }));
         }
 

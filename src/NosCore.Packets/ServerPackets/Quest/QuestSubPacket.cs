@@ -30,7 +30,7 @@ namespace NosCore.Packets.ServerPackets.Quest
         public short Objective1Required { get; set; }
 
         [PacketIndex(6)]
-        public byte Status { get; set; }
+        public bool ObjectivesCompleted { get; set; }
 
         [PacketIndex(7)]
         public short Objective2Current { get; set; }

@@ -43,8 +43,7 @@ namespace NosCore.Packets.ServerPackets.Entities
         [PacketIndex(8)]
         public short? Unknown8 { get; set; }
 
-        // 1 when a player moves, 0 when a monster does.
         [PacketIndex(9)]
-        public byte Unknown9 { get; set; }
+        public bool IsPlayer { get; set; }
     }
 }
