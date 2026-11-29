@@ -27,5 +27,8 @@ namespace NosCore.Packets.ServerPackets.Bazaar
         public short Taxes { get; set; }
         [PacketIndex(5)]
         public long Total { get; set; }
+        // The item sold, as in "rc_scalc 1 80998 10 10 0 809980 1429" for a listing of item 1429.
+        [PacketIndex(6, IsOptional = true)]
+        public short? ItemVNum { get; set; }
     }
 }

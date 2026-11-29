@@ -472,6 +472,7 @@
 - [cond](../src/NosCore.Packets/ServerPackets/Player/CondPacket.cs) *InGame*
 - [dance](../src/NosCore.Packets/ServerPackets/Player/DancePacket.cs) *InGame*
 - [eff](../src/NosCore.Packets/ServerPackets/Player/EffectPacket.cs) *InGame*
+- [eff_s](../src/NosCore.Packets/ServerPackets/Player/EffSPacket.cs) *InGame*
 - [fd](../src/NosCore.Packets/ServerPackets/Player/FdPacket.cs) *InGame*
 - [fish](../src/NosCore.Packets/ServerPackets/Player/FishPacket.cs) *InGame*
 - [food](../src/NosCore.Packets/ServerPackets/Player/FoodPacket.cs) *InGame*
@@ -484,6 +485,7 @@
 - [rsfi](../src/NosCore.Packets/ServerPackets/Player/RsfiPacket.cs) *InGame*
 - [sc](../src/NosCore.Packets/ServerPackets/Player/ScPacket.cs) *InGame*
 - [scr](../src/NosCore.Packets/ServerPackets/Player/ScrPacket.cs) *InGame*
+- [compl](../src/NosCore.Packets/ServerPackets/Player/ServerComplPacket.cs) *InGame*
 - [ski](../src/NosCore.Packets/ServerPackets/Player/SkiPacket.cs) *InGame*
 - [s_mode](../src/NosCore.Packets/ServerPackets/Player/SModePacket.cs) *InGame*
 - [stat](../src/NosCore.Packets/ServerPackets/Player/StatPacket.cs) *InGame*
@@ -510,6 +512,7 @@
 - [qsti](../src/NosCore.Packets/ServerPackets/Quest/QstiPacket.cs) *InGame*
 - [qstlist](../src/NosCore.Packets/ServerPackets/Quest/QstlistPacket.cs) *InGame*
 - [script](../src/NosCore.Packets/ServerPackets/Quest/ScriptPacket.cs) *InGame*
+- [qt](../src/NosCore.Packets/ServerPackets/Quest/ServerQtPacket.cs) *InGame*
 - [sqst](../src/NosCore.Packets/ServerPackets/Quest/SqstPacket.cs) *InGame*
 - [targetoff](../src/NosCore.Packets/ServerPackets/Quest/TargetOffPacket.cs) *InGame*
 - [target](../src/NosCore.Packets/ServerPackets/Quest/TargetPacket.cs) *InGame*
@@ -600,6 +603,7 @@
 - [ta_close](../src/NosCore.Packets/ServerPackets/UI/TeamArenaClosePacket.cs) *InGame*
 - [twk](../src/NosCore.Packets/ServerPackets/UI/TwkPacket.cs) *InGame*
 - [umi](../src/NosCore.Packets/ServerPackets/UI/UmiPacket.cs) *InGame*
+- [umi_sub_packet](../src/NosCore.Packets/ServerPackets/UI/UmiSubPacket.cs) *InGame*
 - [wopen](../src/NosCore.Packets/ServerPackets/UI/WopenPacket.cs) *InGame*
 - [zzim](../src/NosCore.Packets/ServerPackets/UI/ZzimPacket.cs) *InGame*
 

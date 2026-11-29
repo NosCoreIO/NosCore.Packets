@@ -1299,7 +1299,7 @@ namespace NosCore.Packets.Tests
         [TestMethod]
         public void SerializeFtptPacketMatchesTrace()
         {
-            Assert.AreEqual("ftpt -1", Serializer.Serialize(new FtptPacket { LeaderId = null }));
+            Assert.AreEqual("ftpt -1", Serializer.Serialize(new FtptPacket { Type = -1 }));
         }
 
         [TestMethod]

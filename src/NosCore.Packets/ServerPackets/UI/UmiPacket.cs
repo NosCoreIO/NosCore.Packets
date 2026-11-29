@@ -6,16 +6,16 @@
 
 using NosCore.Packets.Attributes;
 using NosCore.Packets.Enumerations;
+using System.Collections.Generic;
 
 namespace NosCore.Packets.ServerPackets.UI
 {
+    // One vnum.time pair per item, as in "umi 5061.157 5675.-1": the first one's time counts down from one
+    // line to the next, the other's stays -1.
     [PacketHeader("umi", Scope.InGame)]
     public class UmiPacket : PacketBase
     {
-        [PacketIndex(0)]
-        public short ItemVNum { get; set; }
-
-        [PacketIndex(1)]
-        public int Time { get; set; }
+        [PacketListIndex(0)]
+        public List<UmiSubPacket?>? Items { get; set; }
     }
 }

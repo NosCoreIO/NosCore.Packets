@@ -28,5 +28,13 @@ namespace NosCore.Packets.ServerPackets.Exchanges
         [PacketIndex(4, IsOptional = true)]
         [Range(0, byte.MaxValue)]
         public byte Upgrade { get; set; }
+
+        // An equipment item carries two more fields than a stack ("0.0.152.0.0.0.0" against "8.2.2003.20.0"),
+        // 0 on every traced line.
+        [PacketIndex(5, IsOptional = true)]
+        public byte? Unknown { get; set; }
+
+        [PacketIndex(6, IsOptional = true)]
+        public byte? Unknown2 { get; set; }
     }
 }

@@ -17,7 +17,8 @@ namespace NosCore.Packets.ServerPackets.UI
         [PacketIndex(0)]
         public MessageType Type { get; set; }
 
-        [PacketIndex(1)]
+        // Traces also hold a bare "msg 0", with no text at all.
+        [PacketIndex(1, IsOptional = true)]
         public string? Message { get; set; }
     }
 }
