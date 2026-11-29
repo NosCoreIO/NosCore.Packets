@@ -90,5 +90,33 @@ namespace NosCore.Packets.Tests
 
             Assert.AreEqual("hcscore 46.2.Alice.0.57856.57 4.2.Bob.0.780.0", wire);
         }
+
+        [TestMethod]
+        public void ARankedPlayerNeitherTransformedNorRidingIsWrittenWithMinusOne()
+        {
+            var wire = Serializer.Serialize(new HcscorePacket
+            {
+                Ranking = new List<HcscoreSubPacket?>
+                {
+                    new()
+                    {
+                        Morph = null, Class = CharacterClassType.Archer, Name = "Alice", Gender = GenderType.Male,
+                        Score = 780, DamagePercent = 0
+                    },
+                },
+            });
+
+            Assert.AreEqual("hcscore -1.2.Alice.0.780.0", wire);
+        }
+
+        [TestMethod]
+        public void AMinusOneMorphReadsBackAsNull()
+        {
+            var deserializer = new Deserializer(new[] { typeof(HcscorePacket), typeof(HcscoreSubPacket) });
+            var packet = (HcscorePacket)deserializer.Deserialize("hcscore -1.2.Alice.0.780.0 46.2.Bob.0.57856.57");
+
+            Assert.IsNull(packet.Ranking?[0]?.Morph);
+            Assert.AreEqual((short?)46, packet.Ranking?[1]?.Morph);
+        }
     }
 }

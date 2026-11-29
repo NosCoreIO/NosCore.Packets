@@ -12,6 +12,9 @@ namespace NosCore.Packets.ServerPackets.Portals
     [PacketHeader("gp", Scope.InGame)]
     public class GpPacket : PacketBase
     {
+        // The destination a time-space room's way-out portal carries: a map the client does not have.
+        public const short WayOutMapId = 4998;
+
         [PacketIndex(0)]
         public short SourceX { get; set; }
 

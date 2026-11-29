@@ -56,7 +56,8 @@ namespace NosCore.Packets.ServerPackets.Player
         public short Compliment { get; set; }
 
         [PacketIndex(14)]
-        public short Morph { get; set; }
+        // Costume scroll morphs are 1000000 + the costume vnum, past a short.
+        public int Morph { get; set; }
 
         [PacketIndex(15)]
         public bool Invisible { get; set; }

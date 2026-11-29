@@ -53,6 +53,8 @@ namespace NosCore.Packets.Enumerations
         StoreMountInPearl = 208,
         StoreFairyInPearl = 209,
         UseBoxItem = 300,
+        // The same "how many to open?" window as UseBoxItem, opened from its second opener.
+        UseBoxItemStack = 301,
         Title = 306,
         CollectItem = 400,
         IceBreaker = 501,
