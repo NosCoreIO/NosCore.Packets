@@ -9,9 +9,9 @@ using NosCore.Packets.Enumerations;
 
 namespace NosCore.Packets.ServerPackets.Exchanges
 {
-    // Sent with exc_list when a trade window opens: "gbex  0 4397795 6 168000" (official EU trace,
-    // 2026-11-29, 11 lines). The third field is the player's gold (it equals the gold line just before);
-    // the others never changed (0, 6, 168000) and are not named.
+    // Sent with exc_list when a trade window opens, as "gbex  0 4397795 6 168000" in the official EU trace
+    // of 2026-11-29 (11 lines). The third field is the player's gold, the same value as the gold line just
+    // before it. The others never changed and are not named.
     [PacketHeader("gbex", Scope.InGame | Scope.InTrade)]
     public class GbexPacket : PacketBase
     {
