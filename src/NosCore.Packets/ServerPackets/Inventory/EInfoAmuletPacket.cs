@@ -9,7 +9,7 @@ using NosCore.Packets.Enumerations;
 
 namespace NosCore.Packets.ServerPackets.Inventory
 {
-    // Answer to eqinfo for an amulet.
+    // Answer to eqinfo for an amulet or a mini pet.
     [PacketHeader("e_info", Scope.InGame, AllowDuplicateHeader = true)]
     public class EInfoAmuletPacket : PacketBase
     {
@@ -34,9 +34,16 @@ namespace NosCore.Packets.ServerPackets.Inventory
         [PacketIndex(2)]
         public byte LevelMinimum { get; set; }
 
-        // In tenths of a second.
+        // In tenths of a second for an amulet.
         [PacketIndex(3)]
         public long RemainingTime { get; set; }
+
+        // A mini pet's window reads the same field as hours.
+        public long RemainingHours
+        {
+            get => RemainingTime;
+            set => RemainingTime = value;
+        }
 
         [PacketIndex(4)]
         public byte Unknown { get; set; }
