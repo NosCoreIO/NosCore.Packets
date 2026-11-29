@@ -12,5 +12,7 @@ namespace NosCore.Packets.ServerPackets.CharacterSelectionScreen
     [PacketHeader("clist_end", Scope.InGame | Scope.OnCharacterScreen)]
     public class ClistEndPacket : PacketBase
     {
+        [PacketIndex(0, IsOptional = true)]
+        public byte? Unknown { get; set; }
     }
 }
