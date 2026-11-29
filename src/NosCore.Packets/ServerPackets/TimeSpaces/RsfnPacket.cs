@@ -19,6 +19,6 @@ namespace NosCore.Packets.ServerPackets.TimeSpaces
         public int MapIndexY { get; set; }
 
         [PacketIndex(2)]
-        public int Status { get; set; }
+        public bool IsUnvisited { get; set; }
     }
 }

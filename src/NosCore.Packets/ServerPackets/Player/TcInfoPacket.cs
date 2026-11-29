@@ -53,7 +53,7 @@ namespace NosCore.Packets.ServerPackets.Player
         public DignityType DignityIco { get; set; }
 
         [PacketIndex(10)]
-        public int HaveWeapon { get; set; }
+        public bool HaveWeapon { get; set; }
 
         [PacketIndex(11)]
         public long WeaponRare { get; set; }
@@ -62,7 +62,7 @@ namespace NosCore.Packets.ServerPackets.Player
         public long WeaponUpgrade { get; set; }
 
         [PacketIndex(13)]
-        public int HaveSecondary { get; set; }
+        public bool HaveSecondary { get; set; }
 
         [PacketIndex(14)]
         public long SecondaryRare { get; set; }
@@ -71,7 +71,7 @@ namespace NosCore.Packets.ServerPackets.Player
         public long SecondaryUpgrade { get; set; }
 
         [PacketIndex(16)]
-        public int HaveArmor { get; set; }
+        public bool HaveArmor { get; set; }
 
         [PacketIndex(17)]
         public long ArmorRare { get; set; }
