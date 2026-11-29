@@ -19,7 +19,7 @@ namespace NosCore.Packets.ServerPackets.Miniland
         public long MinilandPoint { get; set; }
 
         [PacketIndex(2)]
-        public byte Unknown2 { get; set; }
+        public byte Unknown2 { get; set; } = 100;
 
         [PacketIndex(3)]
         public int DailyVisitCount { get; set; }
@@ -28,7 +28,7 @@ namespace NosCore.Packets.ServerPackets.Miniland
         public int VisitCount { get; set; }
 
         [PacketIndex(5)]
-        public byte Unknown3 { get; set; }
+        public byte Unknown3 { get; set; } = 10;
 
         [PacketIndex(6)]
         public MinilandState MinilandState { get; set; }

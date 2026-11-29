@@ -478,7 +478,7 @@ namespace NosCore.Packets.Tests
             };
 
             var packet = Serializer.Serialize(testPacket);
-            Assert.AreEqual("mlobjlst 0.0.0.0.0.0.0.0.0.0 0.0.0.0.0.0.0.0.0.0", packet);
+            Assert.AreEqual("mlobjlst 0.0.0.0.0.0.0.100.0.0 0.0.0.0.0.0.0.100.0.0", packet);
         }
 
         [TestMethod]

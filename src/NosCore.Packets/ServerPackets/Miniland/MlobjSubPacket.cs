@@ -23,10 +23,11 @@ namespace NosCore.Packets.ServerPackets.Miniland
         public byte Height { get; set; }
 
         [PacketIndex(4)]
-        public byte Unknown { get; set; }
-
-        [PacketIndex(5)]
         public int DurabilityPoint { get; set; }
+
+        // The same miniland-wide value mlinfo and mlpt carry; mlobj overwrites it on the client.
+        [PacketIndex(5)]
+        public byte Unknown { get; set; } = 100;
 
         [PacketIndex(6)]
         public bool Unknown2 { get; set; }
