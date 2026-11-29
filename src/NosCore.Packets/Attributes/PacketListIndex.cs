@@ -20,5 +20,8 @@ namespace NosCore.Packets.Attributes
 
         // A list whose items are all absent ends with its separator ("-1.-1.-1.").
         public bool TrailingSeparatorWhenAllAbsent { get; set; }
+
+        // An empty list is written as "-1" rather than left blank.
+        public bool MinusOneWhenEmpty { get; set; }
     }
 }

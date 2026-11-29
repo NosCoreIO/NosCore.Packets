@@ -41,7 +41,23 @@ namespace NosCore.Packets.ServerPackets.Login
         public int SessionId { get; set; }
 
 
-        [PacketListIndex(6)]
+        [PacketListIndex(6, IsOptional = true)]
         public List<NsTeStSubPacket?>? SubPacket { get; set; }
+
+        // The client reads servers until this entry.
+        [PacketListIndex(7)]
+        public List<NsTeStSubPacket> EndOfServerList =>
+        [
+            new()
+            {
+                Host = "-1",
+                WorldCount = 10000,
+                WorldId = 10000,
+                Name = EndOfServerListCode.ToString(System.Globalization.CultureInfo.InvariantCulture)
+            }
+        ];
+
+        // The last field of the closing entry: 4 when the account signed in through the launcher API, 1 otherwise.
+        public int EndOfServerListCode { get; set; } = 1;
     }
 }

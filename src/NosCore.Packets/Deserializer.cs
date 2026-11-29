@@ -738,6 +738,13 @@ namespace NosCore.Packets
             var length = packetIndexAttribute is PacketListIndexAttribute listIndex ? listIndex.Length : 0;
             var untilLastToken = false;
             var lastToken = matches.Length;
+            if (packetIndexAttribute is PacketListIndexAttribute { MinusOneWhenEmpty: true }
+                && currentIndex < matches.Length && matches[currentIndex] == "-1")
+            {
+                currentIndex++;
+                return field.FillList(Array.Empty<object?>());
+            }
+
             string[]? splited = null;
 
             if (length < 0)
@@ -784,8 +791,9 @@ namespace NosCore.Packets
                 {
                     // A list followed by other fields runs while its items look like this sub-packet, or are
                     // the "-1" of an empty entry.
+                    // It leaves the required fields after it their tokens.
                     var end = currentIndex;
-                    while (end < matches.Length
+                    while (end < matches.Length - reserved
                         && (matches[end] == "-1" || field.ElementLayout.IsJoined(matches[end], listSeparator)))
                     {
                         end++;
