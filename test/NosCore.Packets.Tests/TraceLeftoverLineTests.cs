@@ -42,6 +42,8 @@ namespace NosCore.Packets.Tests
 
         [TestMethod]
         [DataRow(Maze)]
+        [DataRow("clist_end")]
+        [DataRow("clist_end 0")]
         [DataRow("clist 0 Anonymous 0 1 0 9 0 0 1 0 -1.12.1.8.-1.-1.-1.-1.-1.-1.-1 1  1 1 -1.-1.-1.-1.-1.-1.-1.-1.-1.-1.-1.-1.-1.-1.-1.-1.-1.-1.-1.-1.-1.-1.-1.-1.-1.-1. 0 0")]
         [DataRow("clist 0 Anonymous 0 1 0 9 0 0 12 0 203.14.3.8.-1.-1.-1.-1.-1.-1.-1 13  1 1 0.333.0.9.-1.-1.-1.-1.-1.-1.-1.-1.-1.-1.-1.-1.-1.-1.-1.-1.-1.-1.-1.-1.-1.-1 0 0")]
         [DataRow("sayitemt 1 1000001 17 1 8813 Anonymous WTS|{%s} " + RunedSword)]
@@ -67,6 +69,15 @@ namespace NosCore.Packets.Tests
 
             Assert.IsNotInstanceOfType<UnresolvedPacket>(packet);
             Assert.AreEqual(line, Serializer.Serialize(packet));
+        }
+
+        [TestMethod]
+        public void TheCharacterListEndKeepsItsTrailingFieldOnlyWhenTheLineHasOne()
+        {
+            Assert.AreEqual("clist_end", Serializer.Serialize(new ClistEndPacket()));
+            Assert.AreEqual("clist_end 0", Serializer.Serialize(new ClistEndPacket { Unknown = 0 }));
+            Assert.AreEqual((byte)0, ((ClistEndPacket)ClientSide.Deserialize("clist_end 0")).Unknown);
+            Assert.IsNull(((ClistEndPacket)ClientSide.Deserialize("clist_end")).Unknown);
         }
 
         // A dialog carries the packets the client sends back, so the client's own classes read them.
