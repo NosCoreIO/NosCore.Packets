@@ -1647,6 +1647,30 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
+        public void SerializeCInfoPacketWithACostumeScrollMorph()
+        {
+            var packet = Serializer.Serialize(new CInfoPacket
+            {
+                Name = "Me",
+                GroupId = -1,
+                FamilyId = -1,
+                CharacterId = 1,
+                Morph = 1_005_076,
+            });
+
+            Assert.AreEqual("c_info Me - -1 -1 - 1 0 0 0 0 0 0 0 1005076 0 0 0 0 0 -1", packet);
+        }
+
+        [TestMethod]
+        public void DeserializeCInfoPacketWithACostumeScrollMorph()
+        {
+            var deserializer = new Deserializer(new[] { typeof(CInfoPacket) });
+            var packet = (CInfoPacket)deserializer.Deserialize("c_info Me - -1 -1 - 1 0 0 0 0 0 0 0 1005076 0 0 0 0 0 -1");
+
+            Assert.AreEqual(1_005_076, packet.Morph);
+        }
+
+        [TestMethod]
         public void SerializeFStashAllPacketWritesEveryItemField()
         {
             var packet = new FStashAllPacket

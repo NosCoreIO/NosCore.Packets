@@ -15,7 +15,7 @@ namespace NosCore.Packets.ServerPackets.Event
     {
         // As in rdlst: -1 when the player is neither transformed nor riding.
         [PacketIndex(0)]
-        public short Morph { get; set; }
+        public short? Morph { get; set; }
 
         [PacketIndex(1)]
         public CharacterClassType Class { get; set; }
