@@ -4,6 +4,7 @@
 // |_|\__|\__/ |___/ \__/\__/|_|_\___|
 // -----------------------------------
 
+using System.Collections.Generic;
 using NosCore.Packets.Attributes;
 using NosCore.Packets.Enumerations;
 
@@ -72,8 +73,8 @@ namespace NosCore.Packets.ServerPackets.Inventory
         [PacketIndex(19)]
         public long SpXpData { get; set; }
 
-        [PacketIndex(20)]
-        public string? Skill { get; set; }
+        [PacketListIndex(20, SpecialSeparator = ".", MinusOneWhenEmpty = true)]
+        public List<short> Skills { get; set; } = [];
 
         [PacketIndex(21)]
         public int TransportId { get; set; }

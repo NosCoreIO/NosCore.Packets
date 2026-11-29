@@ -261,6 +261,16 @@ namespace NosCore.Packets
                     listJoin), typeof(object));
             }
 
+            if (indexAttr is PacketListIndexAttribute { MinusOneWhenEmpty: true })
+            {
+                listJoin = Expression.Convert(Expression.Condition(
+                    Expression.Equal(
+                        Expression.Property(Expression.Convert(specificTypeExpression, typeof(System.Collections.ICollection)), "Count"),
+                        Expression.Constant(0)),
+                    Expression.Constant("-1", typeof(object)),
+                    listJoin), typeof(object));
+            }
+
             Expression isAbsent = Expression.Equal(specificTypeExpression, Expression.Constant(null, typeof(object)));
             if (isOptional)
             {

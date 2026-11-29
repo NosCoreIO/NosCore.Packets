@@ -414,12 +414,12 @@ namespace NosCore.Packets.Tests
         {
             var sayi = (SayiPacket)Deserializer.Deserialize("sayi 1 -1  10 2746 0 0 0 0 0");
 
-            Assert.AreEqual((-1L, SayColorType.Yellow, Game18NConstString.LordMukrajuHasAppearedInThe2),
+            Assert.AreEqual(((long?)null, SayColorType.Yellow, Game18NConstString.LordMukrajuHasAppearedInThe2),
                 (sayi.VisualId, sayi.Type, sayi.Message));
             Assert.AreEqual("sayi 1 -1  10 2746 0 0 0 0 0", Serializer.Serialize(new SayiPacket
             {
                 VisualType = VisualType.Player,
-                VisualId = -1,
+                VisualId = null,
                 Type = SayColorType.Yellow,
                 Message = Game18NConstString.LordMukrajuHasAppearedInThe2,
             }));

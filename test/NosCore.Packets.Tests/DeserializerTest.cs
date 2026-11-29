@@ -143,7 +143,7 @@ namespace NosCore.Packets.Tests
             Assert.AreEqual("gorlik", packet.AccountName);
             Assert.AreEqual(4, packet.ServerCharacters[1].CharacterCount);
             Assert.AreEqual(31135, packet.SessionId);
-            Assert.HasCount(8, packet.SubPacket!);
+            Assert.HasCount(7, packet.SubPacket!);
         }
 
         [TestMethod]

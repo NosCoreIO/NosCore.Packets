@@ -16,13 +16,16 @@ namespace NosCore.Packets.ServerPackets.Chats
         [PacketIndex(0)]
         public VisualType VisualType { get; set; }
 
+        // Absent on a line without a sender.
         [PacketIndex(1)]
-        public long VisualId { get; set; }
+        public long? VisualId { get; set; }
 
         // A line without a sender leaves an empty field after the id.
         [PacketIndex(2, IsOptional = true)]
-        [PacketPresentWhen(nameof(VisualId), -1L)]
-        public string? ExtraSpace => VisualId == -1 ? string.Empty : null;
+        [PacketPresentWhen(nameof(HasNoSender), true)]
+        public string? ExtraSpace => HasNoSender ? string.Empty : null;
+
+        public bool HasNoSender => VisualId == null;
 
         [PacketIndex(3)]
         public SayColorType Type { get; set; }

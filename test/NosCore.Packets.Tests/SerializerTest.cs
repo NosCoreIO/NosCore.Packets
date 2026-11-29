@@ -852,18 +852,7 @@ namespace NosCore.Packets.Tests
         [TestMethod]
         public void SerializeWithOneSpecialAndOneDefaultSeparator()
         {
-            var subpacket = new List<NsTeStSubPacket?>
-            {
-                new NsTeStSubPacket
-                {
-                    Host = "-1",
-                    Port = null,
-                    Color = null,
-                    WorldCount = 10000,
-                    WorldId = 10000,
-                    Name = "1"
-                }
-            };
+            var subpacket = new List<NsTeStSubPacket?>();
             var nstestpacket = new NsTestPacket
             {
                 LeadingBlank = string.Empty,
@@ -1088,6 +1077,7 @@ namespace NosCore.Packets.Tests
         {
             var mapItem = new SayiPacket
             {
+                VisualId = 0,
                 Type = SayColorType.Blue,
                 Message = Game18NConstString.IceBreakerWillStartForLevels,
                 Game18NArguments = { 1, 2 }

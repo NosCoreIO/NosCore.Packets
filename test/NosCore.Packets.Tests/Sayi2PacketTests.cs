@@ -29,7 +29,7 @@ namespace NosCore.Packets.Tests
             Assert.AreEqual(MaintenanceLine, Serializer.Serialize(new Sayi2Packet
             {
                 VisualType = VisualType.Player,
-                VisualId = -1,
+                VisualId = null,
                 Type = SayColorType.Yellow,
                 Message = Game18NConstString.Administrator,
                 ArgumentType = 999,
@@ -42,7 +42,7 @@ namespace NosCore.Packets.Tests
         {
             var packet = (Sayi2Packet)Deserializer.Deserialize(MaintenanceLine);
 
-            Assert.AreEqual((-1L, SayColorType.Yellow, Game18NConstString.Administrator, (short)999),
+            Assert.AreEqual(((long?)null, SayColorType.Yellow, Game18NConstString.Administrator, (short)999),
                 (packet.VisualId, packet.Type, packet.Message, packet.ArgumentType));
             Assert.AreEqual(MaintenanceLine, Serializer.Serialize(packet));
         }
