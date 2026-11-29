@@ -100,7 +100,7 @@ namespace NosCore.Packets.Tests
                 typeof(ScPStcPacket),
                 typeof(BfePacket),
                 typeof(MallPacket),
-                typeof(FtptPacket),
+                typeof(SpecialistGaugePacket),
                 typeof(ScpIndicatorPacket),
                 typeof(ScnPacket),
                 typeof(EsfPacket),
@@ -1287,9 +1287,29 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
-        public void SerializeFtptPacketMatchesTrace()
+        public void SerializeHiddenSpecialistGaugeMatchesTrace()
         {
-            Assert.AreEqual("ftpt -1", Serializer.Serialize(new FtptPacket { LeaderId = null }));
+            Assert.AreEqual("ftpt -1", Serializer.Serialize(new SpecialistGaugePacket { Type = SpecialistGaugeType.Hidden }));
+        }
+
+        [TestMethod]
+        public void SerializeSpecialistGaugeWritesGaugeThenTokens()
+        {
+            Assert.AreEqual("ftpt 8 40 2", Serializer.Serialize(new SpecialistGaugePacket
+            {
+                Type = SpecialistGaugeType.StoneBreaker,
+                Gauge = 40,
+                Tokens = 2
+            }));
+        }
+
+        [TestMethod]
+        public void DeserializeSpecialistGaugeReadsGaugeAndTokens()
+        {
+            var packet = (SpecialistGaugePacket)new Deserializer(new[] { typeof(SpecialistGaugePacket) }).Deserialize("ftpt 15 100 3");
+            Assert.AreEqual(SpecialistGaugeType.Thor, packet.Type);
+            Assert.AreEqual((byte?)100, packet.Gauge);
+            Assert.AreEqual((byte?)3, packet.Tokens);
         }
 
         [TestMethod]
