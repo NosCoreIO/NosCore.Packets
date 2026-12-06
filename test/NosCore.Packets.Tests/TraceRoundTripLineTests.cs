@@ -177,7 +177,7 @@ namespace NosCore.Packets.Tests
         {
             var cl = (ClPacket)ClientSide.Deserialize("cl 1000001 2 0");
 
-            Assert.AreEqual((byte)2, cl.Camouflage);
+            Assert.AreEqual(CamouflageType.Attacking, cl.Camouflage);
         }
 
         [TestMethod]
