@@ -9,6 +9,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Reflection;
 using NosCore.Packets.Interfaces;
 
@@ -40,49 +41,69 @@ namespace NosCore.Packets
 
         private static readonly RequiredAttribute RequiredField = new() { AllowEmptyStrings = true };
 
-        private static readonly ConcurrentDictionary<Type, Field[]> Fields = new();
+        private static readonly ConcurrentDictionary<Type, Shape> Shapes = new();
 
-        private readonly record struct Field(PropertyInfo Property, bool IsEnum, bool Required);
+        private readonly record struct Field(string Name, Type Type, Func<object, object?> Read, bool IsEnum, bool Required);
 
-        // A property that cannot be set is a view of other fields, not a field of the line.
-        private static Field[] FieldsOf(Type type) => Fields.GetOrAdd(type, static t =>
+        // Only the fields that can fail a check: an enum, or a reference that must not be null.
+        private sealed record Shape(Field[] Fields, bool HasAttributes);
+
+        private static Shape ShapeOf(Type type) => Shapes.GetOrAdd(type, static t =>
         {
             var baseNames = typeof(PacketBase).GetProperties().Select(o => o.Name).ToHashSet();
             var nullability = new NullabilityInfoContext();
-            return t.GetProperties()
+            // A property that cannot be set is a view of other fields, not a field of the line.
+            var fields = t.GetProperties()
                 .Where(x => x.CanWrite && !baseNames.Contains(x.Name))
-                .Select(x => new Field(x, x.PropertyType.IsEnum,
-                    nullability.Create(x).WriteState is not NullabilityState.Nullable))
+                .Select(x => new Field(x.Name, x.PropertyType, Getter(t, x), x.PropertyType.IsEnum,
+                    nullability.Create(x).WriteState is not NullabilityState.Nullable
+                    && (!x.PropertyType.IsValueType || Nullable.GetUnderlyingType(x.PropertyType) != null)))
+                .Where(x => x.IsEnum || x.Required)
                 .ToArray();
+            var hasAttributes = typeof(IValidatableObject).IsAssignableFrom(t)
+                || t.IsDefined(typeof(ValidationAttribute), true)
+                || t.GetProperties().Any(x => x.IsDefined(typeof(ValidationAttribute), true));
+            return new Shape(fields, hasAttributes);
         });
+
+        private static Func<object, object?> Getter(Type type, PropertyInfo property)
+        {
+            var instance = Expression.Parameter(typeof(object));
+            var read = Expression.Property(Expression.Convert(instance, type), property);
+            return Expression.Lambda<Func<object, object?>>(Expression.Convert(read, typeof(object)), instance).Compile();
+        }
 
         public bool IsValid
         {
             get
             {
                 _validationResult.Clear();
-                var vc = new ValidationContext(this);
-                foreach (var member in FieldsOf(GetType()))
+                var shape = ShapeOf(GetType());
+                ValidationContext? context = null;
+                foreach (var member in shape.Fields)
                 {
-                    var value = member.Property.GetValue(this);
-                    if (member.IsEnum && value != null && !Enum.IsDefined(member.Property.PropertyType, value))
+                    var value = member.Read(this);
+                    if (member.IsEnum && value != null && !Enum.IsDefined(member.Type, value))
                     {
-                        _validationResult.Add(new ValidationResult("Invalid Enum value",
-                            new[] { member.Property.Name }));
+                        _validationResult.Add(new ValidationResult("Invalid Enum value", new[] { member.Name }));
                     }
 
                     if (member.Required && value == null)
                     {
-                        var result = RequiredField.GetValidationResult(value, vc);
-                        if (result != null)
+                        context ??= new ValidationContext(this);
+                        if (RequiredField.GetValidationResult(value, context) is { } result)
                         {
                             _validationResult.Add(result);
                         }
                     }
                 }
 
-                Validator.TryValidateObject(this, vc, _validationResult, true);
-                return !_validationResult.Any();
+                if (shape.HasAttributes)
+                {
+                    Validator.TryValidateObject(this, context ?? new ValidationContext(this), _validationResult, true);
+                }
+
+                return _validationResult.Count == 0;
             }
         }
     }
