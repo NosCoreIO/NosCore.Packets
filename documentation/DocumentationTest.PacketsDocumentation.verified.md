@@ -511,7 +511,6 @@
 - [m_list](../src/NosCore.Packets/ServerPackets/Production/MlistPacket.cs) *InGame*
 
 ### Quest
-- [qnamli2](../src/NosCore.Packets/ServerPackets/Quest/Qnamli2Packet.cs) *InGame*
 - [qnpc](../src/NosCore.Packets/ServerPackets/Quest/QnpcPacket.cs) *InGame*
 - [qr](../src/NosCore.Packets/ServerPackets/Quest/QrPacket.cs) *InGame*
 - [qsti](../src/NosCore.Packets/ServerPackets/Quest/QstiPacket.cs) *InGame*
@@ -600,6 +599,7 @@
 - [pdelay](../src/NosCore.Packets/ServerPackets/UI/PdelayPacket.cs) *InGame*
 - [qnai2](../src/NosCore.Packets/ServerPackets/UI/Qnai2Packet.cs) *InGame*
 - [qnai](../src/NosCore.Packets/ServerPackets/UI/QnaiPacket.cs) *InGame*
+- [qnamli2](../src/NosCore.Packets/ServerPackets/UI/Qnamli2Packet.cs) *InGame*
 - [qnamli](../src/NosCore.Packets/ServerPackets/UI/QnamliPacket.cs) *InGame*
 - [qna](../src/NosCore.Packets/ServerPackets/UI/QnaPacket.cs) *InGame*
 - [rdi](../src/NosCore.Packets/ServerPackets/UI/RdiPacket.cs) *InGame*
