@@ -5,6 +5,7 @@
 // -----------------------------------
 
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
@@ -37,29 +38,42 @@ namespace NosCore.Packets
             }
         }
 
+        private static readonly RequiredAttribute RequiredField = new() { AllowEmptyStrings = true };
+
+        private static readonly ConcurrentDictionary<Type, Field[]> Fields = new();
+
+        private readonly record struct Field(PropertyInfo Property, bool IsEnum, bool Required);
+
+        // A property that cannot be set is a view of other fields, not a field of the line.
+        private static Field[] FieldsOf(Type type) => Fields.GetOrAdd(type, static t =>
+        {
+            var baseNames = typeof(PacketBase).GetProperties().Select(o => o.Name).ToHashSet();
+            var nullability = new NullabilityInfoContext();
+            return t.GetProperties()
+                .Where(x => x.CanWrite && !baseNames.Contains(x.Name))
+                .Select(x => new Field(x, x.PropertyType.IsEnum,
+                    nullability.Create(x).WriteState is not NullabilityState.Nullable))
+                .ToArray();
+        });
+
         public bool IsValid
         {
             get
             {
                 _validationResult.Clear();
                 var vc = new ValidationContext(this);
-                // A property that cannot be set is a view of other fields, not a field of the line.
-                foreach (var prop in GetType().GetProperties()
-                             .Where(x=> x.CanWrite && !typeof(PacketBase).GetProperties().Select(o=>o.Name).Contains(x.Name)))
+                foreach (var member in FieldsOf(GetType()))
                 {
-                    var value = prop.GetValue(this);
-                    if (prop.PropertyType.IsEnum && value != null && !Enum.IsDefined(prop.PropertyType, value))
+                    var value = member.Property.GetValue(this);
+                    if (member.IsEnum && value != null && !Enum.IsDefined(member.Property.PropertyType, value))
                     {
                         _validationResult.Add(new ValidationResult("Invalid Enum value",
-                            new[] { prop.Name }));
+                            new[] { member.Property.Name }));
                     }
 
-                    var nullabilityContext = new NullabilityInfoContext();
-                    var nullabilityInfo = nullabilityContext.Create(prop);
-                    if (nullabilityInfo.WriteState is not NullabilityState.Nullable)
+                    if (member.Required && value == null)
                     {
-                        var attr = new RequiredAttribute { AllowEmptyStrings = true };
-                        var result = attr.GetValidationResult(value, vc);
+                        var result = RequiredField.GetValidationResult(value, vc);
                         if (result != null)
                         {
                             _validationResult.Add(result);

@@ -48,5 +48,8 @@ namespace NosCore.Packets.Benchmark
 
         [Benchmark]
         public string Write() => Engines.Serializer.Serialize(_packet);
+
+        [Benchmark]
+        public bool Validate() => _packet.IsValid;
     }
 }
