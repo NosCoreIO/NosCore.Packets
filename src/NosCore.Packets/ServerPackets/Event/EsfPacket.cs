@@ -7,6 +7,6 @@ namespace NosCore.Packets.ServerPackets.Event
     public class EsfPacket : PacketBase
     {
         [PacketIndex(0)]
-        public byte Value { get; set; }
+        public EsfEventType Event { get; set; }
     }
 }
