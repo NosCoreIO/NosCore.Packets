@@ -9,6 +9,7 @@ namespace NosCore.Packets.Enumerations
     public enum PdtsePacketType : byte
     {
         Produce = 0,
-        ShowRecipe = 1
+        ShowRecipe = 1,
+        ShowExchange = 2
     }
 }

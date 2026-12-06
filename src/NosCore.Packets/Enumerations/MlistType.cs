@@ -8,6 +8,8 @@ namespace NosCore.Packets.Enumerations
     public enum MlistType : byte
     {
         Recipes = 2,
-        Materials = 3
+        Materials = 3,
+        Exchanges = 4,
+        ExchangeCost = 5
     }
 }
