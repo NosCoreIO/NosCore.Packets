@@ -500,3 +500,5 @@ fabric.properties
 /build/*.xml
 /documentation/*.received.md
 *.orig
+# BenchmarkDotNet
+BenchmarkDotNet.Artifacts/
