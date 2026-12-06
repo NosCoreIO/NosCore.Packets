@@ -10,8 +10,8 @@ using System.Collections.Generic;
 
 namespace NosCore.Packets.ServerPackets.UI
 {
-    // One vnum.time pair per item, as in "umi 5061.157 5675.-1": the first one's time counts down from one
-    // line to the next, the other's stays -1.
+    // One vnum.time pair per timed or permanent bonus item in use: the time is the hours left, -1 for a
+    // permanent one.
     [PacketHeader("umi", Scope.InGame)]
     public class UmiPacket : PacketBase
     {
