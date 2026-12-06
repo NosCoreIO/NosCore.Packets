@@ -53,5 +53,9 @@ namespace NosCore.Packets.ServerPackets.Inventory
 
         [PacketIndex(6)]
         public long Price { get; set; }
+
+        // One more field closes the line: 0, or 2 for a limited amulet ("e_info 4 347 1 0 0 0 120 0").
+        [PacketIndex(7, IsOptional = true)]
+        public byte? Unknown3 { get; set; }
     }
 }

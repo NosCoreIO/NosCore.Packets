@@ -47,5 +47,10 @@ namespace NosCore.Packets.ServerPackets.Groups
 
         [PacketIndex(10)]
         public byte HeroLevel { get; set; }
+        // A player's entry carries two more fields than a pet's or a partner's, 0 on every traced line.
+        [PacketIndex(11, IsOptional = true)]
+        public int? Unknown2 { get; set; }
+        [PacketIndex(12, IsOptional = true)]
+        public int? Unknown3 { get; set; }
     }
 }

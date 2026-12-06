@@ -25,7 +25,8 @@ namespace NosCore.Packets.ServerPackets.Chats
         [PacketIndex(3)]
         public string? EntityName { get; set; }
 
-        [PacketIndex(4)]
+        // A player can send an empty message, which ends the line after the name.
+        [PacketIndex(4, IsOptional = true)]
         public string? Message { get; set; }
     }
 }

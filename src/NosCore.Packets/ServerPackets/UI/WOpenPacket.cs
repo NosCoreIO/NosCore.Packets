@@ -9,7 +9,7 @@ using NosCore.Packets.Enumerations;
 
 namespace NosCore.Packets.ServerPackets.UI
 {
-    [PacketHeader("wopen", Scope.InGame)]
+    [PacketHeader("wopen", Scope.InGame, AllowDuplicateHeader = true)]
     public class WopenPacket : PacketBase
     {
         [PacketIndex(0)]
