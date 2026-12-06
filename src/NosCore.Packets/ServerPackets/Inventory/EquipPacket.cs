@@ -4,6 +4,8 @@
 // |_|\__|\__/ |___/ \__/\__/|_|_\___|
 // -----------------------------------
 
+using System.Collections.Generic;
+using System.Linq;
 using NosCore.Packets.Attributes;
 using NosCore.Packets.Enumerations;
 
@@ -18,55 +20,88 @@ namespace NosCore.Packets.ServerPackets.Inventory
         [PacketIndex(1)]
         public UpgradeRareSubPacket? ArmorUpgradeRareSubPacket { get; set; }
 
-        [PacketIndex(2, IsOptional = true, SpecialSeparator = ".")]
+        // The line holds only the worn slots, each naming its own type, so a reader places them by that type.
+        [PacketListIndex(2, IsOptional = true, SpecialSeparator = ".")]
+        public List<EquipmentSubPacket>? WornItems
+        {
+            get
+            {
+                var worn = Slots.Where(slot => slot != null).Select(slot => slot!).ToList();
+                return worn.Count == 0 ? null : worn;
+            }
+            set
+            {
+                MainWeapon = Armor = Hat = Gloves = Boots = SecondaryWeapon = Necklace = Ring = Bracelet = Mask = Fairy =
+                    Amulet = Sp = CostumeSuit = CostumeHat = WeaponSkin = WingSkin = null;
+                foreach (var item in value ?? Enumerable.Empty<EquipmentSubPacket>())
+                {
+                    Place(item);
+                }
+            }
+        }
+
+        private IEnumerable<EquipmentSubPacket?> Slots => new[]
+        {
+            MainWeapon, Armor, Hat, Gloves, Boots, SecondaryWeapon, Necklace, Ring, Bracelet, Mask, Fairy, Amulet, Sp,
+            CostumeSuit, CostumeHat, WeaponSkin, WingSkin,
+        };
+
+        private void Place(EquipmentSubPacket item)
+        {
+            switch (item.EquipmentType)
+            {
+                case EquipmentType.MainWeapon: MainWeapon = item; break;
+                case EquipmentType.Armor: Armor = item; break;
+                case EquipmentType.Hat: Hat = item; break;
+                case EquipmentType.Gloves: Gloves = item; break;
+                case EquipmentType.Boots: Boots = item; break;
+                case EquipmentType.SecondaryWeapon: SecondaryWeapon = item; break;
+                case EquipmentType.Necklace: Necklace = item; break;
+                case EquipmentType.Ring: Ring = item; break;
+                case EquipmentType.Bracelet: Bracelet = item; break;
+                case EquipmentType.Mask: Mask = item; break;
+                case EquipmentType.Fairy: Fairy = item; break;
+                case EquipmentType.Amulet: Amulet = item; break;
+                case EquipmentType.Sp: Sp = item; break;
+                case EquipmentType.CostumeSuit: CostumeSuit = item; break;
+                case EquipmentType.CostumeHat: CostumeHat = item; break;
+                case EquipmentType.WeaponSkin: WeaponSkin = item; break;
+                case EquipmentType.WingSkin: WingSkin = item; break;
+            }
+        }
+
         public EquipmentSubPacket? MainWeapon { get; set; }
 
-        [PacketIndex(3, IsOptional = true, SpecialSeparator = ".")]
         public EquipmentSubPacket? Armor { get; set; }
 
-        [PacketIndex(4, IsOptional = true, SpecialSeparator = ".")]
         public EquipmentSubPacket? Hat { get; set; }
 
-        [PacketIndex(5, IsOptional = true, SpecialSeparator = ".")]
         public EquipmentSubPacket? Gloves { get; set; }
 
-        [PacketIndex(6, IsOptional = true, SpecialSeparator = ".")]
         public EquipmentSubPacket? Boots { get; set; }
 
-        [PacketIndex(7, IsOptional = true, SpecialSeparator = ".")]
         public EquipmentSubPacket? SecondaryWeapon { get; set; }
 
-        [PacketIndex(8, IsOptional = true, SpecialSeparator = ".")]
         public EquipmentSubPacket? Necklace { get; set; }
 
-        [PacketIndex(9, IsOptional = true, SpecialSeparator = ".")]
         public EquipmentSubPacket? Ring { get; set; }
 
-        [PacketIndex(10, IsOptional = true, SpecialSeparator = ".")]
         public EquipmentSubPacket? Bracelet { get; set; }
 
-        [PacketIndex(11, IsOptional = true, SpecialSeparator = ".")]
         public EquipmentSubPacket? Mask { get; set; }
 
-        [PacketIndex(12, IsOptional = true, SpecialSeparator = ".")]
         public EquipmentSubPacket? Fairy { get; set; }
 
-        [PacketIndex(13, IsOptional = true, SpecialSeparator = ".")]
         public EquipmentSubPacket? Amulet { get; set; }
 
-        [PacketIndex(14, IsOptional = true, SpecialSeparator = ".")]
         public EquipmentSubPacket? Sp { get; set; }
 
-        [PacketIndex(15, IsOptional = true, SpecialSeparator = ".")]
         public EquipmentSubPacket? CostumeSuit { get; set; }
 
-        [PacketIndex(16, IsOptional = true, SpecialSeparator = ".")]
         public EquipmentSubPacket? CostumeHat { get; set; }
 
-        [PacketIndex(17, IsOptional = true, SpecialSeparator = ".")]
         public EquipmentSubPacket? WeaponSkin { get; set; }
 
-        [PacketIndex(18, IsOptional = true, SpecialSeparator = ".")]
         public EquipmentSubPacket? WingSkin { get; set; }
     }
 }
