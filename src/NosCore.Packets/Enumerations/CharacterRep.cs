@@ -37,8 +37,9 @@ namespace NosCore.Packets.Enumerations
         RedElite = 27,
         GreenLegend = 28, 
         BlueLegend = 29, 
-        AncientHero = 30,
-        MysteriousHero = 31, 
-        LegendaryHero = 32,
+        RedLegend = 30,
+        AncientHero = 31,
+        MysteriousHero = 32,
+        LegendaryHero = 33,
     }
 }
