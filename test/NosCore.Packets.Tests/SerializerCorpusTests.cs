@@ -53,7 +53,7 @@ namespace NosCore.Packets.Tests
         private static readonly string[] KnownSimpleNameCollisions =
         {
             "BpmPacket", "DropPacket", "FamilyDismissPacket", "GidxPacket", "GuriPacket",
-            "MallPacket", "NpInfoPacket", "RsfiPacket", "ShopClosePacket", "UseObjPacket"
+            "MallPacket", "NpInfoPacket", "ReinvitePacket", "RsfiPacket", "ShopClosePacket", "UseObjPacket"
         };
 
         [TestMethod]

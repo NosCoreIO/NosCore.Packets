@@ -42,7 +42,7 @@ namespace NosCore.Packets
 
         public void CopyTo(object[] array, int arrayIndex) => _list.CopyTo(array, arrayIndex);
 
-        public IEnumerator<object> GetEnumerator() => _list.Concat(Enumerable.Repeat<object>(0, _size - _list.Count)).GetEnumerator();
+        public IEnumerator<object> GetEnumerator() => _list.Concat(Enumerable.Repeat<object>(0, Math.Max(0, _size - _list.Count))).GetEnumerator();
 
         public int IndexOf(object item) => _list.IndexOf(item);
 
@@ -51,16 +51,10 @@ namespace NosCore.Packets
 
         public void RemoveAt(int index) => _list.RemoveAt(index);
 
-        public void Add(object item)
-        {
-            if (_list.Count == _size)
-            {
-                _list.RemoveAt(0);
-            }
-            _list.Add(item);
-        }
+        // Past the size the list grows: an argument is never dropped.
+        public void Add(object item) => _list.Add(item);
 
-        IEnumerator IEnumerable.GetEnumerator() => _list.Concat(Enumerable.Repeat<object>(0, _size - _list.Count)).GetEnumerator();
+        IEnumerator IEnumerable.GetEnumerator() => _list.Concat(Enumerable.Repeat<object>(0, Math.Max(0, _size - _list.Count))).GetEnumerator();
 
         public void CopyTo(Array array, int index) => _list.CopyTo((object[])array, index);
     }

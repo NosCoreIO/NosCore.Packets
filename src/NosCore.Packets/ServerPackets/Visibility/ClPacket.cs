@@ -15,9 +15,8 @@ namespace NosCore.Packets.ServerPackets.Visibility
         [PacketIndex(0)]
         public long VisualId { get; set; }
 
-        // 0 shown and 1 hidden; a hidden player who attacks gets 2 just before the hit.
         [PacketIndex(1)]
-        public byte Camouflage { get; set; }
+        public CamouflageType Camouflage { get; set; }
 
         [PacketIndex(2)]
         public bool Invisible { get; set; }

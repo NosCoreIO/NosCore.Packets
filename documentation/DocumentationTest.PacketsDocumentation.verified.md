@@ -75,6 +75,7 @@
 - [mkraid](../src/NosCore.Packets/ClientPackets/Event/MkRaidPacket.cs) *InGame*
 - [raidopen](../src/NosCore.Packets/ClientPackets/Event/RaidopenPacket.cs) *InGame*
 - [rd](../src/NosCore.Packets/ClientPackets/Event/RdPacket.cs) *InGame*
+- [reinvite](../src/NosCore.Packets/ClientPackets/Event/ReinvitePacket.cs) *InGame*
 - [revival](../src/NosCore.Packets/ClientPackets/Event/RevivalPacket.cs) *InGame | WhileDead* - refused while Alive
 - [rl](../src/NosCore.Packets/ClientPackets/Event/RlPacket.cs) *InGame*
 - [rsel](../src/NosCore.Packets/ClientPackets/Event/RselPacket.cs) *InGame*
@@ -342,6 +343,7 @@
 - [rdlst](../src/NosCore.Packets/ServerPackets/Event/RdlstPacket.cs) *InGame*
 - [rdlst_sub_packet](../src/NosCore.Packets/ServerPackets/Event/RdlstSubPacket.cs) *InGame*
 - [rdlstv](../src/NosCore.Packets/ServerPackets/Event/RdlstvPacket.cs) *InGame*
+- [reinvite](../src/NosCore.Packets/ServerPackets/Event/ReinvitePacket.cs) *InGame*
 - [repay](../src/NosCore.Packets/ServerPackets/Event/RepayPacket.cs) *InGame*
 - [rp](../src/NosCore.Packets/ServerPackets/Event/RpPacket.cs) *InGame*
 - [rl](../src/NosCore.Packets/ServerPackets/Event/ServerRlPacket.cs) *InGame*

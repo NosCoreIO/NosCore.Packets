@@ -84,7 +84,8 @@ namespace NosCore.Packets.ServerPackets.Visibility
         [PacketIndex(23)]
         public byte Unknow7 { get; set; }
 
+        // Marks a monster the raid's objective counter counts.
         [PacketIndex(24)]
-        public byte Unknow8 { get; set; }
+        public bool IsRaidTarget { get; set; }
     }
 }
