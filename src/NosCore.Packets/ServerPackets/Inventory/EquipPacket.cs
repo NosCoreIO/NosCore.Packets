@@ -4,6 +4,7 @@
 // |_|\__|\__/ |___/ \__/\__/|_|_\___|
 // -----------------------------------
 
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using NosCore.Packets.Attributes;
@@ -20,88 +21,127 @@ namespace NosCore.Packets.ServerPackets.Inventory
         [PacketIndex(1)]
         public UpgradeRareSubPacket? ArmorUpgradeRareSubPacket { get; set; }
 
+        private readonly EquipmentSubPacket?[] _slots = new EquipmentSubPacket?[(int)EquipmentType.WingSkin + 1];
+
         // The line holds only the worn slots, each naming its own type, so a reader places them by that type.
         [PacketListIndex(2, IsOptional = true, SpecialSeparator = ".")]
         public List<EquipmentSubPacket>? WornItems
         {
             get
             {
-                var worn = Slots.Where(slot => slot != null).Select(slot => slot!).ToList();
+                var worn = _slots.OfType<EquipmentSubPacket>().ToList();
                 return worn.Count == 0 ? null : worn;
             }
             set
             {
-                MainWeapon = Armor = Hat = Gloves = Boots = SecondaryWeapon = Necklace = Ring = Bracelet = Mask = Fairy =
-                    Amulet = Sp = CostumeSuit = CostumeHat = WeaponSkin = WingSkin = null;
-                foreach (var item in value ?? Enumerable.Empty<EquipmentSubPacket>())
+                Array.Clear(_slots);
+                foreach (var item in (value ?? []).Where(item => (int)item.EquipmentType < _slots.Length))
                 {
-                    Place(item);
+                    _slots[(int)item.EquipmentType] = item;
                 }
             }
         }
 
-        private IEnumerable<EquipmentSubPacket?> Slots => new[]
+        public EquipmentSubPacket? MainWeapon
         {
-            MainWeapon, Armor, Hat, Gloves, Boots, SecondaryWeapon, Necklace, Ring, Bracelet, Mask, Fairy, Amulet, Sp,
-            CostumeSuit, CostumeHat, WeaponSkin, WingSkin,
-        };
-
-        private void Place(EquipmentSubPacket item)
-        {
-            switch (item.EquipmentType)
-            {
-                case EquipmentType.MainWeapon: MainWeapon = item; break;
-                case EquipmentType.Armor: Armor = item; break;
-                case EquipmentType.Hat: Hat = item; break;
-                case EquipmentType.Gloves: Gloves = item; break;
-                case EquipmentType.Boots: Boots = item; break;
-                case EquipmentType.SecondaryWeapon: SecondaryWeapon = item; break;
-                case EquipmentType.Necklace: Necklace = item; break;
-                case EquipmentType.Ring: Ring = item; break;
-                case EquipmentType.Bracelet: Bracelet = item; break;
-                case EquipmentType.Mask: Mask = item; break;
-                case EquipmentType.Fairy: Fairy = item; break;
-                case EquipmentType.Amulet: Amulet = item; break;
-                case EquipmentType.Sp: Sp = item; break;
-                case EquipmentType.CostumeSuit: CostumeSuit = item; break;
-                case EquipmentType.CostumeHat: CostumeHat = item; break;
-                case EquipmentType.WeaponSkin: WeaponSkin = item; break;
-                case EquipmentType.WingSkin: WingSkin = item; break;
-            }
+            get => _slots[(int)EquipmentType.MainWeapon];
+            set => _slots[(int)EquipmentType.MainWeapon] = value;
         }
 
-        public EquipmentSubPacket? MainWeapon { get; set; }
+        public EquipmentSubPacket? Armor
+        {
+            get => _slots[(int)EquipmentType.Armor];
+            set => _slots[(int)EquipmentType.Armor] = value;
+        }
 
-        public EquipmentSubPacket? Armor { get; set; }
+        public EquipmentSubPacket? Hat
+        {
+            get => _slots[(int)EquipmentType.Hat];
+            set => _slots[(int)EquipmentType.Hat] = value;
+        }
 
-        public EquipmentSubPacket? Hat { get; set; }
+        public EquipmentSubPacket? Gloves
+        {
+            get => _slots[(int)EquipmentType.Gloves];
+            set => _slots[(int)EquipmentType.Gloves] = value;
+        }
 
-        public EquipmentSubPacket? Gloves { get; set; }
+        public EquipmentSubPacket? Boots
+        {
+            get => _slots[(int)EquipmentType.Boots];
+            set => _slots[(int)EquipmentType.Boots] = value;
+        }
 
-        public EquipmentSubPacket? Boots { get; set; }
+        public EquipmentSubPacket? SecondaryWeapon
+        {
+            get => _slots[(int)EquipmentType.SecondaryWeapon];
+            set => _slots[(int)EquipmentType.SecondaryWeapon] = value;
+        }
 
-        public EquipmentSubPacket? SecondaryWeapon { get; set; }
+        public EquipmentSubPacket? Necklace
+        {
+            get => _slots[(int)EquipmentType.Necklace];
+            set => _slots[(int)EquipmentType.Necklace] = value;
+        }
 
-        public EquipmentSubPacket? Necklace { get; set; }
+        public EquipmentSubPacket? Ring
+        {
+            get => _slots[(int)EquipmentType.Ring];
+            set => _slots[(int)EquipmentType.Ring] = value;
+        }
 
-        public EquipmentSubPacket? Ring { get; set; }
+        public EquipmentSubPacket? Bracelet
+        {
+            get => _slots[(int)EquipmentType.Bracelet];
+            set => _slots[(int)EquipmentType.Bracelet] = value;
+        }
 
-        public EquipmentSubPacket? Bracelet { get; set; }
+        public EquipmentSubPacket? Mask
+        {
+            get => _slots[(int)EquipmentType.Mask];
+            set => _slots[(int)EquipmentType.Mask] = value;
+        }
 
-        public EquipmentSubPacket? Mask { get; set; }
+        public EquipmentSubPacket? Fairy
+        {
+            get => _slots[(int)EquipmentType.Fairy];
+            set => _slots[(int)EquipmentType.Fairy] = value;
+        }
 
-        public EquipmentSubPacket? Fairy { get; set; }
+        public EquipmentSubPacket? Amulet
+        {
+            get => _slots[(int)EquipmentType.Amulet];
+            set => _slots[(int)EquipmentType.Amulet] = value;
+        }
 
-        public EquipmentSubPacket? Amulet { get; set; }
+        public EquipmentSubPacket? Sp
+        {
+            get => _slots[(int)EquipmentType.Sp];
+            set => _slots[(int)EquipmentType.Sp] = value;
+        }
 
-        public EquipmentSubPacket? Sp { get; set; }
+        public EquipmentSubPacket? CostumeSuit
+        {
+            get => _slots[(int)EquipmentType.CostumeSuit];
+            set => _slots[(int)EquipmentType.CostumeSuit] = value;
+        }
 
-        public EquipmentSubPacket? CostumeSuit { get; set; }
+        public EquipmentSubPacket? CostumeHat
+        {
+            get => _slots[(int)EquipmentType.CostumeHat];
+            set => _slots[(int)EquipmentType.CostumeHat] = value;
+        }
 
-        public EquipmentSubPacket? CostumeHat { get; set; }
+        public EquipmentSubPacket? WeaponSkin
+        {
+            get => _slots[(int)EquipmentType.WeaponSkin];
+            set => _slots[(int)EquipmentType.WeaponSkin] = value;
+        }
 
-        public EquipmentSubPacket? WeaponSkin { get; set; }
-
-        public EquipmentSubPacket? WingSkin { get; set; }
+        public EquipmentSubPacket? WingSkin
+        {
+            get => _slots[(int)EquipmentType.WingSkin];
+            set => _slots[(int)EquipmentType.WingSkin] = value;
+        }
     }
 }
