@@ -84,6 +84,27 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
+        public void DeserializeMlistReadsEachListByItsType()
+        {
+            var deserializer = new Deserializer(new[]
+            {
+                typeof(ServerPackets.Production.MlistPacket), typeof(ServerPackets.Production.MlistMaterialsPacket),
+                typeof(ServerPackets.Production.MlistExchangePacket), typeof(ServerPackets.Production.MlistExchangeCostPacket),
+                typeof(ServerPackets.Production.MlistMaterialSubPacket), typeof(PdtsePacket)
+            });
+
+            var exchanges = (ServerPackets.Production.MlistExchangePacket)deserializer.Deserialize("m_list 4 4041 4042 4036 -100");
+            CollectionAssert.AreEqual(new short[] { 4041, 4042, 4036 }, exchanges.ItemVNums);
+
+            var cost = (ServerPackets.Production.MlistExchangeCostPacket)deserializer.Deserialize("m_list 5 1 1873 30 -1");
+            Assert.AreEqual((short)1, cost.Amount);
+            Assert.AreEqual((short)1873, cost.Materials.Single().VNum);
+            Assert.AreEqual((short)30, cost.Materials.Single().Amount);
+
+            Assert.AreEqual(PdtsePacketType.ShowExchange, ((PdtsePacket)deserializer.Deserialize("pdtse 2 4041")).Type);
+        }
+
+        [TestMethod]
         public void DeserializeFcReadsBothSidesFromAPacketTrace()
         {
             var deserializer = new Deserializer(new[] { typeof(ServerPackets.Families.FcPacket), typeof(ServerPackets.Families.FcSubPacket) });

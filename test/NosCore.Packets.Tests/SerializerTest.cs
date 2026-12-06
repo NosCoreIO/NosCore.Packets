@@ -55,6 +55,8 @@ namespace NosCore.Packets.Tests
                 typeof(ServerExcListPacket),
                 typeof(MlistPacket),
                 typeof(MlistMaterialsPacket),
+                typeof(MlistExchangePacket),
+                typeof(MlistExchangeCostPacket),
                 typeof(MlistMaterialSubPacket),
                 typeof(QstlistPacket),
                 typeof(QstiPacket),
@@ -1623,6 +1625,29 @@ namespace NosCore.Packets.Tests
             };
 
             Assert.AreEqual("m_list 3 10 2029 10 2097 10 2102 30 -1", Serializer.Serialize(packet));
+        }
+
+        [TestMethod]
+        public void SerializeMlistExchangePacketMatchesTrace()
+        {
+            var packet = new MlistExchangePacket
+            {
+                ItemVNums = new List<short> { 2351, 2379, 2380, 1878 }
+            };
+
+            Assert.AreEqual("m_list 4 2351 2379 2380 1878 -100", Serializer.Serialize(packet));
+        }
+
+        [TestMethod]
+        public void SerializeMlistExchangeCostPacketMatchesTrace()
+        {
+            var packet = new MlistExchangeCostPacket
+            {
+                Amount = 1,
+                Materials = new List<MlistMaterialSubPacket> { new() { VNum = 1874, Amount = 20 } }
+            };
+
+            Assert.AreEqual("m_list 5 1 1874 20 -1", Serializer.Serialize(packet));
         }
 
         [TestMethod]

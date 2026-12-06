@@ -505,6 +505,8 @@
 - [gp](../src/NosCore.Packets/ServerPackets/Portals/GpPacket.cs) *InGame*
 
 ### Production
+- [m_list](../src/NosCore.Packets/ServerPackets/Production/MlistExchangeCostPacket.cs) *InGame*
+- [m_list](../src/NosCore.Packets/ServerPackets/Production/MlistExchangePacket.cs) *InGame*
 - [m_list](../src/NosCore.Packets/ServerPackets/Production/MlistMaterialsPacket.cs) *InGame*
 - [m_list](../src/NosCore.Packets/ServerPackets/Production/MlistPacket.cs) *InGame*
 
