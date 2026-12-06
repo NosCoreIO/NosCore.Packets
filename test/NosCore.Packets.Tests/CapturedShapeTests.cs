@@ -138,6 +138,21 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
+        public void EachWornItemIsReadBackIntoTheSlotItsTypeNames()
+        {
+            const string line = "equip 0 0 2.4002.0.3.0.0.0 12.901.0.0.0.0.0";
+            var deserializer = new Deserializer(new[] { typeof(EquipPacket), typeof(UpgradeRareSubPacket), typeof(EquipmentSubPacket) });
+
+            var packet = (EquipPacket)deserializer.Deserialize(line);
+
+            Assert.IsNull(packet.MainWeapon);
+            Assert.AreEqual((short)4002, packet.Hat!.VNum);
+            Assert.AreEqual((short)3, packet.Hat.Upgrade);
+            Assert.AreEqual((short)901, packet.Sp!.VNum);
+            Assert.AreEqual(line, Serializer.Serialize(packet));
+        }
+
+        [TestMethod]
         public void APlayerLineWithANegativeRareReadsBack()
         {
             const string line = "in 1 Alice - 1234 38 72 2 0 0 1 96 1 200.165.141.70.372.280.624.4164.-1.-1.-1 100 100 0 -1 4 3 0 7 0 0 3 -2 100.918 Family 23 0 0 0 0 81 10 0|0|2 0 0 100 0 9337";
