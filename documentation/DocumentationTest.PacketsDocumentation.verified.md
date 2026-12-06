@@ -366,7 +366,6 @@
 - [today_stc](../src/NosCore.Packets/ServerPackets/Families/TodayStcPacket.cs) *InGame*
 
 ### Groups
-- [ftpt](../src/NosCore.Packets/ServerPackets/Groups/FtptPacket.cs) *InGame*
 - [pinit](../src/NosCore.Packets/ServerPackets/Groups/PinitPacket.cs) *InGame*
 - [pinit_sub_packet](../src/NosCore.Packets/ServerPackets/Groups/PinitSubPacket.cs) *InGame*
 - [pjoin](../src/NosCore.Packets/ServerPackets/Groups/PjoinPacket.cs) *InGame | WhileDead*
@@ -555,6 +554,7 @@
 - [scp](../src/NosCore.Packets/ServerPackets/Specialists/ScpIndicatorPacket.cs) *InGame*
 - [sc_p_stc](../src/NosCore.Packets/ServerPackets/Specialists/ScPStcPacket.cs) *InGame*
 - [sd](../src/NosCore.Packets/ServerPackets/Specialists/SdPacket.cs) *InGame*
+- [ftpt](../src/NosCore.Packets/ServerPackets/Specialists/SpecialistGaugePacket.cs) *InGame*
 - [sp](../src/NosCore.Packets/ServerPackets/Specialists/SpPacket.cs) *InGame*
 
 ### TimeSpaces
