@@ -173,11 +173,11 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
-        public void GbexKeepsTheGold()
+        public void GbexKeepsTheBankAndTheGold()
         {
-            var read = RoundTrip(new GbexPacket { Gold = 4397795, Unknown2 = 6, Unknown3 = 168000 });
+            var read = RoundTrip(new GbexPacket { BankGold = 25, Gold = 4397795, BankRank = BankRankType.Silver1, WithdrawalFee = 168000 });
 
-            Assert.AreEqual((0L, 4397795L, 6L, 168000L), (read.Unknown1, read.Gold, read.Unknown2, read.Unknown3));
+            Assert.AreEqual((25L, 4397795L, BankRankType.Silver1, 168000L), (read.BankGold, read.Gold, read.BankRank, read.WithdrawalFee));
         }
 
         [TestMethod]

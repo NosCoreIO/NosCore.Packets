@@ -1265,7 +1265,7 @@ namespace NosCore.Packets.Tests
         [TestMethod]
         public void SerializeScPStcPacketMatchesTrace()
         {
-            var p = new ScPStcPacket { MaxMateCountTenths = 0, Unknown = 0 };
+            var p = new ScPStcPacket { ExtraPetPages = 0, ExtraPartnerSlots = 0 };
             Assert.AreEqual("sc_p_stc 0 0", Serializer.Serialize(p));
         }
 

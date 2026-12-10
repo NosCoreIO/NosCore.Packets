@@ -9,15 +9,15 @@ using NosCore.Packets.Enumerations;
 
 namespace NosCore.Packets.ServerPackets.Specialists
 {
-    // Max mate count display: sc_p_stc {MaxMateCount / 10}. OpenNos divides by 10
-    // client-side and renders the result as the pet roster cap (default 30 → 3).
     [PacketHeader("sc_p_stc", Scope.InGame)]
     public class ScPStcPacket : PacketBase
     {
+        // Pet window pages beyond the first, ten pets a page.
         [PacketIndex(0)]
-        public int MaxMateCountTenths { get; set; }
+        public int ExtraPetPages { get; set; }
 
+        // Partner slots beyond the base three.
         [PacketIndex(1)]
-        public byte Unknown { get; set; } //TODO to find
+        public byte ExtraPartnerSlots { get; set; }
     }
 }
