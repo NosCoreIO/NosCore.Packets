@@ -61,7 +61,7 @@ namespace NosCore.Packets.Generator
             source.AppendLine("        [global::System.Runtime.CompilerServices.ModuleInitializer]");
             source.AppendLine("        internal static void Register()");
             source.AppendLine("        {");
-            foreach (var writer in writers)
+            foreach (var writer in writers.Where(writer => writer.WriterClass != null))
             {
                 source.AppendLine($"            global::NosCore.Packets.Writing.PacketWriters.Register(typeof({writer.PacketType}), {writer.WriterClass}.Write);");
             }
@@ -73,5 +73,5 @@ namespace NosCore.Packets.Generator
         }
     }
 
-    internal sealed record GeneratedWriter(string HintName, string PacketType, string WriterClass, string Source);
+    internal sealed record GeneratedWriter(string HintName, string PacketType, string? WriterClass, string Source);
 }

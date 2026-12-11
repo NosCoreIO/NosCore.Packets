@@ -33,6 +33,9 @@ namespace NosCore.Packets.Generator
         public ITypeSymbol Type => Property.Type;
     }
 
+    // An attribute derived from a packet attribute: its constructor can compute anything, so it cannot be read.
+    internal sealed class UnreadableAttributeException(string message) : System.Exception(message);
+
     internal static class Symbols
     {
         public const string PacketBase = "NosCore.Packets.PacketBase";
@@ -42,6 +45,10 @@ namespace NosCore.Packets.Generator
         private const string PacketHeaderAttribute = "NosCore.Packets.Attributes.PacketHeaderAttribute";
 
         public static string Name(ITypeSymbol type) => type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
+
+        // A property named after a keyword ("@class") has to keep its '@' in generated code.
+        public static string Identifier(string name) =>
+            Microsoft.CodeAnalysis.CSharp.SyntaxFacts.GetKeywordKind(name) != Microsoft.CodeAnalysis.CSharp.SyntaxKind.None ? "@" + name : name;
 
         private static string MetadataName(ITypeSymbol type) =>
             type.ContainingNamespace is { IsGlobalNamespace: false } ns ? $"{ns.ToDisplayString()}.{type.MetadataName}" : type.MetadataName;
@@ -98,6 +105,7 @@ namespace NosCore.Packets.Generator
                 var attribute = current.GetAttributes().FirstOrDefault(a => DerivesFrom(a.AttributeClass, PacketHeaderAttribute));
                 if (attribute != null)
                 {
+                    RequireExact(attribute, PacketHeaderAttribute);
                     var named = attribute.NamedArguments.FirstOrDefault(a => a.Key == "Identification");
                     return named.Key != null ? named.Value.Value as string : attribute.ConstructorArguments.FirstOrDefault().Value as string;
                 }
@@ -139,6 +147,15 @@ namespace NosCore.Packets.Generator
                 .ToList();
         }
 
+        private static void RequireExact(AttributeData attribute, params string[] names)
+        {
+            if (attribute.AttributeClass is { } type && !names.Contains(MetadataName(type)))
+            {
+                throw new UnreadableAttributeException(
+                    $"{MetadataName(type)} derives from {names[0]}; the packet writer generator only reads {string.Join(" and ", names)} themselves.");
+            }
+        }
+
         private static IndexInfo? Index(IPropertySymbol property)
         {
             var attribute = property.GetAttributes().FirstOrDefault(a => DerivesFrom(a.AttributeClass, PacketIndexAttribute));
@@ -147,6 +164,7 @@ namespace NosCore.Packets.Generator
                 return null;
             }
 
+            RequireExact(attribute, PacketIndexAttribute, PacketListIndexAttribute);
             var info = new IndexInfo((int)attribute.ConstructorArguments[0].Value!)
             {
                 SpecialSeparator = attribute.ConstructorArguments.Length > 1 ? attribute.ConstructorArguments[1].Value as string : null,

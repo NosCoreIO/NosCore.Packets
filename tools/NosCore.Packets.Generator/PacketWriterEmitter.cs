@@ -29,19 +29,30 @@ namespace NosCore.Packets.Generator
                 return null;
             }
 
-            var header = Symbols.Header(type);
-            if (string.IsNullOrEmpty(header))
+            var hint = type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat).Replace("global::", "").Replace('<', '_').Replace('>', '_') + "Writer.g.cs";
+            string? header;
+            var emitter = new PacketWriterEmitter();
+            string top;
+            try
             {
-                return null;
+                header = Symbols.Header(type);
+                if (string.IsNullOrEmpty(header))
+                {
+                    return null;
+                }
+
+                var fields = Symbols.IndexedProperties(type);
+                var maxIndex = fields.Count == 0 ? 0 : fields[fields.Count - 1].Index.Index;
+                top = emitter.PacketMethod(type.Name, type, new IndexInfo(0), maxIndex, " ", header!, isFromList: false);
+            }
+            catch (UnreadableAttributeException unreadable)
+            {
+                return new GeneratedWriter(hint, Symbols.Name(type), null, $"#error {type.ToDisplayString()} has no packet writer: {unreadable.Message}\n");
             }
 
-            var emitter = new PacketWriterEmitter();
-            var fields = Symbols.IndexedProperties(type);
-            var maxIndex = fields.Count == 0 ? 0 : fields[fields.Count - 1].Index.Index;
-            var top = emitter.PacketMethod(type.Name, type, new IndexInfo(0), maxIndex, " ", header!, isFromList: false);
-
             var packetType = Symbols.Name(type);
-            var className = string.Join("_", ContainingTypes(type).Select(t => t.Name)) + "Writer";
+            // "Outer.Inner" becomes Outer_InnerWriter and a type named "Outer_Inner" Outer__InnerWriter.
+            var className = string.Join("_", ContainingTypes(type).Select(t => t.Name.Replace("_", "__"))) + "Writer";
             var ns = type.ContainingNamespace.IsGlobalNamespace ? null : type.ContainingNamespace.ToDisplayString();
 
             var source = new StringBuilder();
@@ -81,7 +92,6 @@ namespace NosCore.Packets.Generator
                 source.AppendLine("}");
             }
 
-            var hint = type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat).Replace("global::", "").Replace('<', '_').Replace('>', '_') + "Writer.g.cs";
             var writerClass = ns == null ? $"global::{className}" : $"global::{ns}.{className}";
             return new GeneratedWriter(hint, packetType, writerClass, source.ToString());
         }
@@ -190,12 +200,12 @@ namespace NosCore.Packets.Generator
         {
             if (property.IsStatic)
             {
-                return $"{Symbols.Name(property.ContainingType)}.{property.Name}";
+                return $"{Symbols.Name(property.ContainingType)}.{Symbols.Identifier(property.Name)}";
             }
 
             return SymbolEqualityComparer.Default.Equals(property.ContainingType, type)
-                ? $"value.{property.Name}"
-                : $"(({Symbols.Name(property.ContainingType)})value).{property.Name}";
+                ? $"value.{Symbols.Identifier(property.Name)}"
+                : $"(({Symbols.Name(property.ContainingType)})value).{Symbols.Identifier(property.Name)}";
         }
 
         // One field's text with its own separator in front, or null when the field is left off the line.
