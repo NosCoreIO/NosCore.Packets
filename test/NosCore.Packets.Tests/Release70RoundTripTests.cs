@@ -197,6 +197,15 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
+        public void ClientComplWritesThePlayerTypeBeforeTheId()
+        {
+            var packet = new NosCore.Packets.ClientPackets.Player.ComplPacket { CharacterId = 1000001 };
+
+            Assert.AreEqual("compl 1 1000001", Serializer.Serialize(packet));
+            Assert.AreEqual(1000001L, RoundTrip(packet).CharacterId);
+        }
+
+        [TestMethod]
         public void ServerQtHasNoField()
         {
             Assert.IsNotNull(RoundTrip(new ServerQtPacket()));
