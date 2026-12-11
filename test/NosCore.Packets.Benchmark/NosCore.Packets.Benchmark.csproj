@@ -15,6 +15,7 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\..\src\NosCore.Packets\NosCore.Packets.csproj" />
+		<ProjectReference Include="..\..\tools\NosCore.Packets.Generator\NosCore.Packets.Generator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
 	</ItemGroup>
 
 	<ItemGroup>
