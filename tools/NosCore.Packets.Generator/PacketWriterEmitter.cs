@@ -32,16 +32,21 @@ namespace NosCore.Packets.Generator
 
             var hint = type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat).Replace("global::", "").Replace('<', '_').Replace('>', '_') + "Writer.g.cs";
             string? header;
-            // A member cannot share its class's name, and the writer class takes the packet's name.
-            var entryPoint = type.Name == "Write" ? "WritePacket" : "Write";
+            // A member cannot share its class's name or a nested class's, and the writer classes take the packets' names.
             var emitter = new PacketWriterEmitter();
             emitter._methodNames.Add(type.Name);
-            emitter._methodNames.Add(entryPoint);
             foreach (var nested in type.GetTypeMembers())
             {
                 emitter._methodNames.Add(nested.Name);
             }
 
+            var entryPoint = "Write";
+            for (var suffix = 2; emitter._methodNames.Contains(entryPoint); suffix++)
+            {
+                entryPoint = $"Write{suffix}";
+            }
+
+            emitter._methodNames.Add(entryPoint);
             string top;
             try
             {

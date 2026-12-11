@@ -18,7 +18,7 @@ namespace NosCore.Packets.Tests
             typeof(NamingProbe.InnerPacket), typeof(NamingProbe_InnerPacket), typeof(KeywordFieldPacket),
             typeof(Probe_._Packet), typeof(Probe.__Packet),
             typeof(NestingProbe.Outer.PacketWriters.InnerPacket), typeof(NestingProbe.PacketWriters.Outer.InnerPacket),
-            typeof(DerivedAttributesPacket), typeof(Write), typeof(WriteValue),
+            typeof(DerivedAttributesPacket), typeof(Write), typeof(WriteValue), typeof(OuterPacket), typeof(OuterPacket.Write),
         });
 
         [TestMethod]
@@ -53,6 +53,8 @@ namespace NosCore.Packets.Tests
         {
             Assert.AreEqual("write_probe 11", Serializer.Serialize(new Write { Value = 11 }));
             Assert.AreEqual("write_value_probe 12", Serializer.Serialize(new WriteValue { Value = { Value = 12 } }));
+            Assert.AreEqual("outer_probe 13", Serializer.Serialize(new OuterPacket { Value = 13 }));
+            Assert.AreEqual("outer_write_probe 14", Serializer.Serialize(new OuterPacket.Write { Value = 14 }));
         }
 
         [TestMethod]
@@ -136,6 +138,20 @@ namespace NosCore.Packets.Tests
     {
         [PacketIndex(0)]
         public int Value { get; set; }
+    }
+
+    [PacketHeader("outer_probe", Scope.InGame)]
+    public class OuterPacket : PacketBase
+    {
+        [PacketIndex(0)]
+        public int Value { get; set; }
+
+        [PacketHeader("outer_write_probe", Scope.InGame)]
+        public class Write : PacketBase
+        {
+            [PacketIndex(0)]
+            public int Value { get; set; }
+        }
     }
 
     [PacketHeader("write_value_probe", Scope.InGame)]
