@@ -32,7 +32,16 @@ namespace NosCore.Packets.Generator
 
             var hint = type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat).Replace("global::", "").Replace('<', '_').Replace('>', '_') + "Writer.g.cs";
             string? header;
+            // A member cannot share its class's name, and the writer class takes the packet's name.
+            var entryPoint = type.Name == "Write" ? "WritePacket" : "Write";
             var emitter = new PacketWriterEmitter();
+            emitter._methodNames.Add(type.Name);
+            emitter._methodNames.Add(entryPoint);
+            foreach (var nested in type.GetTypeMembers())
+            {
+                emitter._methodNames.Add(nested.Name);
+            }
+
             string top;
             try
             {
@@ -85,7 +94,7 @@ namespace NosCore.Packets.Generator
                 indent += "    ";
             }
 
-            source.AppendLine($"{indent}public static string Write(IPacket packet, bool injected, {Serializer} serializer) =>");
+            source.AppendLine($"{indent}public static string {entryPoint}(IPacket packet, bool injected, {Serializer} serializer) =>");
             source.AppendLine($"{indent}    {top}(({packetType})packet, injected, serializer);");
             foreach (var line in emitter._methods.ToString().Split('\n'))
             {
@@ -102,7 +111,7 @@ namespace NosCore.Packets.Generator
             source.AppendLine("}");
 
             var writerClass = $"global::{ns}.{string.Join(".", classes)}";
-            return new GeneratedWriter(hint, packetType, writerClass, source.ToString());
+            return new GeneratedWriter(hint, packetType, $"{writerClass}.{entryPoint}", source.ToString());
         }
 
         private static IEnumerable<INamedTypeSymbol> ContainingTypes(INamedTypeSymbol type)
