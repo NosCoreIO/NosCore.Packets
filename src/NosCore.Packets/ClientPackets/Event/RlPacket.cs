@@ -12,10 +12,11 @@ namespace NosCore.Packets.ClientPackets.Event
     [PacketHeader("rl", Scope.InGame)]
     public class RlPacket : PacketBase
     {
-        [PacketIndex(0)]
-        public short Type { get; set; }
+        // Both fields are absent from the bare `rl` a raid team's call for members answers with.
+        [PacketIndex(0, IsOptional = true)]
+        public short? Type { get; set; }
 
-        [PacketIndex(1)]
+        [PacketIndex(1, IsOptional = true)]
         public string? CharacterName { get; set; }
     }
 }

@@ -35,6 +35,7 @@
 
 ### Chat
 - [btk](../src/NosCore.Packets/ClientPackets/Chat/BtkPacket.cs) *InTrade | InGame | WhileDead* - at least 500 ms apart
+- [csp_e](../src/NosCore.Packets/ClientPackets/Chat/ClientBubbleEndPacket.cs) *InGame*
 - [csp](../src/NosCore.Packets/ClientPackets/Chat/ClientBubblePacket.cs) *InGame*
 - [say](../src/NosCore.Packets/ClientPackets/Chat/ClientSayPacket.cs) *InTrade | InGame | WhileDead* - at least 500 ms apart
 - [:](../src/NosCore.Packets/ClientPackets/Chat/FamilyChatPacket.cs) *InTrade | InGame | WhileDead* - at least 500 ms apart
@@ -129,6 +130,7 @@
 - [sortopen](../src/NosCore.Packets/ClientPackets/Inventory/SortOpenPacket.cs) *InGame*
 - [u_i](../src/NosCore.Packets/ClientPackets/Inventory/UseItemPacket.cs) *InGame*
 - [wear](../src/NosCore.Packets/ClientPackets/Inventory/WearPacket.cs) *InGame*
+- [wear_pc](../src/NosCore.Packets/ClientPackets/Inventory/WearPcPacket.cs) *InGame*
 
 ### Login
 - [NoS0575](../src/NosCore.Packets/ClientPackets/Login/NoS0575Packet.cs) *OnLoginScreen*
