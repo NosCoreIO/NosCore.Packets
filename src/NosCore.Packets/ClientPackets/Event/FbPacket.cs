@@ -9,10 +9,14 @@ using NosCore.Packets.Enumerations;
 
 namespace NosCore.Packets.ClientPackets.Event
 {
+    // Sent by the Rainbow Battle team window's buttons, after the client's own confirmation.
     [PacketHeader("fb", Scope.InGame)]
     public class FbPacket : PacketBase
     {
         [PacketIndex(0)]
-        public string? Type { get; set; }
+        public FbRequestType Type { get; set; }
+
+        [PacketIndex(1, IsOptional = true)]
+        public long? CharacterId { get; set; }
     }
 }
