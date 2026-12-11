@@ -22,8 +22,9 @@ namespace NosCore.Packets.Generator
         private readonly StringBuilder _methods = new();
         private readonly HashSet<string> _methodNames = new();
 
-        public static GeneratedWriter? Emit(INamedTypeSymbol type)
+        public static GeneratedWriter? Emit(INamedTypeSymbol type, Compilation compilation)
         {
+            AttributeArguments.Compilation = compilation;
             if (type.IsAbstract || type.IsGenericType || !IsAccessible(type) || !Symbols.DerivesFrom(type, Symbols.PacketBase))
             {
                 return null;
@@ -51,9 +52,10 @@ namespace NosCore.Packets.Generator
             }
 
             var packetType = Symbols.Name(type);
-            // Writers sit in a namespace of their own, nested the way their packets are, so that Outer.Inner and
-            // Outer_Inner keep apart and no writer can take the name of a type of the packet's namespace.
-            var ns = type.ContainingNamespace.IsGlobalNamespace ? "PacketWriters" : $"{type.ContainingNamespace.ToDisplayString()}.PacketWriters";
+            // Writers mirror their packet's full name under a root namespace of their own: the packet's namespaces
+            // stay namespaces and its containing types become static classes. C# lets no namespace share its full
+            // name with a type, so no two packets can land on the same writer.
+            var ns = type.ContainingNamespace.IsGlobalNamespace ? "NosCorePacketWriters" : $"NosCorePacketWriters.{type.ContainingNamespace.ToDisplayString()}";
             var classes = ContainingTypes(type).Select(t => t.Name).ToList();
 
             var source = new StringBuilder();

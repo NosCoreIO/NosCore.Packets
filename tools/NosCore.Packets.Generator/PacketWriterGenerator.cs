@@ -25,7 +25,7 @@ namespace NosCore.Packets.Generator
                 .CreateSyntaxProvider(
                     static (node, _) => node is ClassDeclarationSyntax { BaseList: not null },
                     static (syntax, _) => syntax.SemanticModel.GetDeclaredSymbol(syntax.Node) is INamedTypeSymbol type
-                        ? PacketWriterEmitter.Emit(type)
+                        ? PacketWriterEmitter.Emit(type, syntax.SemanticModel.Compilation)
                         : null)
                 .Where(static writer => writer is not null)
                 .Collect();

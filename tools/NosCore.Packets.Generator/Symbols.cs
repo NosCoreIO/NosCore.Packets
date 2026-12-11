@@ -50,7 +50,7 @@ namespace NosCore.Packets.Generator
         public static string Identifier(string name) =>
             Microsoft.CodeAnalysis.CSharp.SyntaxFacts.GetKeywordKind(name) != Microsoft.CodeAnalysis.CSharp.SyntaxKind.None ? "@" + name : name;
 
-        private static string MetadataName(ITypeSymbol type) =>
+        public static string MetadataName(ITypeSymbol type) =>
             type.ContainingNamespace is { IsGlobalNamespace: false } ns ? $"{ns.ToDisplayString()}.{type.MetadataName}" : type.MetadataName;
 
         public static bool DerivesFrom(ITypeSymbol? type, string baseName)
@@ -105,9 +105,10 @@ namespace NosCore.Packets.Generator
                 var attribute = current.GetAttributes().FirstOrDefault(a => DerivesFrom(a.AttributeClass, PacketHeaderAttribute));
                 if (attribute != null)
                 {
-                    RequireExact(attribute, PacketHeaderAttribute);
                     var named = attribute.NamedArguments.FirstOrDefault(a => a.Key == "Identification");
-                    return named.Key != null ? named.Value.Value as string : attribute.ConstructorArguments.FirstOrDefault().Value as string;
+                    return named.Key != null
+                        ? named.Value.Value as string
+                        : AttributeArguments.Of(attribute, PacketHeaderAttribute).TryGetValue("identification", out var header) ? header as string : null;
                 }
             }
 
@@ -147,15 +148,6 @@ namespace NosCore.Packets.Generator
                 .ToList();
         }
 
-        private static void RequireExact(AttributeData attribute, params string[] names)
-        {
-            if (attribute.AttributeClass is { } type && !names.Contains(MetadataName(type)))
-            {
-                throw new UnreadableAttributeException(
-                    $"{MetadataName(type)} derives from {names[0]}; the packet writer generator only reads {string.Join(" and ", names)} themselves.");
-            }
-        }
-
         private static IndexInfo? Index(IPropertySymbol property)
         {
             var attribute = property.GetAttributes().FirstOrDefault(a => DerivesFrom(a.AttributeClass, PacketIndexAttribute));
@@ -164,10 +156,10 @@ namespace NosCore.Packets.Generator
                 return null;
             }
 
-            RequireExact(attribute, PacketIndexAttribute, PacketListIndexAttribute);
-            var info = new IndexInfo((int)attribute.ConstructorArguments[0].Value!)
+            var arguments = AttributeArguments.Of(attribute, PacketIndexAttribute, PacketListIndexAttribute);
+            var info = new IndexInfo(arguments.TryGetValue("index", out var index) && index is int position ? position : 0)
             {
-                SpecialSeparator = attribute.ConstructorArguments.Length > 1 ? attribute.ConstructorArguments[1].Value as string : null,
+                SpecialSeparator = arguments.TryGetValue("specialSeparator", out var separator) ? separator as string : null,
                 IsList = DerivesFrom(attribute.AttributeClass, PacketListIndexAttribute),
             };
 

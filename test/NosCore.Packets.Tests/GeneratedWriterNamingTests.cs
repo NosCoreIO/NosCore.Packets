@@ -17,6 +17,8 @@ namespace NosCore.Packets.Tests
         {
             typeof(NamingProbe.InnerPacket), typeof(NamingProbe_InnerPacket), typeof(KeywordFieldPacket),
             typeof(Probe_._Packet), typeof(Probe.__Packet),
+            typeof(NestingProbe.Outer.PacketWriters.InnerPacket), typeof(NestingProbe.PacketWriters.Outer.InnerPacket),
+            typeof(DerivedAttributesPacket),
         });
 
         [TestMethod]
@@ -31,6 +33,19 @@ namespace NosCore.Packets.Tests
         {
             Assert.AreEqual("left_probe 4", Serializer.Serialize(new Probe_._Packet { Value = 4 }));
             Assert.AreEqual("right_probe 5", Serializer.Serialize(new Probe.__Packet { Value = 5 }));
+        }
+
+        [TestMethod]
+        public void ATypeAndANamespaceOfTheSameShapeKeepTheWritersApart()
+        {
+            Assert.AreEqual("type_probe 6", Serializer.Serialize(new NestingProbe.Outer.PacketWriters.InnerPacket { Value = 6 }));
+            Assert.AreEqual("namespace_probe 7", Serializer.Serialize(new NestingProbe.PacketWriters.Outer.InnerPacket { Value = 7 }));
+        }
+
+        [TestMethod]
+        public void AttributesDerivedFromThePacketAttributesAreFollowedToTheirBase()
+        {
+            Assert.AreEqual("derived_probe 8 9|10", Serializer.Serialize(new DerivedAttributesPacket { First = 8, Second = 9, Third = 10 }));
         }
 
         [TestMethod]
@@ -77,10 +92,65 @@ namespace NosCore.Packets.Tests
         }
     }
 
+    public class ProbeHeaderAttribute(string identification, int unused) : PacketHeaderAttribute(identification, Scope.InGame)
+    {
+        public int Unused { get; } = unused;
+    }
+
+    public class ZeroIndexAttribute : PacketIndexAttribute
+    {
+        public ZeroIndexAttribute() : base(0)
+        {
+        }
+    }
+
+    public class PipeIndexAttribute : PacketIndexAttribute
+    {
+        public PipeIndexAttribute(int index, int unused = 0) : base(index, "|")
+        {
+        }
+    }
+
+    [ProbeHeader("derived_probe", 3)]
+    public class DerivedAttributesPacket : PacketBase
+    {
+        [ZeroIndex]
+        public int First { get; set; }
+
+        [PacketIndex(1)]
+        public int Second { get; set; }
+
+        [PipeIndex(2)]
+        public int Third { get; set; }
+    }
+
     [PacketHeader("keyword_probe", Scope.InGame)]
     public class KeywordFieldPacket : PacketBase
     {
         [PacketIndex(0)]
         public int @class { get; set; }
+    }
+}
+
+namespace NosCore.Packets.Tests.NestingProbe.Outer
+{
+    public static class PacketWriters
+    {
+        [PacketHeader("type_probe", Scope.InGame)]
+        public class InnerPacket : PacketBase
+        {
+            [PacketIndex(0)]
+            public int Value { get; set; }
+        }
+    }
+}
+
+namespace NosCore.Packets.Tests.NestingProbe.PacketWriters.Outer
+{
+    [PacketHeader("namespace_probe", Scope.InGame)]
+    public class InnerPacket : PacketBase
+    {
+        [PacketIndex(0)]
+        public int Value { get; set; }
     }
 }
