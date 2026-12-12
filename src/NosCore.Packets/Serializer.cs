@@ -61,7 +61,7 @@ namespace NosCore.Packets
         // writes the packet inline as a line of its own ("e_info 7 4240 ...") instead of "#e_info^7^4240", and
         // RemoveHeader keeps only its fields ("7^4240").
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public string? WriteAnyPacket(IPacket? value, bool inline, bool isOptional, bool removeHeader = false)
+        public string? WriteAnyPacket(IPacket? value, bool inline, bool isOptional, bool removeHeader)
         {
             if (value == null)
             {
