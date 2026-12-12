@@ -131,6 +131,56 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
+        public void AShelledWeaponRowRoundTrips()
+        {
+            var types = new[]
+            {
+                typeof(RcbListPacket), typeof(RcbListPacket.RcbListElementPacket), typeof(EInfoWeaponPacket), typeof(EInfoShellOptionSubPacket)
+            };
+            var line = new Serializer(types).Serialize(new RcbListPacket
+            {
+                PageIndex = 0,
+                Items = new List<RcbListPacket.RcbListElementPacket?>
+                {
+                    Listing(new EInfoWeaponPacket
+                    {
+                        ItemVNum = 1, ShellOptions =
+                        [
+                            new EInfoShellOptionSubPacket { Level = 1, Type = 1, Value = 50 },
+                            new EInfoShellOptionSubPacket { Level = 2, Type = 15, Value = 12 },
+                        ]
+                    }),
+                    Listing(null)
+                }
+            });
+
+            var read = (RcbListPacket)new Deserializer(types).Deserialize(line);
+
+            Assert.AreEqual(2, read.Items!.Count);
+            var info = (EInfoWeaponPacket?)read.Items[0]!.EInfo;
+            Assert.IsNotNull(info);
+            Assert.AreEqual(2, info.ShellOptions!.Count);
+            Assert.AreEqual((byte)15, info.ShellOptions[1].Type);
+            Assert.IsNull(read.Items[1]!.EInfo);
+        }
+
+        [TestMethod]
+        public void AFilledCardHolderIsReadBackAsACardHolderBesideTheBeadShape()
+        {
+            var deserializer = new Deserializer(new[]
+            {
+                typeof(RcbListPacket), typeof(RcbListPacket.RcbListElementPacket), typeof(EInfoNosMateHolderPacket),
+                typeof(EInfoSpecialistHolderPacket)
+            });
+
+            var read = (RcbListPacket)deserializer.Deserialize("rc_blist 0 7|2|Seller|287|1|0|2000|1377|0|2|0|0|7^287^1^901^35^0^1000^3^2^4^5");
+
+            var info = read.Items![0]!.EInfo as EInfoSpecialistHolderPacket;
+            Assert.IsNotNull(info);
+            Assert.AreEqual(5, info.SlElement);
+        }
+
+        [TestMethod]
         public void AnItemWithoutInfoIsReadBackAsNone()
         {
             var read = (RcbListPacket)Deserializer.Deserialize("rc_blist 0 7|2|Seller|1012|5|0|100|1377|0|2|0|0|-1");
