@@ -18,7 +18,8 @@ namespace NosCore.Packets.Tests
         private static readonly System.Type[] Types =
         {
             typeof(ImpliedListPacket), typeof(ImpliedListItem), typeof(ImpliedPipeItem), typeof(ImpliedSpreadPacket),
-            typeof(ImpliedSpreadPart), typeof(ImpliedHeaderedPacket), typeof(ImpliedInnerPacket),
+            typeof(ImpliedSpreadPart), typeof(ImpliedHeaderedPacket), typeof(ImpliedInnerPacket), typeof(ImpliedPipeValuesPacket),
+            typeof(ImpliedSpacedListPacket),
         };
 
         private static readonly Serializer Serializer = new(Types);
@@ -41,6 +42,33 @@ namespace NosCore.Packets.Tests
             CollectionAssert.AreEqual(new List<short> { 4, 5 }, read.Values);
             Assert.AreEqual(3, read.Items![1]!.Id);
             Assert.AreEqual(8, read.PipeItems![0]!.Level);
+        }
+
+        [TestMethod]
+        public void AValueListJoinsItsItemsWithItsSeparator()
+        {
+            var line = Serializer.Serialize(new ImpliedPipeValuesPacket { Values = new List<int> { 1, 2 } });
+            var read = (ImpliedPipeValuesPacket)Deserializer.Deserialize(line);
+
+            Assert.AreEqual("implied_pipe 1|2", line);
+            CollectionAssert.AreEqual(new List<int> { 1, 2 }, read.Values);
+        }
+
+        [TestMethod]
+        public void ASpacedOutListBeforeAnotherFieldIsCountedByItsItems()
+        {
+            var packet = new ImpliedSpacedListPacket
+            {
+                Pairs = new List<ImpliedListItem?> { new() { Id = 1, Amount = 2 } },
+                Last = 3,
+            };
+
+            var line = Serializer.Serialize(packet);
+            var read = (ImpliedSpacedListPacket)Deserializer.Deserialize(line);
+
+            Assert.AreEqual("implied_spaced 1 2 3", line);
+            Assert.AreEqual(2, read.Pairs![0]!.Amount);
+            Assert.AreEqual(3, read.Last);
         }
 
         [TestMethod]
@@ -80,6 +108,23 @@ namespace NosCore.Packets.Tests.ImpliedRuleServerPackets
 
         [PacketIndex(2, SpecialSeparator = "|")]
         public List<ImpliedPipeItem?>? PipeItems { get; set; }
+    }
+
+    [PacketHeader("implied_pipe", Scope.InGame)]
+    public class ImpliedPipeValuesPacket : PacketBase
+    {
+        [PacketIndex(0, SpecialSeparator = "|")]
+        public List<int>? Values { get; set; }
+    }
+
+    [PacketHeader("implied_spaced", Scope.InGame)]
+    public class ImpliedSpacedListPacket : PacketBase
+    {
+        [PacketIndex(0, SpecialSeparator = " ")]
+        public List<ImpliedListItem?>? Pairs { get; set; }
+
+        [PacketIndex(1)]
+        public int Last { get; set; }
     }
 
     public class ImpliedListItem : PacketBase

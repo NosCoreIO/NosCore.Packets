@@ -311,7 +311,7 @@ namespace NosCore.Packets.Generator
         {
             var element = Symbols.ElementType(type);
             var elementIsPacket = element != null && Symbols.IsPacket(element);
-            var packetSplitter = index.ListSeparator ?? (elementIsPacket ? " " : ".");
+            var packetSplitter = index.ListSeparator ?? (elementIsPacket ? " " : index.SpecialSeparator ?? ".");
             var propertySplitter = elementIsPacket ? index.SpecialSeparator ?? "." : index.SpecialSeparator ?? " ";
             if (element == null || element.SpecialType == SpecialType.System_Object)
             {
