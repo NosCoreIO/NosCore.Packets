@@ -16,7 +16,7 @@ namespace NosCore.Packets.ServerPackets.Player
     public class FishPacket : PacketBase
     {
         [PacketIndex(0)]
-        public byte Type { get; set; }
+        public FishPacketType Type { get; set; }
 
         [PacketIndex(1, IsOptional = true)]
         public List<FishLogRowSubPacket>? Rows { get; set; }

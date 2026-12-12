@@ -13,7 +13,7 @@ namespace NosCore.Packets.ClientPackets.Event
     public class RdPacket : PacketBase
     {
         [PacketIndex(0)]
-        public short Type { get; set; }
+        public RdPacketType Type { get; set; }
 
         [PacketIndex(1)]
         public long CharacterId { get; set; }
