@@ -365,10 +365,12 @@
 - [fmi](../src/NosCore.Packets/ServerPackets/Families/FmiPacket.cs) *InGame*
 - [frank_stc](../src/NosCore.Packets/ServerPackets/Families/FrankStcPacket.cs) *InGame*
 - [fslog_stc](../src/NosCore.Packets/ServerPackets/Families/FslogStcPacket.cs) *InGame*
+- [gcon](../src/NosCore.Packets/ServerPackets/Families/GconPacket.cs) *InGame*
 - [gexp](../src/NosCore.Packets/ServerPackets/Families/GexpPacket.cs) *InGame*
 - [ghis](../src/NosCore.Packets/ServerPackets/Families/GhisPacket.cs) *InGame*
 - [gidx](../src/NosCore.Packets/ServerPackets/Families/GidxPacket.cs) *InTrade | InGame*
 - [ginfo](../src/NosCore.Packets/ServerPackets/Families/GInfoPacket.cs) *InGame*
+- [glv](../src/NosCore.Packets/ServerPackets/Families/GlvPacket.cs) *InGame*
 - [gmbr](../src/NosCore.Packets/ServerPackets/Families/GmbrPacket.cs) *InGame*
 - [gmsg](../src/NosCore.Packets/ServerPackets/Families/GmsgPacket.cs) *InGame*
 - [today_stc](../src/NosCore.Packets/ServerPackets/Families/TodayStcPacket.cs) *InGame*
