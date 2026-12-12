@@ -58,9 +58,10 @@ namespace NosCore.Packets
         }
 
         // A field declared as IPacket can hold any packet, so its writer is looked up from the value. RemoveHash
-        // writes the packet inline as a line of its own ("e_info 7 4240 ...") instead of "#e_info^7^4240".
+        // writes the packet inline as a line of its own ("e_info 7 4240 ...") instead of "#e_info^7^4240", and
+        // RemoveHeader keeps only its fields ("7^4240").
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public string? WriteAnyPacket(IPacket? value, bool inline, bool isOptional)
+        public string? WriteAnyPacket(IPacket? value, bool inline, bool isOptional, bool removeHeader = false)
         {
             if (value == null)
             {
@@ -68,6 +69,12 @@ namespace NosCore.Packets
             }
 
             var written = _writers[value.GetType()].Write(value, !inline, this);
+            if (removeHeader)
+            {
+                var fields = written.IndexOf('^');
+                return fields < 0 ? "" : written[(fields + 1)..];
+            }
+
             return !inline && value is PacketBase { IsWrittenWithoutHash: true } ? written[1..] : written;
         }
     }

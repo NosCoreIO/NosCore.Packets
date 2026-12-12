@@ -283,7 +283,7 @@ namespace NosCore.Packets.Generator
             }
             else if (Symbols.IsIPacket(type))
             {
-                written = $"serializer.WriteAnyPacket({value}, {Bool(index.RemoveHash)}, {Bool(index.IsOptional)})";
+                written = $"serializer.WriteAnyPacket({value}, {Bool(index.RemoveHash)}, {Bool(index.IsOptional)}, {Bool(index.RemoveHeader)})";
             }
             else if (nullable != null)
             {

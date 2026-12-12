@@ -30,7 +30,7 @@ namespace NosCore.Packets.Tests
                     {
                         AuctionId = 28, OwnerId = 1, ItemId = 1012, SoldAmount = 0, Amount = 10, IsPackage = false,
                         Price = 100, Status = BazaarStatusType.OnSale, MinutesLeft = 1438, IsSellerUsingMedal = false,
-                        Unknown = 0, Rarity = 0, Upgrade = 0, EInfo = new EInfoPacket()
+                        Unknown = 0, Rarity = 0, Upgrade = 0, EInfo = null
                     }
                 }
             };

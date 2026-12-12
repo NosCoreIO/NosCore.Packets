@@ -390,6 +390,7 @@
 - [e_info](../src/NosCore.Packets/ServerPackets/Inventory/EInfoFairyBeadPacket.cs) *InGame*
 - [e_info](../src/NosCore.Packets/ServerPackets/Inventory/EInfoFairyPacket.cs) *InGame*
 - [e_info](../src/NosCore.Packets/ServerPackets/Inventory/EInfoJewelryPacket.cs) *InGame*
+- [e_info](../src/NosCore.Packets/ServerPackets/Inventory/EInfoNosMateHolderPacket.cs) *InGame*
 - [e_info](../src/NosCore.Packets/ServerPackets/Inventory/EInfoNpcMonsterPacket.cs) *InGame*
 - [e_info](../src/NosCore.Packets/ServerPackets/Inventory/EInfoPacket.cs) *InGame*
 - [e_info](../src/NosCore.Packets/ServerPackets/Inventory/EInfoPartnerSpecialistHolderPacket.cs) *InGame*

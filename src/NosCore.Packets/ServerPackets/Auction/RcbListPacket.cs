@@ -6,8 +6,8 @@
 
 using System.Collections.Generic;
 using NosCore.Packets.Attributes;
+using NosCore.Packets.Interfaces;
 using NosCore.Packets.Enumerations;
-using NosCore.Packets.ServerPackets.Inventory;
 
 namespace NosCore.Packets.ServerPackets.Auction
 {
@@ -61,8 +61,10 @@ namespace NosCore.Packets.ServerPackets.Auction
             [PacketIndex(11)]
             public long Upgrade { get; set; }
 
-            [PacketIndex(12, RemoveHeader = true)]
-            public EInfoPacket? EInfo { get; set; }
+            // The item's e_info, its fields joined with '^'. The list reads only the bead fields: a filled pet or partner
+            // bead is named after its NosMate and a filled mount bead after its mount.
+            [PacketIndex(12, RemoveHeader = true, EmbeddedHeader = "e_info")]
+            public IPacket? EInfo { get; set; }
         }
     }
 }

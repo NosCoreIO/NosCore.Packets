@@ -31,8 +31,6 @@ namespace NosCore.Packets.Tests
         private static readonly Dictionary<string, string> Unreadable = new()
         {
             ["SayItemPacket"] = "carries an e_info",
-            ["RcbListPacket"] = "carries an e_info",
-            ["RcsListPacket"] = "carries an e_info",
         };
 
         private static bool IsServerPacket(Type type) => type.Namespace?.Contains(".ServerPackets", StringComparison.Ordinal) == true;

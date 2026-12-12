@@ -30,6 +30,9 @@ namespace NosCore.Packets.Attributes
 
         public bool RemoveHeader { get; set; }
 
+        // The header a packet field written with RemoveHeader is read back with, when the field is declared as IPacket.
+        public string? EmbeddedHeader { get; set; }
+
         public bool RemoveHash { get; set; }
 
         public bool EscapeSpaces { get; set; }
