@@ -11,7 +11,6 @@ using NosCore.Packets.Enumerations;
 namespace NosCore.Packets.ClientPackets.Movement
 {
     [PacketHeader("walk", Scope.InGame)]
-    [MinimumInterval(Milliseconds = 50)]
     public class WalkPacket : PacketBase
     {
         [Range(0, short.MaxValue)]

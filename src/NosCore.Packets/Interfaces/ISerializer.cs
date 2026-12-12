@@ -13,7 +13,5 @@ namespace NosCore.Packets.Interfaces
         string Serialize(IPacket packet);
 
         string Serialize(IEnumerable<IPacket> packet);
-
-        void Initialize<T>() where T : PacketBase;
     }
 }

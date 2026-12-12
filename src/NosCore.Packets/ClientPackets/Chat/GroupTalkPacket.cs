@@ -10,7 +10,6 @@ using NosCore.Packets.Enumerations;
 namespace NosCore.Packets.ClientPackets.Chat
 {
     [PacketHeader(";", Scope.InGame | Scope.InTrade | Scope.WhileDead)]
-    [MinimumInterval(Milliseconds = 500)]
     public class GroupTalkPacket : PacketBase
     {
         [PacketIndex(0)]

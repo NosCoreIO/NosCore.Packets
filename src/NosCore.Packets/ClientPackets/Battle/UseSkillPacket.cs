@@ -12,7 +12,6 @@ namespace NosCore.Packets.ClientPackets.Battle
 {
     [PacketHeader("u_s", Scope.InGame)]
     [RefusedWhile(SenderState.Vehicled)]
-    [MinimumInterval(Milliseconds = 100)]
     public class UseSkillPacket : PacketBase
     {
         [PacketIndex(0)]

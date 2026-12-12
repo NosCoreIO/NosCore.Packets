@@ -17,17 +17,16 @@ using VerifyTests;
 
 namespace NosCore.Packets.Tests
 {
-    // Pins the wire output of every headered packet in the assembly, so the swap from
-    // the expression-tree serializer to generated code can be proven byte-identical
-    // rather than argued about. The approved snapshot IS the specification: if a
-    // generator change alters any of these lines, this test says exactly which.
+    // Pins the wire output of every headered packet in the assembly. The approved snapshot
+    // is the specification: if a generator change alters any of these lines, this test
+    // says exactly which.
     [TestClass]
     public class SerializerCorpusTests : VerifyBase
     {
         private static readonly ISerializer Engine = new Serializer(PacketCorpus.SerializableTypes.ToList());
 
         [TestMethod]
-        public Task ExpressionTreeSerializerOutputIsPinnedForEveryPacket()
+        public Task SerializerOutputIsPinnedForEveryPacket()
         {
             var sb = new StringBuilder();
 
@@ -94,7 +93,7 @@ namespace NosCore.Packets.Tests
                 $"packet simple-name collisions changed:{Environment.NewLine}{string.Join(Environment.NewLine, collisions)}");
         }
 
-        // Two seeds per packet: one exercises the populated path, the other shifts every
+        // Three seeds per packet: one exercises the populated path, the others shift every
         // value so an off-by-one in separator or optional-run handling cannot hide behind
         // a coincidence. Colliding simple names are disambiguated by namespace so each
         // snapshot line maps to exactly one type.
@@ -105,7 +104,7 @@ namespace NosCore.Packets.Tests
                 var id = KnownSimpleNameCollisions.Contains(type.Name)
                     ? $"{type.Namespace}.{type.Name}"
                     : type.Name;
-                foreach (var seed in new[] { 1, 7 })
+                foreach (var seed in new[] { 1, 7, 42 })
                 {
                     string result;
                     try

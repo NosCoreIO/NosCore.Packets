@@ -10,7 +10,7 @@
 - [ncif](../src/NosCore.Packets/ClientPackets/Battle/NcifPacket.cs) *InTrade | InGame | WhileDead*
 - [u_as](../src/NosCore.Packets/ClientPackets/Battle/UseAoeSkillPacket.cs) *InGame*
 - [ob_a](../src/NosCore.Packets/ClientPackets/Battle/UseIconFalconSkillPacket.cs) *InGame*
-- [u_s](../src/NosCore.Packets/ClientPackets/Battle/UseSkillPacket.cs) *InGame* - refused while Vehicled, at least 100 ms apart
+- [u_s](../src/NosCore.Packets/ClientPackets/Battle/UseSkillPacket.cs) *InGame* - refused while Vehicled
 
 ### BattlePassGift
 - [bp_msel](../src/NosCore.Packets/ClientPackets/BattlePassGift/BpMselPacket.cs) *InGame*
@@ -34,15 +34,15 @@
 - [select](../src/NosCore.Packets/ClientPackets/CharacterSelectionScreen/SelectPacket.cs) *OnCharacterScreen*
 
 ### Chat
-- [btk](../src/NosCore.Packets/ClientPackets/Chat/BtkPacket.cs) *InTrade | InGame | WhileDead* - at least 500 ms apart
+- [btk](../src/NosCore.Packets/ClientPackets/Chat/BtkPacket.cs) *InTrade | InGame | WhileDead*
 - [csp_e](../src/NosCore.Packets/ClientPackets/Chat/ClientBubbleEndPacket.cs) *InGame*
 - [csp](../src/NosCore.Packets/ClientPackets/Chat/ClientBubblePacket.cs) *InGame*
-- [say](../src/NosCore.Packets/ClientPackets/Chat/ClientSayPacket.cs) *InTrade | InGame | WhileDead* - at least 500 ms apart
-- [:](../src/NosCore.Packets/ClientPackets/Chat/FamilyChatPacket.cs) *InTrade | InGame | WhileDead* - at least 500 ms apart
-- [;](../src/NosCore.Packets/ClientPackets/Chat/GroupTalkPacket.cs) *InTrade | InGame | WhileDead* - at least 500 ms apart
-- [hero](../src/NosCore.Packets/ClientPackets/Chat/HeroPacket.cs) *InTrade | InGame | WhileDead* - at least 3000 ms apart
+- [say](../src/NosCore.Packets/ClientPackets/Chat/ClientSayPacket.cs) *InTrade | InGame | WhileDead*
+- [:](../src/NosCore.Packets/ClientPackets/Chat/FamilyChatPacket.cs) *InTrade | InGame | WhileDead*
+- [;](../src/NosCore.Packets/ClientPackets/Chat/GroupTalkPacket.cs) *InTrade | InGame | WhileDead*
+- [hero](../src/NosCore.Packets/ClientPackets/Chat/HeroPacket.cs) *InTrade | InGame | WhileDead*
 - [!](../src/NosCore.Packets/ClientPackets/Chat/TimeSpaceTalkPacket.cs) *InGame*
-- [/](../src/NosCore.Packets/ClientPackets/Chat/WhisperPacket.cs) *InTrade | InGame | WhileDead* - at least 500 ms apart
+- [/](../src/NosCore.Packets/ClientPackets/Chat/WhisperPacket.cs) *InTrade | InGame | WhileDead*
 
 ### ClientPackets
 - [lbs](../src/NosCore.Packets/ClientPackets/ClientPackets/LbsPacket.cs) *InTrade | InGame*
@@ -142,7 +142,7 @@
 - [ptctl](../src/NosCore.Packets/ClientPackets/Mates/PtctlPacket.cs) *InGame*
 - [say_p](../src/NosCore.Packets/ClientPackets/Mates/SayPPacket.cs) *InGame*
 - [suctl](../src/NosCore.Packets/ClientPackets/Mates/SuCtlPacket.cs) *InGame*
-- [u_pet](../src/NosCore.Packets/ClientPackets/Mates/UpetPacket.cs) *InGame* - at least 100 ms apart
+- [u_pet](../src/NosCore.Packets/ClientPackets/Mates/UpetPacket.cs) *InGame*
 - [u_ps](../src/NosCore.Packets/ClientPackets/Mates/UpsPacket.cs) *InGame*
 
 ### Miniland
@@ -154,11 +154,11 @@
 - [useobj](../src/NosCore.Packets/ClientPackets/Miniland/UseObjPacket.cs) *InGame*
 
 ### Movement
-- [dir](../src/NosCore.Packets/ClientPackets/Movement/ClientDirPacket.cs) *InTrade | InGame* - at least 100 ms apart
+- [dir](../src/NosCore.Packets/ClientPackets/Movement/ClientDirPacket.cs) *InTrade | InGame*
 - [preq](../src/NosCore.Packets/ClientPackets/Movement/PreqPacket.cs) *InTrade | InGame*
 - [pulse](../src/NosCore.Packets/ClientPackets/Movement/PulsePacket.cs) *InTrade | InGame | WhileDead*
 - [rest](../src/NosCore.Packets/ClientPackets/Movement/SitPacket.cs) *InTrade | InGame*
-- [walk](../src/NosCore.Packets/ClientPackets/Movement/WalkPacket.cs) *InGame* - at least 50 ms apart
+- [walk](../src/NosCore.Packets/ClientPackets/Movement/WalkPacket.cs) *InGame*
 
 ### Npcs
 - [n_run](../src/NosCore.Packets/ClientPackets/Npcs/NrunPacket.cs) *InGame*

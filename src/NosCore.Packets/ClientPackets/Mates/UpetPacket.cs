@@ -11,7 +11,6 @@ using NosCore.Shared.Enumerations;
 namespace NosCore.Packets.ClientPackets.Mates
 {
     [PacketHeader("u_pet", Scope.InGame)]
-    [MinimumInterval(Milliseconds = 100)]
     public class UpetPacket : PacketBase
     {
         [PacketIndex(0)]

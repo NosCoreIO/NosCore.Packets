@@ -11,11 +11,11 @@ using System.Linq;
 using System.Net.Http;
 using System.Reflection;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using Newtonsoft.Json;
 using NosCore.Packets.Attributes;
 using NosCore.Packets.Enumerations;
 using NosCore.Packets.Interfaces;
@@ -63,10 +63,6 @@ namespace NosCore.Packets.Tests
             var rules = packet.GetCustomAttributes<RefusedWhileAttribute>()
                 .Select(r => $"refused while {r.States}" + (r.Message is { } message ? $" ({message})" : string.Empty))
                 .ToList();
-            if (packet.GetCustomAttribute<MinimumIntervalAttribute>() is { } interval)
-            {
-                rules.Add($"at least {interval.Milliseconds} ms apart");
-            }
 
             return rules.Count == 0 ? string.Empty : $" - {string.Join(", ", rules)}";
         }
@@ -253,7 +249,7 @@ namespace NosCore.Packets.Tests
             var fileName = "Game18NConstString";
             var file = $"{path}{fileName}.verified.cs";
             var result = await File.ReadAllTextAsync(file);
-            Assert.AreEqual("[]", JsonConvert.SerializeObject(nullvalues));
+            Assert.AreEqual("[]", JsonSerializer.Serialize(nullvalues));
             var settings = new VerifySettings();
             settings.UseDirectory(path);
             settings.UseFileName(fileName);
