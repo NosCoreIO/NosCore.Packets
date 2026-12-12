@@ -12,6 +12,7 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
 using NosCore.Packets.Interfaces;
+using NosCore.Packets.Reading;
 
 namespace NosCore.Packets
 {
@@ -43,12 +44,19 @@ namespace NosCore.Packets
 
         private static readonly ConcurrentDictionary<Type, Shape> Shapes = new();
 
-        private readonly record struct Field(string Name, Type Type, Func<object, object?> Read, bool IsEnum, bool Required);
+        internal readonly record struct Field(string Name, Type Type, Func<object, object?> Read, bool IsEnum, bool Required);
 
         // Only the fields that can fail a check: an enum, or a reference that must not be null.
-        private sealed record Shape(Field[] Fields, bool HasAttributes);
+        internal sealed record Shape(Field[] Fields, bool HasAttributes);
 
         private static Shape ShapeOf(Type type) => Shapes.GetOrAdd(type, static t =>
+            PacketAccessors.TryGet(t, out var accessor) && accessor.Checks is { } checks
+                ? new Shape(checks.Select(check => new Field(check.Name, check.Type, check.Read, check.IsEnum, check.Required)).ToArray(),
+                    accessor.HasValidationAttributes)
+                : ReflectedShape(t));
+
+        // The shape of a packet declared where the generator did not run.
+        internal static Shape ReflectedShape(Type t)
         {
             var baseNames = typeof(PacketBase).GetProperties().Select(o => o.Name).ToHashSet();
             var nullability = new NullabilityInfoContext();
@@ -64,7 +72,7 @@ namespace NosCore.Packets
                 || t.IsDefined(typeof(ValidationAttribute), true)
                 || t.GetProperties().Any(x => x.IsDefined(typeof(ValidationAttribute), true));
             return new Shape(fields, hasAttributes);
-        });
+        }
 
         private static Func<object, object?> Getter(Type type, PropertyInfo property)
         {

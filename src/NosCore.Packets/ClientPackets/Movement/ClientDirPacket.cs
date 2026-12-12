@@ -12,7 +12,6 @@ using NosCore.Shared.Enumerations;
 namespace NosCore.Packets.ClientPackets.Movement
 {
     [PacketHeader("dir", Scope.InGame | Scope.InTrade)]
-    [MinimumInterval(Milliseconds = 100)]
     public class ClientDirPacket : PacketBase
     {
         [PacketIndex(0)]

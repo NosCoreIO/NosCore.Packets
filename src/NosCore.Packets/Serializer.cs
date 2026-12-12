@@ -27,8 +27,6 @@ namespace NosCore.Packets
             }
         }
 
-        public void Initialize<T>() where T : PacketBase => Initialize(typeof(T));
-
         private void Initialize(Type type)
         {
             var header = type.GetCustomAttribute<PacketHeaderAttribute>()?.Identification;

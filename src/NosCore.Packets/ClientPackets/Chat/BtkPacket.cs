@@ -10,7 +10,6 @@ using NosCore.Packets.Enumerations;
 namespace NosCore.Packets.ClientPackets.Chat
 {
     [PacketHeader("btk", Scope.InGame | Scope.InTrade | Scope.WhileDead)]
-    [MinimumInterval(Milliseconds = 500)]
     public class BtkPacket : PacketBase
     {
         [PacketIndex(0)]

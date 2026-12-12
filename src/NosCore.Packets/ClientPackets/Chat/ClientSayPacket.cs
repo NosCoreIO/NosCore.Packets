@@ -10,7 +10,6 @@ using NosCore.Packets.Enumerations;
 namespace NosCore.Packets.ClientPackets.Chat
 {
     [PacketHeader("say", Scope.InGame | Scope.InTrade | Scope.WhileDead)]
-    [MinimumInterval(Milliseconds = 500)]
     public class ClientSayPacket : PacketBase
     {
         [PacketIndex(0)]

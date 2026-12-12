@@ -16,6 +16,7 @@ using System.Reflection;
 using System.Threading;
 using NosCore.Packets.Attributes;
 using NosCore.Packets.Interfaces;
+using NosCore.Packets.Reading;
 
 namespace NosCore.Packets
 {
@@ -50,8 +51,9 @@ namespace NosCore.Packets
         public static object GetDefaultValue(this Type type)
         {
             ArgumentNullException.ThrowIfNull(type);
-            return Defaults.GetOrAdd(type, static type => Expression.Lambda<Func<object?>>(
-                Expression.Convert(Expression.Default(type), typeof(object))).Compile())()!;
+            return Defaults.GetOrAdd(type, static type => type.IsValueType && Nullable.GetUnderlyingType(type) == null
+                ? () => Activator.CreateInstance(type)
+                : static () => null)()!;
         }
 
         //https://stackoverflow.com/questions/35913495/moving-from-reflection-to-expression-tree
@@ -101,10 +103,9 @@ namespace NosCore.Packets
         // header is also held by one of the types read as whole lines.
         public Deserializer(IEnumerable<Type> types, IEnumerable<Type> nestedTypes) : this(types)
         {
-            var creatorMethod = typeof(Deserializer).GetMethod(nameof(CreateTypeCreator), BindingFlags.NonPublic | BindingFlags.Static)!;
             foreach (var type in nestedTypes)
             {
-                var creator = (TypeCreator)creatorMethod.MakeGenericMethod(type).Invoke(null, null)!;
+                var creator = CreateTypeCreator(type);
                 var header = type.GetCustomAttribute<PacketHeaderAttribute>()?.Identification ?? type.Name;
                 _nestedDeserializerDictionary[header] = creator;
                 foreach (var alias in type.GetCustomAttributes<PacketHeaderAliasAttribute>())
@@ -116,21 +117,20 @@ namespace NosCore.Packets
 
         public Deserializer(IEnumerable<Type> types)
         {
-            var deserializerMethod = typeof(Deserializer).GetMethod(nameof(Initialize));
             foreach (var type in types)
             {
-                deserializerMethod!.MakeGenericMethod(type).Invoke(this, null);
+                Register(type);
             }
         }
 
-        public void Initialize<T>() where T : PacketBase
+        private void Register(Type type)
         {
             _creatorsByType = null;
-            var headerAttribute = typeof(T).GetCustomAttribute<PacketHeaderAttribute>();
+            var headerAttribute = type.GetCustomAttribute<PacketHeaderAttribute>();
             var header = headerAttribute?.Identification;
-            if (_packetDeserializerDictionary.ContainsKey(header ?? typeof(T).Name))
+            if (_packetDeserializerDictionary.ContainsKey(header ?? type.Name))
             {
-                if (typeof(T).Namespace!.Contains("ServerPackets"))
+                if (type.Namespace!.Contains("ServerPackets"))
                 {
                     if (headerAttribute?.AllowDuplicateHeader == true
                         && _packetDeserializerDictionary[header!].PacketType!.Namespace!.Contains("ServerPackets"))
@@ -141,19 +141,19 @@ namespace NosCore.Packets
                             _sharedHeaders.Add(header!, shared);
                         }
 
-                        shared.Add(CreateTypeCreator<T>());
+                        shared.Add(CreateTypeCreator(type));
                     }
 
                     return;
                 }
 
-                _packetDeserializerDictionary.Remove(header ?? typeof(T).Name);
-                _sharedHeaders.Remove(header ?? typeof(T).Name);
+                _packetDeserializerDictionary.Remove(header ?? type.Name);
+                _sharedHeaders.Remove(header ?? type.Name);
             }
 
-            var creator = CreateTypeCreator<T>();
-            _packetDeserializerDictionary.Add(header ?? typeof(T).Name, creator);
-            var aliases = typeof(T).GetCustomAttributes<PacketHeaderAliasAttribute>().Select(s => s.Identification);
+            var creator = CreateTypeCreator(type);
+            _packetDeserializerDictionary.Add(header ?? type.Name, creator);
+            var aliases = type.GetCustomAttributes<PacketHeaderAliasAttribute>().Select(s => s.Identification);
             foreach (var alias in aliases)
             {
                 if (_packetDeserializerDictionary.ContainsKey(alias) &&
@@ -165,27 +165,27 @@ namespace NosCore.Packets
             }
         }
 
-        private static TypeCreator CreateTypeCreator<T>() where T : PacketBase
+        private static TypeCreator CreateTypeCreator(Type type)
         {
-            var layout = PacketLayout.Of(typeof(T));
-            var ctor = typeof(T).GetConstructors(BindingFlags.Instance | BindingFlags.Public)
-                .OrderBy(x => x.GetParameters().Length).First();
-            var create = Expression.Lambda<Func<object>>(Expression.New(ctor,
-                ctor.GetParameters().Select(p => Expression.Default(p.ParameterType)))).Compile();
+            var layout = PacketLayout.Of(type);
+            PacketAccessors.TryGet(type, out var accessor);
+            var create = accessor?.Create ?? Constructor(type);
 
             var setters = new Action<object, object?>[layout.Fields.Length];
             var dictionary = new Dictionary<Tuple<Type, PacketIndexAttribute, string, IEnumerable<ValidationAttribute>>, Delegate>();
             for (var position = 0; position < layout.Fields.Length; position++)
             {
                 var field = layout.Fields[position];
-                setters[position] = Setter(typeof(T), field.Property);
+                setters[position] = accessor != null && accessor.Setters.TryGetValue(field.Name, out var generated)
+                    ? generated
+                    : Setter(type, field.Property);
                 dictionary.Add(Tuple.Create(field.Type, field.Index, field.Name, field.Property.GetCustomAttributes(true).OfType<ValidationAttribute>()), setters[position]);
             }
 
             var first = layout.Fields.FirstOrDefault(field => field.Index.Index == 0);
             return new TypeCreator
             {
-                PacketType = typeof(T),
+                PacketType = type,
                 PropertyAmount = layout.MaxIndex,
                 Constructor = create,
                 PacketDeserializerDictionary = dictionary,
@@ -194,8 +194,18 @@ namespace NosCore.Packets
                 Setters = setters,
                 FirstField = first,
                 // A getter that failed is tried again on the next line rather than failing every line after it.
-                FirstFieldDefault = new Lazy<object?>(() => first?.Property.GetValue(create()), LazyThreadSafetyMode.PublicationOnly),
+                FirstFieldDefault = new Lazy<object?>(() => first == null ? null
+                    : accessor != null && accessor.Getters.TryGetValue(first.Name, out var read) ? read(create()) : first.Property.GetValue(create()),
+                    LazyThreadSafetyMode.PublicationOnly),
             };
+        }
+
+        private static Func<object> Constructor(Type type)
+        {
+            var ctor = type.GetConstructors(BindingFlags.Instance | BindingFlags.Public)
+                .OrderBy(x => x.GetParameters().Length).First();
+            return Expression.Lambda<Func<object>>(Expression.New(ctor,
+                ctor.GetParameters().Select(p => Expression.Default(p.ParameterType)))).Compile();
         }
 
         private static Action<object, object?> Setter(Type packetType, PropertyInfo property)
@@ -206,7 +216,7 @@ namespace NosCore.Packets
             // A field computed from the others is read past and not stored.
             if (!property.CanWrite)
             {
-                return Expression.Lambda<Action<object, object?>>(Expression.Empty(), packet, value).Compile();
+                return static (_, _) => { };
             }
 
             var type = property.PropertyType;

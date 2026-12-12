@@ -13,6 +13,7 @@ using System.Linq.Expressions;
 using System.Reflection;
 using NosCore.Packets.Attributes;
 using NosCore.Packets.Interfaces;
+using NosCore.Packets.Reading;
 
 namespace NosCore.Packets
 {
@@ -228,6 +229,12 @@ namespace NosCore.Packets
             if (packetType.GetProperty(field) is not { } property)
             {
                 _read = static _ => null;
+                return;
+            }
+
+            if (PacketAccessors.TryGet(packetType, out var accessor) && accessor.Getters.TryGetValue(field, out var read))
+            {
+                _read = read;
                 return;
             }
 
