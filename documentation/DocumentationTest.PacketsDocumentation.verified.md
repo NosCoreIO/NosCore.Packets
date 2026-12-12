@@ -256,6 +256,8 @@
 - [gb](../src/NosCore.Packets/ServerPackets/Bank/GbPacket.cs) *InGame*
 
 ### Battle
+- [act](../src/NosCore.Packets/ServerPackets/Battle/ActPacket.cs) *InGame*
+- [bf_d](../src/NosCore.Packets/ServerPackets/Battle/BfdPacket.cs) *InGame*
 - [bf_e](../src/NosCore.Packets/ServerPackets/Battle/BfePacket.cs) *InGame*
 - [bf](../src/NosCore.Packets/ServerPackets/Battle/BfPacket.cs) *InGame*
 - [bs](../src/NosCore.Packets/ServerPackets/Battle/BsPacket.cs) *InGame*
@@ -264,6 +266,7 @@
 - [ct](../src/NosCore.Packets/ServerPackets/Battle/CtPacket.cs) *InGame*
 - [die](../src/NosCore.Packets/ServerPackets/Battle/DiePacket.cs) *InGame*
 - [dm](../src/NosCore.Packets/ServerPackets/Battle/DmPacket.cs) *InGame*
+- [hawk_s](../src/NosCore.Packets/ServerPackets/Battle/HawkSPacket.cs) *InGame*
 - [ms_c](../src/NosCore.Packets/ServerPackets/Battle/MscPacket.cs) *InGame*
 - [mslot](../src/NosCore.Packets/ServerPackets/Battle/MslotPacket.cs) *InGame*
 - [psr](../src/NosCore.Packets/ServerPackets/Battle/PsrPacket.cs) *InGame*
@@ -394,6 +397,7 @@
 - [e_info](../src/NosCore.Packets/ServerPackets/Inventory/EInfoWeaponPacket.cs) *InGame*
 - [eq](../src/NosCore.Packets/ServerPackets/Inventory/EqPacket.cs) *InGame*
 - [equip](../src/NosCore.Packets/ServerPackets/Inventory/EquipPacket.cs) *InGame*
+- [equp](../src/NosCore.Packets/ServerPackets/Inventory/EqupPacket.cs) *InGame*
 - [exts](../src/NosCore.Packets/ServerPackets/Inventory/ExtsPacket.cs) *InGame*
 - [gold](../src/NosCore.Packets/ServerPackets/Inventory/GoldPacket.cs) *InGame*
 - [inv](../src/NosCore.Packets/ServerPackets/Inventory/InvPacket.cs) *InGame*

@@ -16,6 +16,7 @@ namespace NosCore.Packets.ServerPackets.Npcs
         [PacketIndex(0)]
         public VisualType Type { get; set; }
 
+        // -1 closes the NPC dialog the client has open.
         [PacketIndex(1)]
         public long TargetId { get; set; }
 
