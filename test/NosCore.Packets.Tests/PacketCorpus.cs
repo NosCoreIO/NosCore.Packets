@@ -61,7 +61,10 @@ namespace NosCore.Packets.Tests
                     continue;
                 }
 
-                var value = ValueFor(property.PropertyType, counter, depth);
+                // A packet written without its header can only be one of the packets of the header it is read with.
+                var value = property.GetCustomAttributes(true).OfType<PacketIndexAttribute>().First().EmbeddedHeader is { } embedded
+                    ? depth > 2 ? null : Populate(PacketTypes.First(t => t.GetCustomAttribute<PacketHeaderAttribute>()?.Identification == embedded), counter, depth + 1)
+                    : ValueFor(property.PropertyType, counter, depth);
                 if (value == null)
                 {
                     continue;

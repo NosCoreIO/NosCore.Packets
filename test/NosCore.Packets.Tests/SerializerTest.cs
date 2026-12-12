@@ -52,6 +52,7 @@ namespace NosCore.Packets.Tests
             new[]
             {
                 typeof(ClistPacket),
+                typeof(EInfoNosMateHolderPacket),
                 typeof(ServerExcListPacket),
                 typeof(MlistPacket),
                 typeof(MlistMaterialsPacket),
@@ -561,7 +562,11 @@ namespace NosCore.Packets.Tests
                             Unknown = 9,
                             Rarity = 10 ,
                             Upgrade = 11,
-                            EInfo = new EInfoPacket()
+                            EInfo = new EInfoNosMateHolderPacket
+                            {
+                                ItemVNum = 285, IsFull = true, HoldingVNum = 2105, Level = 35, Xp = 0, XpMaximum = 1000,
+                                AttackLevel = 3, DefenceLevel = 2, StarRating = 4
+                            }
                         },
                        new RcbListPacket.RcbListElementPacket
                        {
@@ -577,12 +582,12 @@ namespace NosCore.Packets.Tests
                            Unknown = 9,
                            Rarity = 10 ,
                            Upgrade = 11,
-                           EInfo = new EInfoPacket()
+                           EInfo = new EInfoNosMateHolderPacket { ItemVNum = 285 }
                        }
                    }
                 }
             );
-            Assert.AreEqual($"rc_blist 1 1|2|test|3|4|0|6|7|0|9|10|11|0^0^0^0^0 1|2|test|3|4|0|6|7|0|9|10|11|0^0^0^0^0", packet);
+            Assert.AreEqual("rc_blist 1 1|2|test|3|4|0|6|7|0|9|10|11|7^285^1^2105^35^0^1000^3^2^4 1|2|test|3|4|0|6|7|0|9|10|11|7^285^0", packet);
         }
 
         [TestMethod]
