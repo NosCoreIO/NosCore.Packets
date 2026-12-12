@@ -7,6 +7,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NosCore.Packets.Enumerations;
 using NosCore.Packets.Interfaces;
 using NosCore.Packets.ServerPackets.Player;
 
@@ -23,7 +24,7 @@ namespace NosCore.Packets.Tests
         {
             var wire = Serializer.Serialize(new FishPacket
             {
-                Type = 0,
+                Type = FishPacketType.Login,
                 Rows = new List<FishLogRowSubPacket>
                 {
                     new() { Index = 0, A = 0, B = 0 },
@@ -53,7 +54,7 @@ namespace NosCore.Packets.Tests
         [TestMethod]
         public void AFishPacketWithoutALogWritesOnlyItsType()
         {
-            Assert.AreEqual("fish 2", Serializer.Serialize(new FishPacket { Type = 2 }));
+            Assert.AreEqual("fish 2", Serializer.Serialize(new FishPacket { Type = FishPacketType.Fishing }));
         }
 
         [TestMethod]

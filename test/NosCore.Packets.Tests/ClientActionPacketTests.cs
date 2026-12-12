@@ -12,13 +12,13 @@ using NosCore.Packets.Enumerations;
 
 namespace NosCore.Packets.Tests
 {
-    // Lines as the client builds them for the team window, the speech bubble, the partner card and the raid call.
+    // Lines as the client builds them for the team window, the speech bubble, the partner card and the raid team.
     [TestClass]
     public class ClientActionPacketTests
     {
         private static readonly Deserializer Deserializer = new(new[]
         {
-            typeof(FbPacket), typeof(ClientBubbleEndPacket), typeof(WearPcPacket), typeof(RlPacket)
+            typeof(FbPacket), typeof(ClientBubbleEndPacket), typeof(WearPcPacket), typeof(RlPacket), typeof(RdPacket)
         });
 
         private static readonly Serializer Serializer = new(new[] { typeof(RlPacket) });
@@ -53,6 +53,24 @@ namespace NosCore.Packets.Tests
 
             Assert.AreEqual((byte)3, packet.InventorySlot);
             Assert.AreEqual((byte)2, packet.PartnerSlot);
+        }
+
+        [TestMethod]
+        public void ARaidCallAnswerIsReadAsItsRequest()
+        {
+            var packet = (RlPacket)Deserializer.Deserialize("rl 1 Tester");
+
+            Assert.AreEqual(RlPacketType.WantToRegister, packet.Type);
+            Assert.AreEqual("Tester", packet.CharacterName);
+        }
+
+        [TestMethod]
+        public void ARaidTeamKickIsReadAsItsRequest()
+        {
+            var packet = (RdPacket)Deserializer.Deserialize("rd 3 42");
+
+            Assert.AreEqual(RdPacketType.Kick, packet.Type);
+            Assert.AreEqual(42L, packet.CharacterId);
         }
 
         [TestMethod]
