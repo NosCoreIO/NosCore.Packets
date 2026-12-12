@@ -148,9 +148,9 @@ namespace NosCore.Packets
                 MinusOneIsDefault = !(Enum.TryParse(enumType, "-1", out var minusOne) && Enum.IsDefined(enumType, minusOne!));
             }
 
-            if (property.GetCustomAttribute<PacketPresentWhenAttribute>() is { } presentWhen)
+            foreach (var presentWhen in property.GetCustomAttributes<PacketPresentWhenAttribute>().Reverse())
             {
-                PresentWhen = new FieldCondition(packetType, presentWhen.Field, presentWhen.Values);
+                PresentWhen = new FieldCondition(packetType, presentWhen.Field, presentWhen.Values, PresentWhen);
             }
 
             if (Type == typeof(Game18NArguments) && property.GetCustomAttribute<PacketFreeTextWhenAttribute>() is { } freeTextWhen)
@@ -219,10 +219,12 @@ namespace NosCore.Packets
     {
         private readonly Func<object, object?> _read;
         private readonly object[] _values;
+        private readonly FieldCondition? _also;
 
-        public FieldCondition(Type packetType, string field, object[] values)
+        public FieldCondition(Type packetType, string field, object[] values, FieldCondition? also = null)
         {
             _values = values;
+            _also = also;
             if (packetType.GetProperty(field) is not { } property)
             {
                 _read = static _ => null;
@@ -242,7 +244,7 @@ namespace NosCore.Packets
             {
                 if (Equals(expected, value))
                 {
-                    return true;
+                    return _also?.Holds(packet) ?? true;
                 }
             }
 
