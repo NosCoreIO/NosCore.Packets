@@ -165,6 +165,43 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
+        public void AShelledWeaponSaleRowRoundTrips()
+        {
+            var types = new[]
+            {
+                typeof(RcsListPacket), typeof(RcsListPacket.RcsListElementPacket), typeof(EInfoWeaponPacket), typeof(EInfoShellOptionSubPacket)
+            };
+            var line = new Serializer(types).Serialize(new RcsListPacket
+            {
+                PageNumber = 0,
+                Filter = BazaarStatusType.Default,
+                Items = new List<RcsListPacket.RcsListElementPacket?>
+                {
+                    new()
+                    {
+                        AuctionId = 3, OwnerId = 1, ItemId = 1, Amount = 1, Price = 50, Status = BazaarStatusType.OnSale,
+                        MinutesLeft = 60, EInfo = new EInfoWeaponPacket
+                        {
+                            ItemVNum = 1, ShellOptions =
+                            [
+                                new EInfoShellOptionSubPacket { Level = 1, Type = 1, Value = 50 },
+                                new EInfoShellOptionSubPacket { Level = 2, Type = 15, Value = 12 },
+                            ]
+                        }
+                    },
+                    new() { AuctionId = 4, OwnerId = 1, ItemId = 1012, Amount = 5, Price = 10, Status = BazaarStatusType.OnSale, MinutesLeft = 60 }
+                }
+            });
+
+            var read = (RcsListPacket)new Deserializer(types).Deserialize(line);
+
+            Assert.AreEqual(2, read.Items!.Count);
+            Assert.AreEqual(2, ((EInfoWeaponPacket?)read.Items[0]!.EInfo)!.ShellOptions!.Count);
+            Assert.AreEqual(4, read.Items[1]!.AuctionId);
+            Assert.AreEqual(line, new Serializer(types).Serialize(read));
+        }
+
+        [TestMethod]
         public void AFilledCardHolderIsReadBackAsACardHolderBesideTheBeadShape()
         {
             var deserializer = new Deserializer(new[]
@@ -173,11 +210,13 @@ namespace NosCore.Packets.Tests
                 typeof(EInfoSpecialistHolderPacket)
             });
 
-            var read = (RcbListPacket)deserializer.Deserialize("rc_blist 0 7|2|Seller|287|1|0|2000|1377|0|2|0|0|7^287^1^901^35^0^1000^3^2^4^5");
+            const string line = "rc_blist 0 7|2|Seller|287|1|0|2000|1377|0|2|0|0|7^287^1^901^35^0^1000^3^2^4^5";
+            var read = (RcbListPacket)deserializer.Deserialize(line);
 
             var info = read.Items![0]!.EInfo as EInfoSpecialistHolderPacket;
             Assert.IsNotNull(info);
             Assert.AreEqual(5, info.SlElement);
+            Assert.AreEqual(line, new Serializer(new[] { typeof(RcbListPacket), typeof(EInfoSpecialistHolderPacket) }).Serialize(read));
         }
 
         [TestMethod]
