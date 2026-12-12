@@ -656,7 +656,7 @@ namespace NosCore.Packets
                     return Deserialize(inlinePacket, nested: true);
                 case FieldKind.AnyPacket when field.Index.RemoveHeader && field.Index.EmbeddedHeader != null:
                     var fields = matches[currentIndex++];
-                    return fields == "-1" ? null : Deserialize($"#{field.Index.EmbeddedHeader}^{fields}", nested: true);
+                    return fields == "-1" ? null : Deserialize($"{field.Index.EmbeddedHeader} {fields.Replace('^', ' ')}");
                 case FieldKind.AnyPacket:
                     var embedded = matches[currentIndex++];
                     if (embedded.StartsWith('#'))

@@ -74,6 +74,34 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
+        public void AShelledWeaponStaysOneToken()
+        {
+            var line = Serializer.Serialize(new RcsListPacket
+            {
+                PageNumber = 0,
+                Filter = BazaarStatusType.Default,
+                Items = new List<RcsListPacket.RcsListElementPacket?>
+                {
+                    new()
+                    {
+                        AuctionId = 3, OwnerId = 1, ItemId = 1, Amount = 1, Price = 50, Status = BazaarStatusType.OnSale,
+                        MinutesLeft = 60, EInfo = new EInfoWeaponPacket
+                        {
+                            ItemVNum = 1, ShellOptions =
+                            [
+                                new EInfoShellOptionSubPacket { Level = 1, Type = 1, Value = 50 },
+                                new EInfoShellOptionSubPacket { Level = 2, Type = 15, Value = 12 },
+                            ]
+                        }
+                    }
+                }
+            });
+
+            StringAssert.EndsWith(line, "^-1^0^0^0^0^1.1.50.0^2.15.12.0^0");
+            Assert.AreEqual(4, line.Split(' ').Length);
+        }
+
+        [TestMethod]
         public void TheBeadIsReadBackAsItsEInfo()
         {
             var read = (RcbListPacket)Deserializer.Deserialize("rc_blist 0 7|2|Seller|285|1|0|2000|1377|0|2|0|0|7^285^1^2105^35^0^1000^3^2^4");
@@ -83,6 +111,23 @@ namespace NosCore.Packets.Tests
             Assert.IsTrue(info.IsFull);
             Assert.AreEqual((short)2105, info.HoldingVNum);
             Assert.AreEqual((byte)4, info.StarRating);
+        }
+
+        [TestMethod]
+        public void AShelledWeaponIsReadBackWithItsShells()
+        {
+            var deserializer = new Deserializer(new[]
+            {
+                typeof(RcsListPacket), typeof(RcsListPacket.RcsListElementPacket), typeof(EInfoWeaponPacket), typeof(EInfoShellOptionSubPacket)
+            });
+
+            var read = (RcsListPacket)deserializer.Deserialize(
+                "rc_slist 0 0 3|1|1|0|1|0|50|1|60|0|0|0|0|0^1^0^0^0^0^0^0^0^0^0^0^0^0^-1^0^0^0^0^1.1.50.0^2.15.12.0^0");
+
+            var info = (EInfoWeaponPacket?)read.Items![0]!.EInfo;
+            Assert.IsNotNull(info);
+            Assert.AreEqual(2, info.ShellOptions!.Count);
+            Assert.AreEqual(12, info.ShellOptions[1].Value);
         }
 
         [TestMethod]
