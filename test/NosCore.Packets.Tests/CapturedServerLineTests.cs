@@ -150,10 +150,11 @@ namespace NosCore.Packets.Tests
             var ski = (SkiPacket)Deserializer.Deserialize("ski 0 200 201 200 201 209");
 
             Assert.AreEqual(((short)200, (short)201), (ski.PrimarySkillVnum, ski.SecondarySkillVnum));
-            CollectionAssert.AreEqual(new short[] { 200, 201, 209 }, ski.SkillVnums);
+            CollectionAssert.AreEqual(new short[] { 200, 201, 209 }, ski.Skills?.Select(s => s?.SkillVnum ?? 0).ToArray());
             Assert.AreEqual("ski 0 200 201 200 201 209", Serializer.Serialize(new SkiPacket
             {
-                PrimarySkillVnum = 200, SecondarySkillVnum = 201, SkillVnums = [200, 201, 209]
+                PrimarySkillVnum = 200, SecondarySkillVnum = 201,
+                Skills = [new() { SkillVnum = 200 }, new() { SkillVnum = 201 }, new() { SkillVnum = 209 }]
             }));
         }
 

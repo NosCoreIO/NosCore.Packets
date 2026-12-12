@@ -890,7 +890,10 @@ namespace NosCore.Packets
                     continue;
                 }
 
-                if (splited != null || field.ElementLayout.IsJoined(token, listSeparator))
+                // With a separator of its own, an item is always one token: a lone value is an item whose
+                // optional fields are absent ("ski" lists "200 671|3").
+                if (splited != null || field.ElementLayout.IsJoined(token, listSeparator)
+                    || !string.IsNullOrWhiteSpace(field.Index.SpecialSeparator))
                 {
                     tokens = field.ElementLayout.IsJoined(token, listSeparator)
                         ? SplitJoined(token, creator.Layout, listSeparator)

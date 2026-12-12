@@ -18,8 +18,9 @@ namespace NosCore.Packets.ClientPackets.Player
         [PacketIndex(1)]
         public PocketType InventoryType { get; set; }
 
+        // A tattoo's skill vnum in the tattoo upgrade window, hence wider than a pocket slot.
         [PacketIndex(2)]
-        public byte Slot { get; set; }
+        public short Slot { get; set; }
 
         [PacketIndex(3, IsOptional = true)]
         public PocketType? InventoryType2 { get; set; }

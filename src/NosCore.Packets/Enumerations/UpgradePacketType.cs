@@ -31,6 +31,10 @@ namespace NosCore.Packets.Enumerations
         FusionItem = 53,
 
         // Sent by the tattoo window that wopen 81 opens, with the pocket and slot of the pattern to ink.
-        ApplyTattoo = 81
+        ApplyTattoo = 81,
+
+        // Sent by the tattoo upgrade window that wopen 82 opens. The pocket field carries the action
+        // (1 upgrades, 2 removes with a Tattoo Remover) and the slot field the tattoo's skill vnum.
+        UpgradeTattoo = 82
     }
 }
