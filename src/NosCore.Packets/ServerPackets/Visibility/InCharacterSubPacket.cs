@@ -32,7 +32,7 @@ namespace NosCore.Packets.ServerPackets.Visibility
         [PacketIndex(5, SpecialSeparator = ".")]
         public InEquipmentSubPacket? Equipment { get; set; }
 
-        [PacketIndex(6, SpecialSeparator = " ")]
+        [PacketIndex(6)]
         public InAliveSubPacket? InAliveSubPacket { get; set; }
 
         // The action animation the client plays on the character as it appears, the same one act and su

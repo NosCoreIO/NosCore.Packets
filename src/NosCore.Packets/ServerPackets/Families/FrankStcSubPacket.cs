@@ -13,13 +13,13 @@ namespace NosCore.Packets.ServerPackets.Families
         [PacketIndex(0)]
         public int Rank { get; set; }
 
-        [PacketIndex(1, SpecialSeparator = "|")]
+        [PacketIndex(1)]
         public string? FamilyName { get; set; }
 
-        [PacketIndex(2, SpecialSeparator = "|")]
+        [PacketIndex(2)]
         public byte FamilyLevel { get; set; }
 
-        [PacketIndex(3, SpecialSeparator = "|")]
+        [PacketIndex(3)]
         public long Value { get; set; }
     }
 }

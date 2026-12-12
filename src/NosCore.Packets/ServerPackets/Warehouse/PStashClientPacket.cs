@@ -13,7 +13,7 @@ namespace NosCore.Packets.ServerPackets.Warehouse
     [PacketHeader("pstash", Scope.InGame)]
     public class PStashClientPacket : PacketBase
     {
-        [PacketListIndex(0)]
+        [PacketIndex(0)]
         public List<WarehouseSubPacket>? Items { get; set; }
     }
 }

@@ -17,7 +17,7 @@ namespace NosCore.Packets.ServerPackets.Families
         [PacketIndex(0)]
         public FamilyRankingTab Type { get; set; }
 
-        [PacketListIndex(1)]
+        [PacketIndex(1, SpecialSeparator = "|")]
         public List<FrankStcSubPacket?>? Entries { get; set; }
     }
 }

@@ -16,7 +16,7 @@ namespace NosCore.Packets.ClientPackets.Battle
         [PacketIndex(0)]
         public byte TargetsAmount { get; set; }
 
-        [PacketListIndex(1)]
+        [PacketIndex(1)]
         public List<MultiTargetListSubPacket>? Targets { get; set; }
 
     }

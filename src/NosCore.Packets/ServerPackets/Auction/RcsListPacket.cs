@@ -21,7 +21,7 @@ namespace NosCore.Packets.ServerPackets.Auction
         [PacketIndex(1)]
         public BazaarStatusType Filter { get; set; }
 
-        [PacketListIndex(2, SpecialSeparator = "|")]
+        [PacketIndex(2, SpecialSeparator = "|")]
         public List<RcsListElementPacket?>? Items { get; set; }
         public class RcsListElementPacket : PacketBase
         {

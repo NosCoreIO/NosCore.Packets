@@ -19,7 +19,7 @@ namespace NosCore.Packets.ServerPackets.Families
         [PacketIndex(0)]
         public int Reset { get; set; } = -1;
 
-        [PacketListIndex(1)]
+        [PacketIndex(1, SpecialSeparator = "|")]
         public List<FslogStcSubPacket?>? Entries { get; set; }
     }
 }

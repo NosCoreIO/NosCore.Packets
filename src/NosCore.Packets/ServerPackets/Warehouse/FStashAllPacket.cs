@@ -16,7 +16,7 @@ namespace NosCore.Packets.ServerPackets.Warehouse
         [PacketIndex(0)]
         public byte WarehouseSize { get; set; }
 
-        [PacketListIndex(1)]
+        [PacketIndex(1)]
         public List<WarehouseSubPacket>? Items { get; set; }
     }
 }

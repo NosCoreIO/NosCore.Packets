@@ -10,7 +10,7 @@ namespace NosCore.Packets.ServerPackets.CharacterSelectionScreen
         [PacketIndex(0)]
         public byte Type { get; set; }
 
-        [PacketListIndex(1, SpecialSeparator = "|")]
+        [PacketIndex(1, SpecialSeparator = "|")]
         public List<SkyinitSubPacket?>? SubPackets { get; set; }
     }
 }

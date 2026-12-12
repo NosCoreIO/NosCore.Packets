@@ -13,16 +13,16 @@ namespace NosCore.Packets.ServerPackets.Families
         [PacketIndex(0)]
         public FamilyWarehouseLogType Type { get; set; }
 
-        [PacketIndex(1, SpecialSeparator = "|")]
+        [PacketIndex(1)]
         public string? CharacterName { get; set; }
 
-        [PacketIndex(2, SpecialSeparator = "|")]
+        [PacketIndex(2)]
         public short ItemVNum { get; set; }
 
-        [PacketIndex(3, SpecialSeparator = "|")]
+        [PacketIndex(3)]
         public short Amount { get; set; }
 
-        [PacketIndex(4, SpecialSeparator = "|")]
+        [PacketIndex(4)]
         public int HoursAgo { get; set; }
     }
 }

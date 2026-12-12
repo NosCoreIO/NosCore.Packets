@@ -77,7 +77,7 @@ namespace NosCore.Packets.ServerPackets.Inventory
         [PacketIndex(15)]
         public short ShellLevel { get; set; }
 
-        [PacketListIndex(16, IsOptional = true)]
+        [PacketIndex(16, IsOptional = true)]
         public List<EInfoShellOptionSubPacket>? ShellOptions { get; set; }
 
         // The rune section is only on the line of an item with runes.
@@ -91,7 +91,7 @@ namespace NosCore.Packets.ServerPackets.Inventory
         [PacketIndex(19, IsOptional = true)]
         public byte? RuneCount { get; set; }
 
-        [PacketListIndex(20, IsOptional = true)]
+        [PacketIndex(20, IsOptional = true)]
         public List<EInfoRuneSubPacket>? Runes { get; set; }
 
         // Out of 1000, drawn as the pity gauge bar in the window's top corner; 0 draws none.

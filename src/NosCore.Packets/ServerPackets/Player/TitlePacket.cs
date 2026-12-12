@@ -13,7 +13,7 @@ namespace NosCore.Packets.ServerPackets.Player
     [PacketHeader("title", Scope.InGame)]
     public class TitlePacket : PacketBase
     {
-        [PacketListIndex(0, IsOptional = true)]
+        [PacketIndex(0, IsOptional = true)]
         public List<TitleSubPacket?>? Data { get; set; }
     }
 }

@@ -17,7 +17,7 @@ namespace NosCore.Packets.ServerPackets.Event
         [PacketIndex(0)]
         public byte Mode { get; set; }
 
-        [PacketListIndex(1)]
+        [PacketIndex(1)]
         public List<ServerRlSubPacket?>? Teams { get; set; }
     }
 }

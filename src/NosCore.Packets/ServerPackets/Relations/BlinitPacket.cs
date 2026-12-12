@@ -13,7 +13,7 @@ namespace NosCore.Packets.ServerPackets.Relations
     [PacketHeader("blinit", Scope.InGame)]
     public class BlinitPacket : PacketBase
     {
-        [PacketListIndex(0, SpecialSeparator = "|")]
+        [PacketIndex(0, SpecialSeparator = "|")]
         public List<BlinitSubPacket?>? SubPackets { get; set; }
     }
 }

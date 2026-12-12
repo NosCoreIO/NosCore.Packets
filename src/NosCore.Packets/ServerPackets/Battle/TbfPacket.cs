@@ -10,7 +10,7 @@ namespace NosCore.Packets.ServerPackets.Battle
         [PacketIndex(0)]
         public string ExtraSpace { get; set; } = string.Empty;
 
-        [PacketListIndex(1)]
+        [PacketIndex(1)]
         public List<TbfSubPacket?>? SubPackets { get; set; }
     }
 }

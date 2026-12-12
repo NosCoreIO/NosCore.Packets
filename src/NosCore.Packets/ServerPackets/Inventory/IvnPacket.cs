@@ -21,7 +21,7 @@ namespace NosCore.Packets.ServerPackets.Inventory
         [PacketPresentWhen(nameof(Type), PocketType.Mount, PocketType.Raid)]
         public string? ExtraSpace => Type is PocketType.Mount or PocketType.Raid ? string.Empty : null;
 
-        [PacketListIndex(2)]
+        [PacketIndex(2)]
         public List<IvnSubPacket>? IvnSubPackets { get; set; }
     }
 }

@@ -20,10 +20,10 @@ namespace NosCore.Packets.ServerPackets.Families
         [PacketIndex(1)]
         public int MinutesUntilReset { get; set; }
 
-        [PacketIndex(2, SpecialSeparator = " ")]
+        [PacketIndex(2)]
         public FcSubPacket? Angel { get; set; }
 
-        [PacketIndex(3, SpecialSeparator = " ")]
+        [PacketIndex(3)]
         public FcSubPacket? Demon { get; set; }
     }
 }

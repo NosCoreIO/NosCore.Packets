@@ -15,28 +15,28 @@ namespace NosCore.Packets.ServerPackets.Families
         [PacketIndex(0)]
         public long CharacterId { get; set; }
 
-        [PacketIndex(1, SpecialSeparator = "|")]
+        [PacketIndex(1)]
         public long FamilyId { get; set; }
 
-        [PacketIndex(2, SpecialSeparator = "|")]
+        [PacketIndex(2)]
         public string? Name { get; set; }
 
-        [PacketIndex(3, SpecialSeparator = "|")]
+        [PacketIndex(3)]
         public byte Level { get; set; }
 
-        [PacketIndex(4, SpecialSeparator = "|")]
+        [PacketIndex(4)]
         public CharacterClassType Class { get; set; }
 
-        [PacketIndex(5, SpecialSeparator = "|")]
+        [PacketIndex(5)]
         public FamilyAuthority Authority { get; set; }
 
-        [PacketIndex(6, SpecialSeparator = "|")]
+        [PacketIndex(6)]
         public FamilyMemberRank Rank { get; set; }
 
-        [PacketIndex(7, SpecialSeparator = "|")]
+        [PacketIndex(7)]
         public bool IsConnected { get; set; }
 
-        [PacketIndex(8, SpecialSeparator = "|")]
+        [PacketIndex(8)]
         public byte HeroLevel { get; set; }
     }
 }

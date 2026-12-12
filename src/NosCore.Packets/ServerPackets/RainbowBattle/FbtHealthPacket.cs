@@ -17,7 +17,7 @@ namespace NosCore.Packets.ServerPackets.RainbowBattle
         [PacketIndex(0)]
         public byte Type { get; set; } = 3;
 
-        [PacketListIndex(1, SpecialSeparator = ".")]
+        [PacketIndex(1)]
         public List<FbtHealthSubPacket?>? Members { get; set; }
     }
 }

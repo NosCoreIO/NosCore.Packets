@@ -13,7 +13,7 @@ namespace NosCore.Packets.ServerPackets.Families
     [PacketHeader("gmsg", Scope.InGame)]
     public class GmsgPacket : PacketBase
     {
-        [PacketListIndex(0)]
+        [PacketIndex(0, SpecialSeparator = "|")]
         public List<GmsgSubPacket?>? Entries { get; set; }
     }
 }

@@ -25,7 +25,7 @@ namespace NosCore.Packets.ServerPackets.Player
         [PacketIndex(2)]
         public short SecondarySkillVnum { get; set; }
 
-        [PacketListIndex(3, SpecialSeparator = "|", IsOptional = true)]
+        [PacketIndex(3, SpecialSeparator = "|", IsOptional = true)]
         public List<SkiSubPacket?>? Skills { get; set; }
     }
 }

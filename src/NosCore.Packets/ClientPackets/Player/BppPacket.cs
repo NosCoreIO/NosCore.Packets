@@ -27,7 +27,7 @@ namespace NosCore.Packets.ClientPackets.Player
         [PacketIndex(2)]
         public bool IsPremium { get; set; }
         
-        [PacketListIndex(3, SpecialSeparator = " ")]
+        [PacketIndex(3, SpecialSeparator = " ")]
         public List<BppSubTypePacket> ItemList { get; set; }
     }
 }

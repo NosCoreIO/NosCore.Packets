@@ -13,7 +13,7 @@ namespace NosCore.Packets.ServerPackets.Relations
     [PacketHeader("finit", Scope.InGame)]
     public class FinitPacket : PacketBase
     {
-        [PacketListIndex(0, SpecialSeparator = "|")]
+        [PacketIndex(0, SpecialSeparator = "|")]
         public List<FinitSubPacket?>? SubPackets { get; set; }
     }
 }

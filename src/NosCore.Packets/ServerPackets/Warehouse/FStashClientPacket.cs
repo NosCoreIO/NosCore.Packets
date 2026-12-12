@@ -13,7 +13,7 @@ namespace NosCore.Packets.ServerPackets.Warehouse
     [PacketHeader("f_stash", Scope.InGame)]
     public class FStashClientPacket : PacketBase
     {
-        [PacketListIndex(0)]
+        [PacketIndex(0)]
         public List<WarehouseSubPacket>? Items { get; set; }
     }
 }

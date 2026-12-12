@@ -19,7 +19,6 @@ namespace NosCore.Packets.Generator
         public bool RemoveHash { get; init; }
         public bool EscapeSpaces { get; init; }
         public string SpaceEscape { get; init; } = "^";
-        public bool IsList { get; init; }
         public string? ListSeparator { get; init; }
         public int Length { get; init; }
         public bool TrailingSeparatorWhenAllAbsent { get; init; }
@@ -139,13 +138,27 @@ namespace NosCore.Packets.Generator
             }
 
             return properties
-                .Select(property => (Property: property, Index: Index(property)))
+                .Select(property => (Property: property, Index: Index(property) is { } index ? Implied(index, property.Type) : null))
                 .Where(field => field.Index != null)
                 .Select((field, order) => (field.Property, Index: field.Index!, Order: order))
                 .OrderBy(field => field.Index.Index)
                 .ThenBy(field => field.Order)
                 .Select(field => new IndexedProperty(field.Property, field.Index))
                 .ToList();
+        }
+
+        // A sub-packet field is spread over the line's tokens unless it names a separator, and one with a header of
+        // its own is written without '#', so neither needs saying on the attribute.
+        private static IndexInfo Implied(IndexInfo index, ITypeSymbol type)
+        {
+            if (!IsPacket(type) || IsIPacket(type) || IsCollection(type))
+            {
+                return index;
+            }
+
+            return Header(type) == null
+                ? index with { SpecialSeparator = index.SpecialSeparator == " " ? null : index.SpecialSeparator }
+                : index with { RemoveHash = true };
         }
 
         private static IndexInfo? Index(IPropertySymbol property)
@@ -160,7 +173,6 @@ namespace NosCore.Packets.Generator
             var info = new IndexInfo(arguments.TryGetValue("index", out var index) && index is int position ? position : 0)
             {
                 SpecialSeparator = arguments.TryGetValue("specialSeparator", out var separator) ? separator as string : null,
-                IsList = DerivesFrom(attribute.AttributeClass, PacketListIndexAttribute),
             };
 
             foreach (var argument in attribute.NamedArguments)

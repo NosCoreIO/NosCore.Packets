@@ -45,7 +45,7 @@ namespace NosCore.Packets.ServerPackets.Inventory
         [PacketIndex(5)]
         public byte ShellOptionCount { get; set; }
 
-        [PacketListIndex(6, IsOptional = true)]
+        [PacketIndex(6, IsOptional = true)]
         public List<EInfoShellOptionSubPacket>? ShellOptions { get; set; }
     }
 }

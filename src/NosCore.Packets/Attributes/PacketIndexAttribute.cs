@@ -33,6 +33,7 @@ namespace NosCore.Packets.Attributes
         // The header a packet field written with RemoveHeader is read back with, when the field is declared as IPacket.
         public string? EmbeddedHeader { get; set; }
 
+        // For a field declared as IPacket; a sub-packet with a header of its own is always written without '#'.
         public bool RemoveHash { get; set; }
 
         public bool EscapeSpaces { get; set; }

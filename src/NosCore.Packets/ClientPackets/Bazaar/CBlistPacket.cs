@@ -43,7 +43,7 @@ namespace NosCore.Packets.ClientPackets.Bazaar
         [PacketIndex(9)]
         public byte Unknown2 { get; set; }
 
-        [PacketListIndex(10)]
+        [PacketIndex(10)]
         public List<short>? ItemVNumFilter { get; set; }
     }
 }

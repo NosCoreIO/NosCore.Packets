@@ -24,7 +24,7 @@ namespace NosCore.Packets.ServerPackets.Inventory
         private readonly EquipmentSubPacket?[] _slots = new EquipmentSubPacket?[(int)EquipmentType.WingSkin + 1];
 
         // The line holds only the worn slots, each naming its own type, so a reader places them by that type.
-        [PacketListIndex(2, IsOptional = true, SpecialSeparator = ".")]
+        [PacketIndex(2, IsOptional = true)]
         public List<EquipmentSubPacket>? WornItems
         {
             get

@@ -15,7 +15,7 @@ namespace NosCore.Packets.ServerPackets.Families
     [PacketHeader("fmi", Scope.InGame)]
     public class FmiPacket : PacketBase
     {
-        [PacketListIndex(0)]
+        [PacketIndex(0, SpecialSeparator = "|")]
         public List<FmiSubPacket?>? Entries { get; set; }
     }
 }

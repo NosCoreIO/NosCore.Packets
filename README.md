@@ -54,9 +54,16 @@ An optional property (`IsOptional`) writes nothing when it is null.
 
 | The packet contains | Packet separator | Property separator | Discriminator |
 |---|---|---|---|
-| `IPacket` properties with a `PacketHeader` | space | `^` | `#` |
-| `IPacket` properties without a `PacketHeader` | space | space | none |
-| a list of `IPacket` | space | `.` | none |
+| a property declared as `IPacket` | space | `^` | `#`, or none with `RemoveHash` |
+| a sub-packet with a `PacketHeader` | space | `^` | none |
+| a sub-packet without a `PacketHeader` | space | space | none |
+| a list of sub-packets | space | `.` | none |
+| a list of values | `.` | | none |
+
+These are the defaults, so an attribute only names what differs from them. A collection under `[PacketIndex]` is a
+list; `[PacketListIndex]` is only for its list settings (`ListSeparator`, `Length` and the empty-list marks). A list's
+`SpecialSeparator` joins the fields of each of its sub-packets (`gmbr`'s `id|familyId|name...`), so the sub-packet's
+own fields need none.
 
 A property with a `SpecialSeparator` is written after that separator instead of the usual one, so the server list
 entry of `NsTeST` comes out as `host:port:color:count.id.name`.

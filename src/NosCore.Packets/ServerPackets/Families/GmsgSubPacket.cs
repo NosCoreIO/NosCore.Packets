@@ -13,7 +13,7 @@ namespace NosCore.Packets.ServerPackets.Families
         [PacketIndex(0)]
         public long CharacterId { get; set; }
 
-        [PacketIndex(1, SpecialSeparator = "|")]
+        [PacketIndex(1)]
         public string? Message { get; set; }
     }
 }

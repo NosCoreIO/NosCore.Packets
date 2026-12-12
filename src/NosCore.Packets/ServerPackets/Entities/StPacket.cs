@@ -48,7 +48,7 @@ namespace NosCore.Packets.ServerPackets.Entities
         [PacketIndex(10)]
         public byte Unknown1 { get; set; }
 
-        [PacketListIndex(11, SpecialSeparator = ".", IsOptional = true)]
+        [PacketIndex(11, IsOptional = true)]
         public List<PstBuffSubPacket?>? Buffs { get; set; }
     }
 }

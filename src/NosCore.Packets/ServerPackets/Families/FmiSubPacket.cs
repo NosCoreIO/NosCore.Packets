@@ -14,19 +14,19 @@ namespace NosCore.Packets.ServerPackets.Families
         [PacketIndex(0)]
         public FamilyQuestKind Kind { get; set; }
 
-        [PacketIndex(1, SpecialSeparator = "|")]
+        [PacketIndex(1)]
         public short QuestId { get; set; }
 
-        [PacketIndex(2, SpecialSeparator = "|")]
+        [PacketIndex(2)]
         public FamilyQuestState State { get; set; }
 
         // The progress while in progress; once completed, the completion date as yyyyMMdd, which the
         // client cuts into year, month and day.
-        [PacketIndex(3, SpecialSeparator = "|")]
+        [PacketIndex(3)]
         public int Value { get; set; }
 
         // Shown as "(Total: n)" next to a mission.
-        [PacketIndex(4, SpecialSeparator = "|")]
+        [PacketIndex(4)]
         public int TotalCompletions { get; set; }
     }
 }

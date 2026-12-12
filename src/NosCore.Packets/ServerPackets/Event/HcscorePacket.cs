@@ -14,7 +14,7 @@ namespace NosCore.Packets.ServerPackets.Event
     [PacketHeader("hcscore", Scope.InGame)]
     public class HcscorePacket : PacketBase
     {
-        [PacketListIndex(0)]
+        [PacketIndex(0)]
         public List<HcscoreSubPacket?>? Ranking { get; set; }
     }
 }

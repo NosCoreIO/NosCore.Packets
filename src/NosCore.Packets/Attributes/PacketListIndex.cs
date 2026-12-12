@@ -8,6 +8,7 @@ using System;
 
 namespace NosCore.Packets.Attributes
 {
+    // A collection under PacketIndex is already read and written as a list; this is only for the settings below.
     [AttributeUsage(AttributeTargets.All)]
     public class PacketListIndexAttribute : PacketIndexAttribute
     {

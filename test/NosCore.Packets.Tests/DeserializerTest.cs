@@ -541,7 +541,7 @@ namespace NosCore.Packets.Tests
         [TestMethod]
         public void PacketWithListOfSubPacketsWithoutPerPropertySeparatorsSplitsCorrectly()
         {
-            // ClinitPacket is `[PacketListIndex(0, SpecialSeparator = "|")]` over
+            // ClinitPacket is `[PacketIndex(0, SpecialSeparator = "|")]` over
             // ClinitSubPacket whose five properties don't decorate their own
             // SpecialSeparator. Prior to 17.1.0 the list-of-sub-packets path
             // fell back to "." when looking for each field boundary, which
