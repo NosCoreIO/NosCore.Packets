@@ -24,7 +24,7 @@ namespace NosCore.Packets.ServerPackets.Event
         [PacketIndex(2)]
         public short RaidId { get; set; }
 
-        [PacketListIndex(3)]
+        [PacketIndex(3)]
         public List<RdlstSubPacket?>? Members { get; set; }
     }
 }

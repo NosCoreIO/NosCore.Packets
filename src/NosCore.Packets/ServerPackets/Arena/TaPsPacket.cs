@@ -14,7 +14,7 @@ namespace NosCore.Packets.ServerPackets.Arena
     [PacketHeader("ta_ps", Scope.InGame)]
     public class TaPsPacket : PacketBase
     {
-        [PacketListIndex(0)]
+        [PacketIndex(0)]
         public List<TaPsSubPacket?>? Fighters { get; set; }
     }
 }

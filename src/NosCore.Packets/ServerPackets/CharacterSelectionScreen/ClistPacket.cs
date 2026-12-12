@@ -44,7 +44,7 @@ namespace NosCore.Packets.ServerPackets.CharacterSelectionScreen
         [PacketIndex(9)]
         public byte HeroLevel { get; set; }
 
-        [PacketListIndex(10)]
+        [PacketIndex(10)]
         public List<short?>? Equipments { get; set; }//TODO define this
 
         [PacketIndex(11)]

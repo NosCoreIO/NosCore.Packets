@@ -16,7 +16,7 @@ namespace NosCore.Packets.ServerPackets.Inventory
         [PacketIndex(0)]
         public PocketType Type { get; set; }
 
-        [PacketListIndex(1)]
+        [PacketIndex(1)]
         public List<IvnSubPacket>? IvnSubPackets { get; set; }
     }
 }

@@ -766,14 +766,14 @@ namespace NosCore.Packets
             }
             else
             {
-                var separator = packetIndexAttribute.SpecialSeparator;
-                if (packetIndexAttribute is PacketListIndexAttribute ind)
-                {
-                    // For sub-packet lists, SpecialSeparator names the separator inside each sub-packet, and the
-                    // items are tokenised by the outer packet's whitespace unless ListSeparator names another. For
-                    // value lists, SpecialSeparator is the item separator, "." by default.
-                    separator = ind.ListSeparator ?? (isPacketList ? null : separator ?? ".");
-                }
+                // For sub-packet lists, SpecialSeparator names the separator inside each sub-packet, and the items are
+                // tokenised by the outer packet's whitespace unless ListSeparator names another; items whose fields are
+                // spaced out are counted by their token span. For value lists, SpecialSeparator is the item
+                // separator, "." by default.
+                var separator = (packetIndexAttribute as PacketListIndexAttribute)?.ListSeparator
+                    ?? (isPacketList
+                        ? packetIndexAttribute.SpecialSeparator is { Length: > 0 } spaced && string.IsNullOrWhiteSpace(spaced) ? " " : null
+                        : packetIndexAttribute.SpecialSeparator ?? ".");
 
                 if (separator?.Length == 0)
                 {

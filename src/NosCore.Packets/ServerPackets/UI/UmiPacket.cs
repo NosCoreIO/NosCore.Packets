@@ -15,7 +15,7 @@ namespace NosCore.Packets.ServerPackets.UI
     [PacketHeader("umi", Scope.InGame)]
     public class UmiPacket : PacketBase
     {
-        [PacketListIndex(0)]
+        [PacketIndex(0)]
         public List<UmiSubPacket?>? Items { get; set; }
     }
 }

@@ -16,7 +16,7 @@ namespace NosCore.Packets.ServerPackets.Quicklist
         [PacketIndex(0)]
         public long Slot { get; set; }
 
-        [PacketListIndex(1)]
+        [PacketIndex(1)]
         public List<QsetClientSubPacket?>? Data { get; set; }
     }
 }

@@ -188,10 +188,10 @@ namespace NosCore.Packets.Generator
             {
                 leadingOptional = leadingOptional && field.Index.IsOptional;
                 var special = field.Index.SpecialSeparator;
-                var splitter = special != null
+                var splitter = special == null || IsPacketList(field.Type)
+                    ? propertySplitter
                     // A value field writes its own separator ("vnum.current/total"); a nested sub-packet does not.
-                    ? Symbols.DerivesFrom(field.Type, Symbols.PacketBase) ? index.SpecialSeparator ?? "" : ""
-                    : propertySplitter;
+                    : Symbols.DerivesFrom(field.Type, Symbols.PacketBase) ? isFromList ? propertySplitter : index.SpecialSeparator ?? "" : "";
                 var splitterExpression = $"injected ? \"^\" : {Literal(splitter)}";
                 var ownSeparator = special == null ? "null" : $"(injected ? \"\" : {Literal(special)})";
                 var escapeSeparator = special != null ? Literal(special) : $"({splitterExpression})";
@@ -218,6 +218,9 @@ namespace NosCore.Packets.Generator
             _methods.Append(body);
             return method;
         }
+
+        private static bool IsPacketList(ITypeSymbol type) =>
+            Symbols.IsCollection(type) && Symbols.ElementType(type) is { } element && Symbols.IsPacket(element);
 
         private static string Access(ITypeSymbol type, IPropertySymbol property)
         {
@@ -308,9 +311,7 @@ namespace NosCore.Packets.Generator
         {
             var element = Symbols.ElementType(type);
             var elementIsPacket = element != null && Symbols.IsPacket(element);
-            var packetSplitter = index.IsList
-                ? index.ListSeparator ?? (elementIsPacket ? " " : ".")
-                : index.SpecialSeparator ?? " ";
+            var packetSplitter = index.ListSeparator ?? (elementIsPacket ? " " : index.SpecialSeparator ?? ".");
             var propertySplitter = elementIsPacket ? index.SpecialSeparator ?? "." : index.SpecialSeparator ?? " ";
             if (element == null || element.SpecialType == SpecialType.System_Object)
             {
@@ -326,7 +327,7 @@ namespace NosCore.Packets.Generator
             body.AppendLine("{");
 
             var list = "items";
-            if (index is { IsList: true, Length: > 0 } && element != null && Symbols.HasPublicParameterlessConstructor(element))
+            if (index is { Length: > 0 } && element != null && Symbols.HasPublicParameterlessConstructor(element))
             {
                 body.AppendLine($"    var padded = {Text}.PadToMinimumLength<{elementType}>(items, {index.Length});");
                 list = "padded";
@@ -354,9 +355,8 @@ namespace NosCore.Packets.Generator
                 write = Property(name + "Item", index, element, "item", 0, "\"\"", "\"\"", isNested: false);
             }
 
-            var separator = elementIsPacket || index.IsList ? packetSplitter : propertySplitter;
-            body.AppendLine($"    var joined = {Text}.Join({Literal(separator)}, {list}, static (item, injected, serializer) => {write}, injected, serializer);");
-            if (index is { IsList: true, TrailingSeparatorWhenAllAbsent: true } && !elementIsPacket)
+            body.AppendLine($"    var joined = {Text}.Join({Literal(packetSplitter)}, {list}, static (item, injected, serializer) => {write}, injected, serializer);");
+            if (index.TrailingSeparatorWhenAllAbsent && !elementIsPacket)
             {
                 body.AppendLine($"    if ({Text}.AllAbsent({list}))");
                 body.AppendLine("    {");
@@ -364,7 +364,7 @@ namespace NosCore.Packets.Generator
                 body.AppendLine("    }");
             }
 
-            if (index is { IsList: true, MinusOneWhenEmpty: true })
+            if (index.MinusOneWhenEmpty)
             {
                 body.AppendLine($"    if (((global::System.Collections.ICollection){list}).Count == 0)");
                 body.AppendLine("    {");
@@ -373,7 +373,7 @@ namespace NosCore.Packets.Generator
             }
 
             body.AppendLine();
-            body.AppendLine(index.SpecialSeparator != null ? "    return \" \" + joined;" : "    return joined;");
+            body.AppendLine(index.SpecialSeparator != null && !elementIsPacket ? "    return \" \" + joined;" : "    return joined;");
             body.AppendLine("}");
             _methods.AppendLine();
             _methods.Append(body);

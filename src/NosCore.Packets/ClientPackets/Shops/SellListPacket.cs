@@ -16,7 +16,7 @@ namespace NosCore.Packets.ClientPackets.Shops
         [PacketIndex(0)]
         public long ValueSold { get; set; }
 
-        [PacketListIndex(1)]
+        [PacketIndex(1)]
         public List<SellListSubPacket?>? SellListSubPacket { get; set; }
     }
 }

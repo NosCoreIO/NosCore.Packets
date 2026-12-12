@@ -16,7 +16,7 @@ namespace NosCore.Packets.ServerPackets.Families
         [PacketIndex(0)]
         public byte Unknown { get; set; }
 
-        [PacketListIndex(1)]
+        [PacketIndex(1, SpecialSeparator = "|")]
         public List<GmbrSubPacket?>? Members { get; set; }
     }
 }

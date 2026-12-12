@@ -13,10 +13,10 @@ namespace NosCore.Packets.ServerPackets.Families
         [PacketIndex(0)]
         public long CharacterId { get; set; }
 
-        [PacketIndex(1, SpecialSeparator = "|")]
+        [PacketIndex(1)]
         public byte Level { get; set; }
 
-        [PacketIndex(2, SpecialSeparator = "|")]
+        [PacketIndex(2)]
         public byte HeroLevel { get; set; }
     }
 }

@@ -27,7 +27,7 @@ namespace NosCore.Packets.ServerPackets.Arena
         [PacketIndex(3)]
         public int OpponentCallsLeft { get; set; }
 
-        [PacketListIndex(4)]
+        [PacketIndex(4)]
         public List<TaPSubPacket?>? Fighters { get; set; }
     }
 }

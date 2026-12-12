@@ -18,7 +18,7 @@ namespace NosCore.Packets.ServerPackets.Event
         [PacketIndex(0)]
         public byte Type { get; set; }
 
-        [PacketListIndex(1)]
+        [PacketIndex(1)]
         public List<RaidfMemberSubPacket?>? Members { get; set; }
     }
 }

@@ -29,13 +29,13 @@ namespace NosCore.Packets.ServerPackets.Chats
         [PacketIndex(3, IsOptional = true)]
         public string? Message { get; set; }
 
-        [PacketIndex(4, IsOptional = true, RemoveHash = true)]
+        [PacketIndex(4, IsOptional = true)]
         public IconInfoPacket? IconInfo { get; set; }
 
-        [PacketIndex(5, IsOptional = true, RemoveHash = true)]
+        [PacketIndex(5, IsOptional = true)]
         public EInfoPacket? EquipmentInfo { get; set; }
 
-        [PacketIndex(6, IsOptional = true, RemoveHash = true)]
+        [PacketIndex(6, IsOptional = true)]
         public SlInfoPacket? SlInfo { get; set; }
 
     }

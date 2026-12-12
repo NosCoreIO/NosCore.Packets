@@ -47,7 +47,7 @@ namespace NosCore.Packets.ServerPackets.Inventory
         [PacketIndex(6)]
         public long Price { get; set; }
 
-        [PacketListIndex(7, SpecialSeparator = " ", IsOptional = true)]
+        [PacketIndex(7, SpecialSeparator = " ", IsOptional = true)]
         public List<EInfoCellonOptionSubPacket>? CellonOptions { get; set; }
     }
 }

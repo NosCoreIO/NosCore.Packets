@@ -71,7 +71,7 @@ namespace NosCore.Packets.ServerPackets.Inventory
         [PacketIndex(13, IsOptional = true)]
         public byte? OptionCount { get; set; }
 
-        [PacketListIndex(14, IsOptional = true)]
+        [PacketIndex(14, IsOptional = true)]
         public List<EInfoFairyOptionSubPacket>? Options { get; set; }
     }
 }

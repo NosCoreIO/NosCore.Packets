@@ -41,11 +41,11 @@ namespace NosCore.Packets.ServerPackets.Login
         public int SessionId { get; set; }
 
 
-        [PacketListIndex(6, IsOptional = true)]
+        [PacketIndex(6, IsOptional = true)]
         public List<NsTeStSubPacket?>? SubPacket { get; set; }
 
         // The client reads servers until this entry.
-        [PacketListIndex(7)]
+        [PacketIndex(7)]
         public List<NsTeStSubPacket> EndOfServerList =>
         [
             new()

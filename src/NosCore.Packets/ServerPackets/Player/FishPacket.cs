@@ -18,7 +18,7 @@ namespace NosCore.Packets.ServerPackets.Player
         [PacketIndex(0)]
         public byte Type { get; set; }
 
-        [PacketListIndex(1, SpecialSeparator = ".", IsOptional = true)]
+        [PacketIndex(1, IsOptional = true)]
         public List<FishLogRowSubPacket>? Rows { get; set; }
 
         // Written before the title entry; every login trace sends 2.

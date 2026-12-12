@@ -13,7 +13,7 @@ namespace NosCore.Packets.ServerPackets.UI
     [PacketHeader("ta_rank", Scope.InGame)]
     public class TARankPacket : PacketBase
     {
-        [PacketListIndex(0, SpecialSeparator = ".")]
+        [PacketIndex(0)]
         public List<TARankSubPacket?>? CharacterList { get; set; }
         /*Order of winners: SwordsmanFirst, SwordsmanSecond, SwordsmanThird, ArcherFirst, ArcherSecond, ArcherThird, MageFirst, MageSecond, MageThird,
         MartialArtistFirst, MartialArtistSecond, MartialArtistThird, SwordsmanLastWinner, ArcherLastWinner, MageLastWinner, MartialArtistLastWinner.*/

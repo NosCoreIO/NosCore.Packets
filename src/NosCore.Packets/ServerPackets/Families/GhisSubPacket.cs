@@ -16,19 +16,19 @@ namespace NosCore.Packets.ServerPackets.Families
         [PacketIndex(0)]
         public FamilyLogType Type { get; set; }
 
-        [PacketIndex(1, SpecialSeparator = "|", IsOptional = true)]
+        [PacketIndex(1, IsOptional = true)]
         public string? FirstArgument { get; set; }
 
-        [PacketIndex(2, SpecialSeparator = "|", IsOptional = true)]
+        [PacketIndex(2, IsOptional = true)]
         public string? SecondArgument { get; set; }
 
-        [PacketIndex(3, SpecialSeparator = "|", IsOptional = true)]
+        [PacketIndex(3, IsOptional = true)]
         public string? ThirdArgument { get; set; }
 
-        [PacketIndex(4, SpecialSeparator = "|", IsOptional = true)]
+        [PacketIndex(4, IsOptional = true)]
         public string? FourthArgument { get; set; }
 
-        [PacketIndex(5, SpecialSeparator = "|")]
+        [PacketIndex(5)]
         public int HoursAgo { get; set; }
     }
 }

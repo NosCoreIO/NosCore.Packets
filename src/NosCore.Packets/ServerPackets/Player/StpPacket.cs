@@ -7,7 +7,7 @@ namespace NosCore.Packets.ServerPackets.Player
     [PacketHeader("stp", Scope.InGame)]
     public class StpPacket : PacketBase
     {
-        [PacketListIndex(0, SpecialSeparator = " ")]
+        [PacketIndex(0, SpecialSeparator = " ")]
         public List<StpSubPacket?>? SubPackets { get; set; }
     }
 }

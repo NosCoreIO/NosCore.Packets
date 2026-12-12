@@ -14,7 +14,7 @@ namespace NosCore.Packets.ServerPackets.Families
     [PacketHeader("gcon", Scope.InGame)]
     public class GconPacket : PacketBase
     {
-        [PacketListIndex(0)]
+        [PacketIndex(0, SpecialSeparator = "|")]
         public List<GconSubPacket?>? Members { get; set; }
     }
 }

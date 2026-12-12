@@ -26,7 +26,7 @@ namespace NosCore.Packets.ServerPackets.Exchanges
         [PacketIndex(3)]
         public long? BankGold { get; set; }
 
-        [PacketListIndex(4, IsOptional = true)]
+        [PacketIndex(4, IsOptional = true)]
         public List<ServerExcListSubPacket?>? SubPackets { get; set; }
     }
 }

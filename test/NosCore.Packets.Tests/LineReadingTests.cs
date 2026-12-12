@@ -139,7 +139,7 @@ namespace NosCore.Packets.Tests
     [PacketHeader("span_probe", Scope.InGame)]
     public class SpanProbePacket : PacketBase
     {
-        [PacketListIndex(0, SpecialSeparator = " ")]
+        [PacketIndex(0, SpecialSeparator = " ")]
         public List<SpanProbeSubPacket?>? Items { get; set; }
     }
 

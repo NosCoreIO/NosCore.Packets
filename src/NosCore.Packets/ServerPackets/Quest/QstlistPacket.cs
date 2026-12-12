@@ -24,7 +24,7 @@ namespace NosCore.Packets.ServerPackets.Quest
         }
 
         // A character without quest gets the header alone.
-        [PacketListIndex(0, RemoveHeader = true, IsOptional = true)]
+        [PacketIndex(0, RemoveHeader = true, IsOptional = true)]
         public List<QuestSubPacket> QuestSubPackets { get; set; }
     }
 }

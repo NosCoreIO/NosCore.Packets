@@ -13,7 +13,7 @@ namespace NosCore.Packets.ServerPackets.Relations
     [PacketHeader("finfo", Scope.InGame)]
     public class FinfoPacket : PacketBase
     {
-        [PacketListIndex(0)]
+        [PacketIndex(0)]
         public List<FinfoSubPackets?>? FriendList { get; set; }
     }
 }

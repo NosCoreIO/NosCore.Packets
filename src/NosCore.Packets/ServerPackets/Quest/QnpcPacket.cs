@@ -13,7 +13,7 @@ namespace NosCore.Packets.ServerPackets.Quest
     [PacketHeader("qnpc", Scope.InGame)]
     public class QnpcPacket : PacketBase
     {
-        [PacketListIndex(0, SpecialSeparator = "|")]
+        [PacketIndex(0, SpecialSeparator = "|")]
         public List<QnpcSubPacket> SubPackets { get; set; } = [];
     }
 }

@@ -26,13 +26,13 @@ namespace NosCore.Packets.ServerPackets.Shop
         [PacketIndex(3, IsOptional = true)]
         public byte? ShopKind { get; set; }
 
-        [PacketListIndex(4, IsOptional = true)]
+        [PacketIndex(4, IsOptional = true)]
         public List<NInvItemSubPacket?>? Items { get; set; }
 
         [PacketListIndex(5, ListSeparator = " ", IsOptional = true)]
         public List<short>? Skills { get; set; }
 
-        [PacketListIndex(6, IsOptional = true, SpecialSeparator = "|")]
+        [PacketIndex(6, IsOptional = true, SpecialSeparator = "|")]
         public List<NInvFamilySkillSubPacket?>? FamilySkills { get; set; }
     }
 }

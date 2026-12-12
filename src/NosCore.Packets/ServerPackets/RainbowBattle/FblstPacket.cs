@@ -14,7 +14,7 @@ namespace NosCore.Packets.ServerPackets.RainbowBattle
     [PacketHeader("fblst", Scope.InGame)]
     public class FblstPacket : PacketBase
     {
-        [PacketListIndex(0, SpecialSeparator = ".")]
+        [PacketIndex(0)]
         public List<FblstSubPacket?>? Members { get; set; }
     }
 }
