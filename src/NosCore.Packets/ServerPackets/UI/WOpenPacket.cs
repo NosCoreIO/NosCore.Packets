@@ -19,6 +19,7 @@ namespace NosCore.Packets.ServerPackets.UI
         public byte Argument { get; set; }
 
         [PacketIndex(2)]
-        public byte Argument2 { get; set; }
+        // The NosBazaar window puts the hours left on the merchant medal here, up to 720.
+        public int Argument2 { get; set; }
     }
 }

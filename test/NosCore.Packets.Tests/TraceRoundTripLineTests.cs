@@ -102,6 +102,14 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
+        public void ABazaarWindowCarriesAThirtyDayMedal()
+        {
+            var bazaar = (WopenPacket)ClientSide.Deserialize("wopen 32 1 719");
+
+            Assert.AreEqual(719, bazaar.Argument2);
+        }
+
+        [TestMethod]
         public void AGbexLineCarriesThePlayersGold()
         {
             var gbex = (NosCore.Packets.ServerPackets.Exchanges.GbexPacket)ClientSide.Deserialize("gbex  0 4397795 6 168000");
