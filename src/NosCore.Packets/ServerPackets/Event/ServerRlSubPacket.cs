@@ -43,5 +43,10 @@ namespace NosCore.Packets.ServerPackets.Event
 
         [PacketIndex(9)]
         public byte LeaderHeroLevel { get; set; }
+
+        // Only on a raid whose maximum level is a hero level, and only when above 0: the board then shows it
+        // in brackets after the member count, as "members/size(n)".
+        [PacketIndex(10, IsOptional = true)]
+        public int? Unknown { get; set; }
     }
 }

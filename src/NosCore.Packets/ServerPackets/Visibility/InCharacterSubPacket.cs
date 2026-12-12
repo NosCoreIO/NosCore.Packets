@@ -35,8 +35,16 @@ namespace NosCore.Packets.ServerPackets.Visibility
         [PacketIndex(6, SpecialSeparator = " ")]
         public InAliveSubPacket? InAliveSubPacket { get; set; }
 
+        // The action animation the client plays on the character as it appears, the same one act and su
+        // carry; 1 is sitting.
         [PacketIndex(7)]
-        public bool IsSitting { get; set; }
+        public byte Animation { get; set; }
+
+        public bool IsSitting
+        {
+            get => Animation == 1;
+            set => Animation = value ? (byte)1 : (byte)0;
+        }
 
         [PacketIndex(8)]
         public long? GroupId { get; set; }
