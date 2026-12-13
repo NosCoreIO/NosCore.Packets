@@ -35,6 +35,10 @@ namespace NosCore.Packets.Enumerations
 
         // Sent by the tattoo upgrade window that wopen 82 opens. The pocket field carries the action
         // (1 upgrades, 2 removes with a Tattoo Remover) and the slot field the tattoo's skill vnum.
-        UpgradeTattoo = 82
+        UpgradeTattoo = 82,
+
+        // Sent by the protected tattoo upgrade window that wopen 85 opens: the pocket field is always 3
+        // and the slot field the tattoo's skill vnum.
+        UpgradeTattooProtected = 85
     }
 }
