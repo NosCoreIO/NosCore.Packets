@@ -4,6 +4,7 @@
 // |_|\__|\__/ |___/ \__/\__/|_|_\___|
 // -----------------------------------
 
+using NosCore.Packets.Enumerations;
 using NosCore.Packets.Attributes;
 
 namespace NosCore.Packets.ServerPackets.Inventory
@@ -44,5 +45,31 @@ namespace NosCore.Packets.ServerPackets.Inventory
 
         [PacketIndex(6, IsOptional = true)]
         public short? Unknown6 { get; set; } = 0;
+
+        // Equipment carries all seven fields, specialist cards and costumes five, and the other pockets four in a
+        // one-slot ivn and three in a whole-pocket inv. The fields the pocket does not carry are cleared in place.
+        internal IvnSubPacket ShapedFor(PocketType type, bool wholePocket)
+        {
+            var shaped = this;
+            if (type == PocketType.Equipment)
+            {
+                return shaped;
+            }
+
+            shaped.Unknown5 = null;
+            shaped.Unknown6 = null;
+            if (type is PocketType.Specialist or PocketType.Costume)
+            {
+                return shaped;
+            }
+
+            shaped.SecondUpgrade = null;
+            if (wholePocket)
+            {
+                shaped.UpgradeDesign = null;
+            }
+
+            return shaped;
+        }
     }
 }

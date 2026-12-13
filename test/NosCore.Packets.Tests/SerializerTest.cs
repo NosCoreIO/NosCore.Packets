@@ -558,7 +558,7 @@ namespace NosCore.Packets.Tests
                             IsPackage=false,
                             Price = 6,
                             MinutesLeft =7,
-                            Unknown1 = false,
+                            Unknown1 = 2,
                             Unknown = 9,
                             Rarity = 10 ,
                             Upgrade = 11,
@@ -578,7 +578,7 @@ namespace NosCore.Packets.Tests
                            IsPackage=false,
                            Price = 6,
                            MinutesLeft =7,
-                           Unknown1 = false,
+                           Unknown1 = 2,
                            Unknown = 9,
                            Rarity = 10 ,
                            Upgrade = 11,
@@ -587,7 +587,7 @@ namespace NosCore.Packets.Tests
                    }
                 }
             );
-            Assert.AreEqual("rc_blist 1 1|2|test|3|4|0|6|7|0|9|10|11|7^285^1^2105^35^0^1000^3^2^4 1|2|test|3|4|0|6|7|0|9|10|11|7^285^0", packet);
+            Assert.AreEqual("rc_blist 1 1|2|test|3|4|0|6|7|2|9|10|11|0|0|7^285^1^2105^35^0^1000^3^2^4 1|2|test|3|4|0|6|7|2|9|10|11|0|0|7^285^0", packet);
         }
 
         [TestMethod]

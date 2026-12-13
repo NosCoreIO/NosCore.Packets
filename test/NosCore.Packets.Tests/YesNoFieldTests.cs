@@ -34,11 +34,10 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
-        public void EveryClassAvailableIsWrittenAsOne()
+        public void TheCharacterListStartCarriesTheCreationMode()
         {
-            Assert.AreEqual("clist_start 1", Serializer.Serialize(new ClistStartPacket { AllClassesAvailable = true }));
-            Assert.AreEqual("clist_start 0", Serializer.Serialize(new ClistStartPacket { AllClassesAvailable = false }));
-            Assert.IsTrue(((ClistStartPacket)Deserializer.Deserialize("clist_start 1")).AllClassesAvailable);
+            Assert.AreEqual("clist_start 1", Serializer.Serialize(new ClistStartPacket { Mode = CharacterCreationMode.AllClasses }));
+            Assert.AreEqual((CharacterCreationMode)2, ((ClistStartPacket)Deserializer.Deserialize("clist_start 2")).Mode);
         }
 
         [TestMethod]

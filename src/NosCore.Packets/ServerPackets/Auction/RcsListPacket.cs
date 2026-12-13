@@ -64,9 +64,15 @@ namespace NosCore.Packets.ServerPackets.Auction
             [PacketIndex(12)]
             public long Upgrade { get; set; }
 
+            [PacketIndex(13)]
+            public long Unknown2 { get; set; }
+
+            [PacketIndex(14)]
+            public long Unknown3 { get; set; }
+
             // The item's e_info, its fields joined with '^'. The list reads only the bead fields: a filled pet or partner
             // bead is named after its NosMate and a filled mount bead after its mount.
-            [PacketIndex(13, RemoveHeader = true, EmbeddedHeader = "e_info")]
+            [PacketIndex(15, RemoveHeader = true, EmbeddedHeader = "e_info")]
             public IPacket? EInfo { get; set; }
         }
     }

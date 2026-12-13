@@ -13,6 +13,6 @@ namespace NosCore.Packets.ServerPackets.CharacterSelectionScreen
     public class ClistStartPacket : PacketBase
     {
         [PacketIndex(0)]
-        public bool AllClassesAvailable { get; set; }
+        public CharacterCreationMode Mode { get; set; }
     }
 }

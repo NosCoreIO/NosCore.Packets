@@ -46,11 +46,9 @@ namespace NosCore.Packets.ServerPackets.Auction
             [PacketIndex(7)]
             public long MinutesLeft { get; set; }
 
-            /// <summary>
-            ///     Todo find signification but default known value is 2
-            /// </summary>
+            // 0 to 3 in traces, mostly 2; 1 and 3 only on listings with more than 70 hours left.
             [PacketIndex(8)]
-            public bool Unknown1 { get; set; }
+            public byte Unknown1 { get; set; }
 
             [PacketIndex(9)]
             public long Unknown { get; set; }
@@ -61,9 +59,15 @@ namespace NosCore.Packets.ServerPackets.Auction
             [PacketIndex(11)]
             public long Upgrade { get; set; }
 
+            [PacketIndex(12)]
+            public long Unknown2 { get; set; }
+
+            [PacketIndex(13)]
+            public long Unknown3 { get; set; }
+
             // The item's e_info, its fields joined with '^'. The list reads only the bead fields: a filled pet or partner
             // bead is named after its NosMate and a filled mount bead after its mount.
-            [PacketIndex(12, RemoveHeader = true, EmbeddedHeader = "e_info")]
+            [PacketIndex(14, RemoveHeader = true, EmbeddedHeader = "e_info")]
             public IPacket? EInfo { get; set; }
         }
     }
