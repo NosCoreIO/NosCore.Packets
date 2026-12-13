@@ -47,6 +47,15 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
+        public void AProtectedTattooUpgradeNamesItsSkill()
+        {
+            var packet = (UpgradePacket)Deserializer.Deserialize("up_gr 85 3 671");
+
+            Assert.AreEqual(UpgradePacketType.UpgradeTattooProtected, packet.UpgradeType);
+            Assert.AreEqual((short)671, packet.Slot);
+        }
+
+        [TestMethod]
         public void OnlyAnUpgradedTattooCarriesItsLevel()
         {
             var ski = new SkiPacket
