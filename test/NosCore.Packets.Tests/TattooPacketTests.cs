@@ -15,7 +15,7 @@ namespace NosCore.Packets.Tests
     [TestClass]
     public class TattooPacketTests
     {
-        private static readonly Deserializer Deserializer = new(new[] { typeof(UpgradePacket), typeof(SkiPacket), typeof(SkiSubPacket) });
+        private static readonly Deserializer Deserializer = new(new[] { typeof(UpgradePacket), typeof(TchangePacket), typeof(SkiPacket), typeof(SkiSubPacket) });
         private static readonly Serializer Serializer = new(new[] { typeof(SkiPacket) });
 
         [TestMethod]
@@ -45,6 +45,35 @@ namespace NosCore.Packets.Tests
 
             Assert.AreEqual((PocketType)2, packet.InventoryType);
             Assert.AreEqual((short)709, packet.Slot);
+        }
+
+        [TestMethod]
+        public void ALoaSwitchNamesTheTattooAndTheLoa()
+        {
+            var packet = (TchangePacket)Deserializer.Deserialize("tchange 0 671 41");
+
+            Assert.AreEqual(TattooChangeType.Loa, packet.Type);
+            Assert.AreEqual((short)671, packet.TattooVNum);
+            Assert.AreEqual((short)41, packet.Choice);
+        }
+
+        [TestMethod]
+        public void ASkillSwitchNamesTheTattooAndTheSkill()
+        {
+            var packet = (TchangePacket)Deserializer.Deserialize("tchange 1 671 687");
+
+            Assert.AreEqual(TattooChangeType.Skill, packet.Type);
+            Assert.AreEqual((short)687, packet.Choice);
+        }
+
+        [TestMethod]
+        public void ARandomSkillSwitchNamesOnlyTheTattoo()
+        {
+            var packet = (TchangePacket)Deserializer.Deserialize("tchange 2 671");
+
+            Assert.AreEqual(TattooChangeType.RandomSkill, packet.Type);
+            Assert.AreEqual((short)671, packet.TattooVNum);
+            Assert.IsNull(packet.Choice);
         }
 
         [TestMethod]

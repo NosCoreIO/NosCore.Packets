@@ -179,6 +179,7 @@
 - [npinfo](../src/NosCore.Packets/ClientPackets/Player/NpInfoPacket.cs) *InGame*
 - [rsfi](../src/NosCore.Packets/ClientPackets/Player/RsfiPacket.cs) *InGame*
 - [snap](../src/NosCore.Packets/ClientPackets/Player/SnapPacket.cs) *InTrade | InGame | WhileDead*
+- [tchange](../src/NosCore.Packets/ClientPackets/Player/TchangePacket.cs) *InGame*
 - [tit_eq](../src/NosCore.Packets/ClientPackets/Player/TitEqPacket.cs) *InTrade | InGame*
 - [up_gr](../src/NosCore.Packets/ClientPackets/Player/UpgradePacket.cs) *InGame*
 
