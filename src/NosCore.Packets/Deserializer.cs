@@ -248,18 +248,11 @@ namespace NosCore.Packets
 
         public IPacket Deserialize(string packetContent) => Deserialize(packetContent, nested: false);
 
-        // The protocol carries a packet inside another one at most a couple of levels deep, while a packet that
-        // holds the rest of its line as a packet can be chained by a line repeating it, one call per link.
-        private const int MaxNesting = 8;
-
-        [ThreadStatic]
-        private static int _nesting;
-
         private IPacket Deserialize(string packetContent, bool nested)
         {
-            if (_nesting >= MaxNesting)
+            if (!Nesting.TryEnter())
             {
-                throw new ArgumentException($"A packet nests more than {MaxNesting} packets.")
+                throw new ArgumentException($"A packet nests more than {Nesting.Max} packets.")
                 {
                     Data =
                     {
@@ -268,7 +261,6 @@ namespace NosCore.Packets
                 };
             }
 
-            _nesting++;
             try
             {
                 var isSpecial = false;
@@ -338,8 +330,31 @@ namespace NosCore.Packets
             }
             finally
             {
-                _nesting--;
+                Nesting.Exit();
             }
+        }
+
+        // The protocol carries a packet inside another one at most a couple of levels deep, while a packet that
+        // holds the rest of its line as a packet can be chained by a line repeating it, one call per link.
+        private static class Nesting
+        {
+            public const int Max = 8;
+
+            [ThreadStatic]
+            private static int _depth;
+
+            public static bool TryEnter()
+            {
+                if (_depth >= Max)
+                {
+                    return false;
+                }
+
+                _depth++;
+                return true;
+            }
+
+            public static void Exit() => _depth--;
         }
 
         // The next of the line's space-separated fields, or null past the last one.
