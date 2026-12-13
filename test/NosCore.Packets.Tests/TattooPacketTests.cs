@@ -8,6 +8,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using NosCore.Packets.ClientPackets.Player;
 using NosCore.Packets.Enumerations;
 using NosCore.Packets.ServerPackets.Player;
+using NosCore.Packets.ServerPackets.UI;
 
 namespace NosCore.Packets.Tests
 {
@@ -44,6 +45,15 @@ namespace NosCore.Packets.Tests
 
             Assert.AreEqual((PocketType)2, packet.InventoryType);
             Assert.AreEqual((short)709, packet.Slot);
+        }
+
+        [TestMethod]
+        public void TheTattooWindowsCanBeOpened()
+        {
+            foreach (var window in new[] { WindowType.ApplyTattoo, WindowType.UpgradeTattoo, WindowType.UpgradeTattooProtected })
+            {
+                Assert.IsTrue(new WopenPacket { Type = window }.IsValid);
+            }
         }
 
         [TestMethod]
