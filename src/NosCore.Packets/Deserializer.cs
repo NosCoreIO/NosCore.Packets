@@ -248,8 +248,27 @@ namespace NosCore.Packets
 
         public IPacket Deserialize(string packetContent) => Deserialize(packetContent, nested: false);
 
+        // The protocol carries a packet inside another one at most a couple of levels deep, while a packet that
+        // holds the rest of its line as a packet can be chained by a line repeating it, one call per link.
+        private const int MaxNesting = 8;
+
+        [ThreadStatic]
+        private static int _nesting;
+
         private IPacket Deserialize(string packetContent, bool nested)
         {
+            if (_nesting >= MaxNesting)
+            {
+                throw new ArgumentException($"A packet nests more than {MaxNesting} packets.")
+                {
+                    Data =
+                    {
+                        ["Packet"] = packetContent
+                    }
+                };
+            }
+
+            _nesting++;
             try
             {
                 var isSpecial = false;
@@ -316,6 +335,10 @@ namespace NosCore.Packets
                     }
                 };
                 throw exc;
+            }
+            finally
+            {
+                _nesting--;
             }
         }
 
