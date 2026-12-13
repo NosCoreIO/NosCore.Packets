@@ -19,8 +19,9 @@ namespace NosCore.Packets.ServerPackets.Shop
         [PacketIndex(1)]
         public long VisualId { get; set; }
 
+        // Cleared when a player's shop closes.
         [PacketIndex(2)]
-        public long ShopId { get; set; }
+        public bool IsOpen { get; set; }
 
         [PacketIndex(3)]
         public byte MenuType { get; set; }

@@ -21,5 +21,9 @@ namespace NosCore.Packets.ServerPackets.UI
         [PacketIndex(2)]
         // The NosBazaar window puts the hours left on the merchant medal here, up to 720.
         public int Argument2 { get; set; }
+
+        // Every window but the NosBazaar carries a fourth field, 0 on every traced line.
+        [PacketIndex(3, IsOptional = true)]
+        public int? Argument3 { get; set; } = 0;
     }
 }

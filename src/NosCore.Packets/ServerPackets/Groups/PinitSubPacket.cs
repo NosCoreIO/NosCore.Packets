@@ -36,8 +36,21 @@ namespace NosCore.Packets.ServerPackets.Groups
         [PacketIndex(6)]
         public int VNum { get; set; }
 
-        [PacketIndex(7)]
         public GenderType Gender { get; set; }
+
+        public bool IsPartner { get; set; }
+
+        // A player's gender; a mate entry carries 1 for a partner and 0 for a pet instead.
+        [PacketIndex(7)]
+        public byte WireGender
+        {
+            get => VisualType == VisualType.Player ? (byte)Gender : (byte)(IsPartner ? 1 : 0);
+            set
+            {
+                Gender = (GenderType)value;
+                IsPartner = VisualType != VisualType.Player && value == 1;
+            }
+        }
 
         [PacketIndex(8)]
         public short Race { get; set; }

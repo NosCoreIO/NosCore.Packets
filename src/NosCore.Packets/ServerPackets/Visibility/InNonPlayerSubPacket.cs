@@ -42,11 +42,13 @@ namespace NosCore.Packets.ServerPackets.Visibility
         [PacketIndex(10)]
         public MateVisualType MateType { get; set; }
 
+        // Null for a pet.
         [PacketIndex(11)]
-        public short? Unknow2 { get; set; }
+        public short? PartnerSlot { get; set; }
 
+        // Set while a partner shows another look, a specialist card's or a skin's.
         [PacketIndex(12)]
-        public byte Unknow3 { get; set; }
+        public bool HasMorph { get; set; }
 
         [PacketIndex(13)]
         public short Skill1 { get; set; }
