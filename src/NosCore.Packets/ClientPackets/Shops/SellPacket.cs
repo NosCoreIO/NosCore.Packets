@@ -7,6 +7,7 @@
 using System.ComponentModel.DataAnnotations;
 using NosCore.Packets.Attributes;
 using NosCore.Packets.Enumerations;
+using NosCore.Shared.Enumerations;
 
 namespace NosCore.Packets.ClientPackets.Shops
 {
@@ -14,20 +15,25 @@ namespace NosCore.Packets.ClientPackets.Shops
     public class SellPacket : PacketBase
     {
         [PacketIndex(0)]
-        public byte Unknown1 { get; set; }
+        public VisualType VisualType { get; set; }
 
         [PacketIndex(1)]
-        public byte Unknown2 { get; set; }
+        public long VisualId { get; set; }
 
+        // The pocket of the item sold, or the vnum of the skill deleted at a teacher.
         [PacketIndex(2)]
         public short Data { get; set; }
 
-        [PacketIndex(3)]
+        // A skill deletion sends neither slot nor amount.
+        [PacketIndex(3, IsOptional = true)]
         [Range(0, byte.MaxValue)]
-        public byte Slot { get; set; }
+        public byte? Slot { get; set; }
 
-        [PacketIndex(4)]
+        [PacketIndex(4, IsOptional = true)]
         [Range(1, short.MaxValue)]
-        public short Amount { get; set; }
+        public short? Amount { get; set; }
+
+        [PacketIndex(5, IsOptional = true)]
+        public byte? Unknown { get; set; }
     }
 }
