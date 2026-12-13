@@ -12,7 +12,8 @@ namespace NosCore.Packets.ServerPackets.CharacterSelectionScreen
     [PacketHeader("clist_start", Scope.InGame)]
     public class ClistStartPacket : PacketBase
     {
+        // 0, 1 or 2; the client keeps the value and, on 2, raises a second flag of its own.
         [PacketIndex(0)]
-        public bool AllClassesAvailable { get; set; }
+        public byte Unknown { get; set; }
     }
 }

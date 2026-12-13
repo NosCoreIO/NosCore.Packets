@@ -5,6 +5,7 @@
 // -----------------------------------
 
 using System.Collections.Generic;
+using System.Linq;
 using NosCore.Packets.Attributes;
 using NosCore.Packets.Enumerations;
 
@@ -21,7 +22,13 @@ namespace NosCore.Packets.ServerPackets.Inventory
         [PacketPresentWhen(nameof(Type), PocketType.Mount, PocketType.Raid)]
         public string? ExtraSpace => Type is PocketType.Mount or PocketType.Raid ? string.Empty : null;
 
-        [PacketIndex(2)]
         public List<IvnSubPacket>? IvnSubPackets { get; set; }
+
+        [PacketIndex(2)]
+        public List<IvnSubPacket>? WireSubPackets
+        {
+            get => IvnSubPackets?.Select(item => item.ShapedFor(Type, false)).ToList();
+            set => IvnSubPackets = value;
+        }
     }
 }

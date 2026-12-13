@@ -34,11 +34,10 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
-        public void EveryClassAvailableIsWrittenAsOne()
+        public void TheCharacterListStartTakesTwo()
         {
-            Assert.AreEqual("clist_start 1", Serializer.Serialize(new ClistStartPacket { AllClassesAvailable = true }));
-            Assert.AreEqual("clist_start 0", Serializer.Serialize(new ClistStartPacket { AllClassesAvailable = false }));
-            Assert.IsTrue(((ClistStartPacket)Deserializer.Deserialize("clist_start 1")).AllClassesAvailable);
+            Assert.AreEqual("clist_start 2", Serializer.Serialize(new ClistStartPacket { Unknown = 2 }));
+            Assert.AreEqual(2, ((ClistStartPacket)Deserializer.Deserialize("clist_start 2")).Unknown);
         }
 
         [TestMethod]

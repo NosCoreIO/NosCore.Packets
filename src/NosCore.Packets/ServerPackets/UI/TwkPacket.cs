@@ -15,7 +15,7 @@ namespace NosCore.Packets.ServerPackets.UI
         }
 
         [PacketIndex(0)]
-        public VisualType VisualType { get; set; }
+        public int ServerId { get; set; }
 
         [PacketIndex(1)]
         public long VisualId { get; set; }

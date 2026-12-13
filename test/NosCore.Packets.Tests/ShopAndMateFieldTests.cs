@@ -8,6 +8,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using NosCore.Packets.Enumerations;
 using NosCore.Packets.Interfaces;
 using NosCore.Packets.ServerPackets.Groups;
+using NosCore.Packets.ServerPackets.Inventory;
 using NosCore.Packets.ServerPackets.Shop;
 using NosCore.Packets.ServerPackets.UI;
 using NosCore.Shared.Enumerations;
@@ -42,6 +43,16 @@ namespace NosCore.Packets.Tests
                 Serializer.Serialize(new ShopPacket { VisualType = VisualType.Player, VisualId = 42, IsOpen = false }));
             var read = (ShopPacket)Deserializer.Deserialize("shop 2 900 1 0 0 Market");
             Assert.IsTrue(read.IsOpen);
+        }
+
+        [TestMethod]
+        public void ThePocketDecidesHowManyFieldsAnItemCarries()
+        {
+            static IvnSubPacket Item() => new() { Slot = 2, VNum = 1012, RareAmount = 5 };
+            Assert.AreEqual("ivn 2 2.1012.5.0", Serializer.Serialize(new IvnPacket { Type = PocketType.Etc, IvnSubPackets = [Item()] }));
+            Assert.AreEqual("inv 2 2.1012.5", Serializer.Serialize(new InvPacket { Type = PocketType.Etc, IvnSubPackets = [Item()] }));
+            Assert.AreEqual("inv 6 2.1012.5.0.0", Serializer.Serialize(new InvPacket { Type = PocketType.Specialist, IvnSubPackets = [Item()] }));
+            Assert.AreEqual("inv 0 2.1012.5.0.0.0.0", Serializer.Serialize(new InvPacket { Type = PocketType.Equipment, IvnSubPackets = [Item()] }));
         }
 
         [TestMethod]
