@@ -36,6 +36,9 @@ namespace NosCore.Packets.Enumerations
         CreateFairyZenas = 50,
         CreateFairyErenia = 51,
         CreateFairyFernon = 52,
-        FusionItem = 53
+        FusionItem = 53,
+        ApplyTattoo = 81,
+        UpgradeTattoo = 82,
+        UpgradeTattooProtected = 85
     }
 }
