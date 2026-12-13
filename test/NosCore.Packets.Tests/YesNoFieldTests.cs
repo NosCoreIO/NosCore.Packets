@@ -34,10 +34,10 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
-        public void TheCharacterListStartTakesTwo()
+        public void TheCharacterListStartCarriesTheCreationMode()
         {
-            Assert.AreEqual("clist_start 2", Serializer.Serialize(new ClistStartPacket { Unknown = 2 }));
-            Assert.AreEqual(2, ((ClistStartPacket)Deserializer.Deserialize("clist_start 2")).Unknown);
+            Assert.AreEqual("clist_start 1", Serializer.Serialize(new ClistStartPacket { Mode = CharacterCreationMode.AllClasses }));
+            Assert.AreEqual((CharacterCreationMode)2, ((ClistStartPacket)Deserializer.Deserialize("clist_start 2")).Mode);
         }
 
         [TestMethod]
