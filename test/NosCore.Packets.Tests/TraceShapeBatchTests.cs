@@ -108,6 +108,18 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
+        public void AnAccessoryThatNeverExpiresSendsMinusOneForItsRemainingHours()
+        {
+            var serializer = new Serializer([typeof(NosCore.Packets.ServerPackets.Inventory.EInfoAccessoryPacket)]);
+
+            var never = serializer.Serialize(new NosCore.Packets.ServerPackets.Inventory.EInfoAccessoryPacket()).Split(' ');
+            var timed = serializer.Serialize(new NosCore.Packets.ServerPackets.Inventory.EInfoAccessoryPacket { RemainingHours = 30 }).Split(' ');
+
+            Assert.AreEqual("-1", never[^1]);
+            Assert.AreEqual("30", timed[^1]);
+        }
+
+        [TestMethod]
         public void AnEmptyRaidListEndsAtItsMode()
         {
             Assert.AreEqual("rl 2", Serializer.Serialize(new ServerRlPacket { Mode = 2, Teams = [] }));
