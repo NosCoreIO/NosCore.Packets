@@ -34,7 +34,7 @@ namespace NosCore.Packets.ServerPackets.Mates
         public long Experience { get; set; }
 
         [PacketIndex(6)]
-        public long Unknow1 { get; set; }
+        public AttackType AttackClass { get; set; }
 
         [PacketIndex(7)]
         public long AttackUpgrade { get; set; }

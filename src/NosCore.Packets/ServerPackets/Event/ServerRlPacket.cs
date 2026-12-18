@@ -17,7 +17,8 @@ namespace NosCore.Packets.ServerPackets.Event
         [PacketIndex(0)]
         public byte Mode { get; set; }
 
-        [PacketIndex(1)]
+        // An empty board ends at the mode.
+        [PacketIndex(1, IsOptional = true)]
         public List<ServerRlSubPacket?>? Teams { get; set; }
     }
 }

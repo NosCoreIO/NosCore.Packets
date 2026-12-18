@@ -89,5 +89,9 @@ namespace NosCore.Packets.ServerPackets.Event
 
         [PacketIndex(27)]
         public short Unknown27 { get; set; }
+
+        // The current client's line carries a 29th field; 0 in every trace so far.
+        [PacketIndex(28)]
+        public short Unknown28 { get; set; }
     }
 }

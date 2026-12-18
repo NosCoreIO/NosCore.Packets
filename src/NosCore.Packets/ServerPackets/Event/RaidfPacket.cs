@@ -6,6 +6,7 @@
 
 using NosCore.Packets.Attributes;
 using NosCore.Packets.Enumerations;
+using System.Collections.Generic;
 
 namespace NosCore.Packets.ServerPackets.Event
 {
@@ -18,7 +19,15 @@ namespace NosCore.Packets.ServerPackets.Event
         [PacketIndex(0)]
         public byte Type { get; set; }
 
-        [PacketIndex(1, IsOptional = true)]
-        public long? Value { get; set; }
+        [PacketListIndex(1, ListSeparator = " ")]
+        public List<long?>? Values { get; set; }
+
+        // The one value every type but raidf 4 carries, which leaves it unset. Null, such as a cleared leader, goes
+        // out as -1.
+        public long? Value
+        {
+            get => Values is { Count: > 0 } ? Values[0] : null;
+            set => Values = [value];
+        }
     }
 }

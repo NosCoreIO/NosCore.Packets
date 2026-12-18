@@ -65,8 +65,8 @@ namespace NosCore.Packets.Tests
             var packet = new ScnPacket
             {
                 PetId = 0, NpcMonsterVNum = 317, TransportId = 1135623, Level = 28, Loyalty = 1000, Experience = 13458,
-                Unknown3 = 1, MinimumAttack = 69, MaximumAttack = 69, Precision = 138, Defence = 29, DefenceDodge = 69,
-                DistanceDefence = 34, DistanceDodge = 69, DodgeRate = 26, Hp = 1902, HpMax = 2165, Mp = 877, MpMax = 877,
+                AttackClass = AttackType.Ranged, MinimumAttack = 69, MaximumAttack = 69, Precision = 138, Defence = 29, DefenceDodge = 69,
+                DistanceDefence = 34, DistanceDodge = 69, MagicDefence = 26, Hp = 1902, HpMax = 2165, Mp = 877, MpMax = 877,
                 LevelXp = 190440, Name = "@", MorphId = -1, Unknown5 = 1
             };
 
