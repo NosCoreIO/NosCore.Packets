@@ -67,7 +67,8 @@ namespace NosCore.Packets.ServerPackets.Inventory
         [PacketIndex(13)]
         public byte Unknown { get; set; }
 
+        // Absent when the item never expires.
         [PacketIndex(14)]
-        public short Unknown2 { get; set; } = -1;
+        public int? RemainingHours { get; set; }
     }
 }

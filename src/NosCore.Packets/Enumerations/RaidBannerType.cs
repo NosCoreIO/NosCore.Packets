@@ -9,6 +9,8 @@ namespace NosCore.Packets.Enumerations
     public enum RaidBannerType : byte
     {
         Started = 0,
-        BossDefeated = 1
+        BossDefeated = 1,
+        // A member is out of the raid: knocked out with no life left, or leaving as the raid is lost.
+        MemberOut = 4
     }
 }

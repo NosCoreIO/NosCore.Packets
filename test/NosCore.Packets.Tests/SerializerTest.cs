@@ -1264,7 +1264,7 @@ namespace NosCore.Packets.Tests
                 IncreaseGoldEarned = 7
             };
             var wire = Serializer.Serialize(p);
-            Assert.AreEqual("evtb 0 0 0 0 0 1 3 7 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0", wire);
+            Assert.AreEqual("evtb 0 0 0 0 0 1 3 7 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0", wire);
         }
 
         [TestMethod]

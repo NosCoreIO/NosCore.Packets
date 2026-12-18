@@ -15,8 +15,9 @@ namespace NosCore.Packets.ServerPackets.Mates
         [PacketIndex(0)]
         public long FirstSkill { get; set; }
 
-        [PacketIndex(1)]
-        public long SecondSkill { get; set; }
+        // A partner that has learned only one skill sends that one alone.
+        [PacketIndex(1, IsOptional = true)]
+        public long? SecondSkill { get; set; }
 
         [PacketIndex(2, IsOptional = true)]
         public long? ThirdSkill { get; set; }

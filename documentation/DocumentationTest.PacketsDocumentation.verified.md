@@ -322,6 +322,7 @@
 - [out](../src/NosCore.Packets/ServerPackets/Entities/OutPacket.cs) *InGame*
 - [req_info](../src/NosCore.Packets/ServerPackets/Entities/ReqInfoPacket.cs) *InGame | WhileDead*
 - [rest](../src/NosCore.Packets/ServerPackets/Entities/RestPacket.cs) *InGame*
+- [rv_m](../src/NosCore.Packets/ServerPackets/Entities/RvmPacket.cs) *InGame*
 - [st](../src/NosCore.Packets/ServerPackets/Entities/StPacket.cs) *InGame*
 - [throw](../src/NosCore.Packets/ServerPackets/Entities/ThrowPacket.cs) *InGame*
 - [tp](../src/NosCore.Packets/ServerPackets/Entities/TpPacket.cs) *InGame*
@@ -455,6 +456,7 @@
 - [mlo_rw](../src/NosCore.Packets/ServerPackets/Miniland/MloRwPacket.cs) *InGame*
 - [mlo_st](../src/NosCore.Packets/ServerPackets/Miniland/MloStPacket.cs) *InGame*
 - [mltobj](../src/NosCore.Packets/ServerPackets/Miniland/MltobjPacket.cs) *InGame*
+- [mlvisit](../src/NosCore.Packets/ServerPackets/Miniland/MlvisitPacket.cs) *InGame*
 - [useobj](../src/NosCore.Packets/ServerPackets/Miniland/UseObjPacket.cs) *InGame*
 
 ### MiniMap

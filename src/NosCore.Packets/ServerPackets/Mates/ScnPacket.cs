@@ -51,8 +51,9 @@ namespace NosCore.Packets.ServerPackets.Mates
         [PacketIndex(11)]
         public short Unknown2 { get; set; }
 
+        // Picks the icon of the damage line, and how it is drawn for magic.
         [PacketIndex(12)]
-        public short Unknown3 { get; set; }
+        public AttackType AttackClass { get; set; }
 
         [PacketIndex(13)]
         public short AttackUpgrade { get; set; }
@@ -88,10 +89,11 @@ namespace NosCore.Packets.ServerPackets.Mates
         public int DistanceDodge { get; set; }
 
         [PacketIndex(24)]
-        public int DodgeRate { get; set; }
+        public int MagicDefence { get; set; }
 
         [PacketIndex(25)]
-        public int ElementRate { get; set; }
+        // 1 to 4, picking the element's name.
+        public int Element { get; set; }
 
         [PacketIndex(26)]
         public int FireResistance { get; set; }
