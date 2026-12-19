@@ -10,7 +10,7 @@ using NosCore.Packets.Enumerations;
 
 namespace NosCore.Packets.ClientPackets.Shops
 {
-    [PacketHeader("m_shop", Scope.InGame)]
+    [PacketHeader("m_shop", Scope.InGame | Scope.InTrade)]
     public class MShopPacket : PacketBase
     {
         [PacketIndex(0)]

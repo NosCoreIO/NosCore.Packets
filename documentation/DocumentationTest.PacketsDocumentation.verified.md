@@ -202,7 +202,7 @@
 ### Shops
 - [buy](../src/NosCore.Packets/ClientPackets/Shops/BuyPacket.cs) *InGame*
 - [c_close](../src/NosCore.Packets/ClientPackets/Shops/CClosePacket.cs) *OnCharacterScreen | InTrade | InGame | WhileDead*
-- [m_shop](../src/NosCore.Packets/ClientPackets/Shops/MShopPacket.cs) *InGame*
+- [m_shop](../src/NosCore.Packets/ClientPackets/Shops/MShopPacket.cs) *InTrade | InGame*
 - [pdtse](../src/NosCore.Packets/ClientPackets/Shops/PdtsePacket.cs) *InGame*
 - [sell_list](../src/NosCore.Packets/ClientPackets/Shops/SellListPacket.cs) *InTrade | InGame*
 - [sell](../src/NosCore.Packets/ClientPackets/Shops/SellPacket.cs) *InGame*
