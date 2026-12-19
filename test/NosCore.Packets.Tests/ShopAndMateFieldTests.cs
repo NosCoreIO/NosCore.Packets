@@ -67,9 +67,26 @@ namespace NosCore.Packets.Tests
 
             var pet = (PinitSubPacket)Deserializer.Deserialize("pinit_sub_packet 2 8 0 20 Pet 0 333 0 0 0 0");
             Assert.IsFalse(pet.IsPartner);
-            var player = (PinitSubPacket)Deserializer.Deserialize("pinit_sub_packet 1 9 1 50 Player 0 0 1 0 0 0 0 0");
+            var player = (PinitSubPacket)Deserializer.Deserialize("pinit_sub_packet 1 9 1 50 Player 0 1 2 0 0 0 0 0");
             Assert.AreEqual(GenderType.Female, player.Gender);
             Assert.IsFalse(player.IsPartner);
+        }
+
+        [TestMethod]
+        public void APlayerEntryHasNoVnumAndEndsWithThreeZeros()
+        {
+            var player = new PinitSubPacket
+            {
+                VisualType = VisualType.Player, VisualId = 9, GroupPosition = 1, Level = 60, Name = "Player",
+                Gender = GenderType.Female, Race = 2, Morph = 13, HeroLevel = 3
+            };
+            Assert.AreEqual("pinit_sub_packet 1 9 1 60 Player 0 1 2 13 3 0 0 0", Serializer.Serialize(player));
+
+            var read = (PinitSubPacket)Deserializer.Deserialize("pinit_sub_packet 1 9 1 60 Player 0 1 2 13 3 0 0 0");
+            Assert.AreEqual(GenderType.Female, read.Gender);
+            Assert.AreEqual(2, read.Race);
+            Assert.AreEqual(13, read.Morph);
+            Assert.AreEqual(3, read.HeroLevel);
         }
     }
 }
