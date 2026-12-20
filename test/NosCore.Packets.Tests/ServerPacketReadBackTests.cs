@@ -11,6 +11,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.ExceptionServices;
+using System.Threading;
 
 namespace NosCore.Packets.Tests
 {
@@ -61,6 +63,48 @@ namespace NosCore.Packets.Tests
             }
 
             Assert.AreEqual(0, failures.Count, string.Join(Environment.NewLine, failures));
+        }
+
+        [TestMethod]
+        public void ReadingTheServerPacketsThrowsNothingInside()
+        {
+            var lines = PacketCorpus.PacketTypes.Where(IsServerPacket).Where(type => !Unreadable.ContainsKey(type.Name))
+                .SelectMany(type => new[] { 1, 7 }.Select(seed => Engine.Serialize(PacketCorpus.Build(type, seed))))
+                .ToList();
+            var thrown = new List<string>();
+            var reading = new ThreadLocal<bool>();
+            void Count(object? sender, FirstChanceExceptionEventArgs args)
+            {
+                if (reading.Value)
+                {
+                    thrown.Add($"{args.Exception.GetType().Name}: {args.Exception.Message}");
+                }
+            }
+
+            AppDomain.CurrentDomain.FirstChanceException += Count;
+            try
+            {
+                reading.Value = true;
+                foreach (var line in lines)
+                {
+                    ClientSide.Deserialize(line);
+                }
+            }
+            finally
+            {
+                reading.Value = false;
+                AppDomain.CurrentDomain.FirstChanceException -= Count;
+            }
+
+            Assert.AreEqual(0, thrown.Count, string.Join(Environment.NewLine, thrown.Distinct()));
+        }
+
+        [TestMethod]
+        public void AnUnreadableLineNamesTheFieldItCouldNotRead()
+        {
+            var thrown = Assert.ThrowsExactly<ArgumentException>(() => ClientSide.Deserialize("m_list 3 x 1012 2 -1"));
+
+            StringAssert.Contains(thrown.InnerException?.Message, "\"x\"");
         }
 
         [TestMethod]
