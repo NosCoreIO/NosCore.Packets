@@ -111,7 +111,6 @@
 ### Instance
 - [escape](../src/NosCore.Packets/ClientPackets/Instance/EscapePacket.cs) *InGame*
 - [git](../src/NosCore.Packets/ClientPackets/Instance/GitPacket.cs) *InGame*
-- [hidn](../src/NosCore.Packets/ClientPackets/Instance/HidnPacket.cs) *InGame*
 - [rstart](../src/NosCore.Packets/ClientPackets/Instance/RStartPacket.cs) *InGame*
 - [rxit](../src/NosCore.Packets/ClientPackets/Instance/RxitPacket.cs) *InGame*
 - [sreq](../src/NosCore.Packets/ClientPackets/Instance/SreqPacket.cs) *InGame*
@@ -577,6 +576,7 @@
 - [sp](../src/NosCore.Packets/ServerPackets/Specialists/SpPacket.cs) *InGame*
 
 ### TimeSpaces
+- [hidn](../src/NosCore.Packets/ServerPackets/TimeSpaces/HidnPacket.cs) *InGame*
 - [minfo](../src/NosCore.Packets/ServerPackets/TimeSpaces/MinfoPacket.cs) *InGame*
 - [rsfm](../src/NosCore.Packets/ServerPackets/TimeSpaces/RsfmPacket.cs) *InGame*
 - [rsfn](../src/NosCore.Packets/ServerPackets/TimeSpaces/RsfnPacket.cs) *InGame*
