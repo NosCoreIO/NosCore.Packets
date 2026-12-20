@@ -5,7 +5,8 @@
 		<Nullable>enable</Nullable>
 		<IsPackable>false</IsPackable>
 		<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-		<NoWarn>MSTEST0001</NoWarn>
+		<!-- These rules keep consumers off the wire text; the package tests that text, raw values included. -->
+		<NoWarn>MSTEST0001;NosCorePacketText;NosCorePlayerText;NosCorePacketMinusOne</NoWarn>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -27,7 +28,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="NosCore.Analyzers" Version="2.1.0">
+		<PackageReference Include="NosCore.Analyzers" Version="2.9.0">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>

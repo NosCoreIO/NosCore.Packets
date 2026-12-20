@@ -29,7 +29,7 @@ namespace NosCore.Packets.Tests
             var packet = SqstPacket.FromCompletedQuests(4, [6040, 6041, 6042, 6076, 6134, 6135]);
 
             Assert.AreEqual((byte)4, packet.Type);
-            Assert.AreEqual("000000OW00008000000000600", packet.Bitmap![..25]);
+            Assert.AreEqual("000000OW00008000000000600", packet.Bitmap.NotNull()[..25]);
             Assert.AreEqual(250, packet.Bitmap.Length);
         }
 
@@ -46,7 +46,7 @@ namespace NosCore.Packets.Tests
         {
             var packet = SqstPacket.FromCompletedQuests(0, [0, 1, 2, 3, 4, 5]);
 
-            Assert.AreEqual('}', packet.Bitmap![0]);
+            Assert.AreEqual('}', packet.Bitmap.NotNull()[0]);
             Assert.AreEqual(0, SqstPacket.BlockOf(1499));
             Assert.AreEqual(9, SqstPacket.BlockOf(13857));
         }

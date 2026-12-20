@@ -56,7 +56,7 @@ namespace NosCore.Packets.Benchmark
 
             var seen = File.ReadLines(path)
                 .Select(json => JsonDocument.Parse(json).RootElement)
-                .Select(row => (Line: row.GetProperty("l").GetString()!, Times: row.TryGetProperty("n", out var n) ? n.GetInt64() : 1))
+                .Select(row => (Line: row.GetProperty("l").GetString() ?? string.Empty, Times: row.TryGetProperty("n", out var n) ? n.GetInt64() : 1))
                 .Where(row => keep(row.Line) && Readable(row.Line))
                 .ToList();
 
@@ -90,7 +90,7 @@ namespace NosCore.Packets.Benchmark
             }
 
             var lines = File.ReadLines(path)
-                .Select(json => JsonDocument.Parse(json).RootElement.GetProperty("l").GetString()!)
+                .Select(json => JsonDocument.Parse(json).RootElement.GetProperty("l").GetString() ?? string.Empty)
                 .Where(line => keep(line) && Readable(line))
                 .Distinct(StringComparer.Ordinal)
                 .ToList();

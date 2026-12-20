@@ -114,7 +114,7 @@ namespace NosCore.Packets.Tests
             Assert.AreEqual((short)1219, packet.ItemVNum);
             Assert.AreEqual("Elenzius", packet.VisualName);
             Assert.AreEqual("{%s}1.3kk basar next 1,7kk", packet.Message);
-            Assert.AreEqual((short)1219, ((IconInfoPacket)packet.ItemInfo!).IconId);
+            Assert.AreEqual((short)1219, ((IconInfoPacket)packet.ItemInfo.NotNull()).IconId);
         }
     }
 }

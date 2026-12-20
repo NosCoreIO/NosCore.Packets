@@ -4,6 +4,7 @@
 // |_|\__|\__/ |___/ \__/\__/|_|_\___|
 // -----------------------------------
 
+using System;
 using System.Collections.Generic;
 using BenchmarkDotNet.Attributes;
 using NosCore.Packets.Interfaces;
@@ -30,11 +31,11 @@ namespace NosCore.Packets.Benchmark
             ["e_info"] = "e_info 3 241 20 0 0 0 0 0 0 0 0 2400 0 0 -1",
         };
 
-        private string _line = null!;
-        private IPacket _packet = null!;
+        private string _line = string.Empty;
+        private IPacket? _packet;
 
         [Params("in 1", "in 3", "mv", "st", "su", "c_info", "inv", "qslot", "gmbr", "guri", "score", "e_info")]
-        public string Packet { get; set; } = null!;
+        public string Packet { get; set; } = string.Empty;
 
         [GlobalSetup]
         public void Setup()
@@ -47,9 +48,11 @@ namespace NosCore.Packets.Benchmark
         public IPacket Read() => Engines.ClientSide.Deserialize(_line);
 
         [Benchmark]
-        public string Write() => Engines.Serializer.Serialize(_packet);
+        public string Write() => Engines.Serializer.Serialize(Sample);
 
         [Benchmark]
-        public bool Validate() => _packet.IsValid;
+        public bool Validate() => Sample.IsValid;
+
+        private IPacket Sample => _packet ?? throw new InvalidOperationException("Setup has not run.");
     }
 }

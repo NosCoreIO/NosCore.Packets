@@ -106,7 +106,7 @@ namespace NosCore.Packets.Tests
         {
             var read = (RcbListPacket)Deserializer.Deserialize("rc_blist 0 7|2|Seller|285|1|0|2000|1377|2|2|0|0|0|0|7^285^1^2105^35^0^1000^3^2^4");
 
-            var info = (EInfoNosMateHolderPacket?)read.Items![0]!.EInfo;
+            var info = (EInfoNosMateHolderPacket?)read.Items.NotNull()[0].NotNull().EInfo;
             Assert.IsNotNull(info);
             Assert.IsTrue(info.IsFull);
             Assert.AreEqual((short)2105, info.HoldingVNum);
@@ -124,9 +124,9 @@ namespace NosCore.Packets.Tests
             var read = (RcsListPacket)deserializer.Deserialize(
                 "rc_slist 0 0 3|1|1|0|1|0|50|1|60|0|0|0|0|0|0|0^1^0^0^0^0^0^0^0^0^0^0^0^0^-1^0^0^0^0^1.1.50.0^2.15.12.0^0");
 
-            var info = (EInfoWeaponPacket?)read.Items![0]!.EInfo;
+            var info = (EInfoWeaponPacket?)read.Items.NotNull()[0].NotNull().EInfo;
             Assert.IsNotNull(info);
-            Assert.AreEqual(2, info.ShellOptions!.Count);
+            Assert.AreEqual(2, info.ShellOptions.NotNull().Count);
             Assert.AreEqual(12, info.ShellOptions[1].Value);
         }
 
@@ -156,12 +156,12 @@ namespace NosCore.Packets.Tests
 
             var read = (RcbListPacket)new Deserializer(types).Deserialize(line);
 
-            Assert.AreEqual(2, read.Items!.Count);
-            var info = (EInfoWeaponPacket?)read.Items[0]!.EInfo;
+            Assert.AreEqual(2, read.Items.NotNull().Count);
+            var info = (EInfoWeaponPacket?)read.Items[0].NotNull().EInfo;
             Assert.IsNotNull(info);
-            Assert.AreEqual(2, info.ShellOptions!.Count);
+            Assert.AreEqual(2, info.ShellOptions.NotNull().Count);
             Assert.AreEqual((byte)15, info.ShellOptions[1].Type);
-            Assert.IsNull(read.Items[1]!.EInfo);
+            Assert.IsNull(read.Items[1].NotNull().EInfo);
         }
 
         [TestMethod]
@@ -195,9 +195,9 @@ namespace NosCore.Packets.Tests
 
             var read = (RcsListPacket)new Deserializer(types).Deserialize(line);
 
-            Assert.AreEqual(2, read.Items!.Count);
-            Assert.AreEqual(2, ((EInfoWeaponPacket?)read.Items[0]!.EInfo)!.ShellOptions!.Count);
-            Assert.AreEqual(4, read.Items[1]!.AuctionId);
+            Assert.AreEqual(2, read.Items.NotNull().Count);
+            Assert.AreEqual(2, ((EInfoWeaponPacket?)read.Items[0].NotNull().EInfo).NotNull().ShellOptions.NotNull().Count);
+            Assert.AreEqual(4, read.Items[1].NotNull().AuctionId);
             Assert.AreEqual(line, new Serializer(types).Serialize(read));
         }
 
@@ -213,7 +213,7 @@ namespace NosCore.Packets.Tests
             const string line = "rc_blist 0 7|2|Seller|287|1|0|2000|1377|0|2|0|0|0|0|7^287^1^901^35^0^1000^3^2^4^5";
             var read = (RcbListPacket)deserializer.Deserialize(line);
 
-            var info = read.Items![0]!.EInfo as EInfoSpecialistHolderPacket;
+            var info = read.Items.NotNull()[0].NotNull().EInfo as EInfoSpecialistHolderPacket;
             Assert.IsNotNull(info);
             Assert.AreEqual(5, info.SlElement);
             Assert.AreEqual(line, new Serializer(new[] { typeof(RcbListPacket), typeof(EInfoSpecialistHolderPacket) }).Serialize(read));
@@ -224,7 +224,7 @@ namespace NosCore.Packets.Tests
         {
             var read = (RcbListPacket)Deserializer.Deserialize("rc_blist 0 7|2|Seller|1012|5|0|100|1377|0|2|0|0|0|0|-1");
 
-            Assert.IsNull(read.Items![0]!.EInfo);
+            Assert.IsNull(read.Items.NotNull()[0].NotNull().EInfo);
         }
     }
 }

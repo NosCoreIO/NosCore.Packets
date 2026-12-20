@@ -48,7 +48,7 @@ namespace NosCore.Packets.Tests
         {
             const string line = "qnai #treq^8^45^1^1^1 605 4 850 0";
             var question = (QnaiPacket)Deserializer.Deserialize(line);
-            var answer = (TreqPacket)question.YesPacket!;
+            var answer = (TreqPacket)question.YesPacket.NotNull();
 
             Assert.AreEqual(Game18NConstString.GoldRequiredToChallengeRecord, question.Question);
             Assert.AreEqual(8, answer.X);

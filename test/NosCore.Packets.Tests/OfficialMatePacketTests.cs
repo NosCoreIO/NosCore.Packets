@@ -54,9 +54,9 @@ namespace NosCore.Packets.Tests
             const string wire = "pst 2 5922205 0 55 100 10233 6115 0 0 0 153.76 152.76";
             Assert.AreEqual(wire, Serializer.Serialize(packet));
             var read = (PstPacket)new Deserializer(new[] { typeof(PstPacket), typeof(PstBuffSubPacket) }).Deserialize(wire);
-            Assert.AreEqual(2, read.Buffs!.Count);
-            Assert.AreEqual((short)152, read.Buffs[1]!.CardId);
-            Assert.AreEqual((byte)76, read.Buffs[1]!.Level);
+            Assert.AreEqual(2, read.Buffs.NotNull().Count);
+            Assert.AreEqual((short)152, read.Buffs[1].NotNull().CardId);
+            Assert.AreEqual((byte)76, read.Buffs[1].NotNull().Level);
         }
 
         [TestMethod]
@@ -126,7 +126,7 @@ namespace NosCore.Packets.Tests
 
             const string wire = "in 2 830 1135624 14 11 2 100 100 0 4 3 12988838 1 0 -1 @ 2 -1 0 0 0 0 0 0 0 0 0 0 0 0 0";
             Assert.AreEqual(wire, Serializer.Serialize(packet));
-            Assert.AreEqual(InFactionType.Demon, ((InPacket)Deserializer.Deserialize(wire)).InNonPlayerSubPacket!.Faction);
+            Assert.AreEqual(InFactionType.Demon, ((InPacket)Deserializer.Deserialize(wire)).InNonPlayerSubPacket.NotNull().Faction);
         }
 
         [TestMethod]
@@ -136,9 +136,9 @@ namespace NosCore.Packets.Tests
 
             Assert.AreEqual(2, packet.Amount);
             Assert.AreEqual((1135623L, (short)50, (short)132),
-                (packet.Mates![0]!.VisualId, packet.Mates[0]!.PositionX, packet.Mates[0]!.PositionY));
+                (packet.Mates.NotNull()[0].NotNull().VisualId, packet.Mates[0].NotNull().PositionX, packet.Mates[0].NotNull().PositionY));
             Assert.AreEqual((1135626L, (short)49, (short)133),
-                (packet.Mates[1]!.VisualId, packet.Mates[1]!.PositionX, packet.Mates[1]!.PositionY));
+                (packet.Mates[1].NotNull().VisualId, packet.Mates[1].NotNull().PositionX, packet.Mates[1].NotNull().PositionY));
             Assert.AreEqual(1135623, packet.VisualId);
             Assert.AreEqual(9, packet.Speed);
         }

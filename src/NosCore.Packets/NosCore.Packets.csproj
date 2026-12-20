@@ -31,7 +31,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="NosCore.Shared" Version="7.1.0" />
+		<PackageReference Include="NosCore.Shared" Version="8.0.0" />
 		<PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
 	</ItemGroup>
 
@@ -49,7 +49,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="NosCore.Analyzers" Version="2.1.0">
+		<PackageReference Include="NosCore.Analyzers" Version="2.9.0">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>

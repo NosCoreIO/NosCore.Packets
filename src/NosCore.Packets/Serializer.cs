@@ -72,7 +72,9 @@ namespace NosCore.Packets
             {
                 var line = _writers[value.GetType()].Write(value, false, this);
                 var fields = line.IndexOf(' ');
+#pragma warning disable NosCoreWireEscape // the serializer is where the wire escape belongs
                 return fields < 0 ? "" : line[(fields + 1)..].Replace(' ', '^');
+#pragma warning restore NosCoreWireEscape
             }
 
             var written = _writers[value.GetType()].Write(value, !inline, this);

@@ -31,9 +31,9 @@ namespace NosCore.Packets.Tests
         {
             var packet = RoundTrip<EqupPacket>("equp 96 86");
 
-            Assert.AreEqual(9, packet.WeaponUpgradeRareSubPacket!.Upgrade);
+            Assert.AreEqual(9, packet.WeaponUpgradeRareSubPacket.NotNull().Upgrade);
             Assert.AreEqual(6, packet.WeaponUpgradeRareSubPacket.Rare);
-            Assert.AreEqual(8, packet.ArmorUpgradeRareSubPacket!.Upgrade);
+            Assert.AreEqual(8, packet.ArmorUpgradeRareSubPacket.NotNull().Upgrade);
             Assert.AreEqual(6, packet.ArmorUpgradeRareSubPacket.Rare);
         }
 
@@ -71,7 +71,7 @@ namespace NosCore.Packets.Tests
         {
             var packet = RoundTrip<InPacket>("in 1 Anonymous - 1000001 104 217 2 0 1 1 4 2 428.170.143.79.227.279.4441.4260.-1.-1.8696 100 100 14 -1 4 2 0 6 0 4 2 2 -1 - 11 0 4 0 10 37 0 0|0|0 0 0 100 0 0");
 
-            Assert.AreEqual(14, packet.InCharacterSubPacket!.Animation);
+            Assert.AreEqual(14, packet.InCharacterSubPacket.NotNull().Animation);
             Assert.IsFalse(packet.InCharacterSubPacket.IsSitting);
         }
 
@@ -86,7 +86,7 @@ namespace NosCore.Packets.Tests
         {
             var packet = RoundTrip<ServerRlPacket>("rl 0 1.80.-10.Anonymous.90.0.1.0.3.5.7");
 
-            Assert.AreEqual(7, packet.Teams![0]!.Unknown);
+            Assert.AreEqual(7, packet.Teams.NotNull()[0].NotNull().Unknown);
         }
     }
 }

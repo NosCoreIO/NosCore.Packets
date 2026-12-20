@@ -37,9 +37,9 @@ namespace NosCore.Packets.Tests
         {
             var stp = (StpPacket)Deserializer.Deserialize(StpLine);
 
-            Assert.AreEqual(148, stp.SubPackets!.Count);
+            Assert.AreEqual(148, stp.SubPackets.NotNull().Count);
             Assert.AreEqual((779, (byte)3, (byte)3, (short)-1),
-                (stp.SubPackets[147]!.SkillId, stp.SubPackets[147]!.Rank1, stp.SubPackets[147]!.Rank2, stp.SubPackets[147]!.Unknown));
+                (stp.SubPackets[147].NotNull().SkillId, stp.SubPackets[147].NotNull().Rank1, stp.SubPackets[147].NotNull().Rank2, stp.SubPackets[147].NotNull().Unknown));
             Assert.AreEqual(StpLine, Serializer.Serialize(stp));
         }
 
@@ -48,7 +48,7 @@ namespace NosCore.Packets.Tests
         {
             var read = (CountProbePacket)Deserializer.Deserialize($"count_probe {int.MaxValue} 1.2");
 
-            Assert.AreEqual(1, read.Items!.Count);
+            Assert.AreEqual(1, read.Items.NotNull().Count);
         }
 
         [TestMethod]
@@ -56,8 +56,8 @@ namespace NosCore.Packets.Tests
         {
             var read = (SpanProbePacket)Deserializer.Deserialize("span_probe 1 2/3 4 5/6");
 
-            Assert.AreEqual(2, read.Items!.Count);
-            Assert.AreEqual((4, 5, 6), (read.Items[1]!.First, read.Items[1]!.Second, read.Items[1]!.Third));
+            Assert.AreEqual(2, read.Items.NotNull().Count);
+            Assert.AreEqual((4, 5, 6), (read.Items[1].NotNull().First, read.Items[1].NotNull().Second, read.Items[1].NotNull().Third));
             Assert.AreEqual("span_probe 1 2/3 4 5/6", Serializer.Serialize(read));
         }
 
@@ -66,8 +66,8 @@ namespace NosCore.Packets.Tests
         {
             var stp2 = (Stp2Packet)Deserializer.Deserialize(Stp2Line);
 
-            Assert.AreEqual(102, stp2.SubPackets!.Count);
-            Assert.AreEqual(827, stp2.SubPackets[3]!.SkillId);
+            Assert.AreEqual(102, stp2.SubPackets.NotNull().Count);
+            Assert.AreEqual(827, stp2.SubPackets[3].NotNull().SkillId);
             Assert.AreEqual(Stp2Line, Serializer.Serialize(stp2));
         }
 
@@ -85,7 +85,7 @@ namespace NosCore.Packets.Tests
             var read = (JoinedListProbePacket)Deserializer.Deserialize(line);
 
             Assert.AreEqual("joined_list_probe 1.2|3.4", line);
-            Assert.AreEqual(((short)3, (short)4), (read.Items![1]!.Id, read.Items[1]!.Amount));
+            Assert.AreEqual(((short)3, (short)4), (read.Items.NotNull()[1].NotNull().Id, read.Items[1].NotNull().Amount));
         }
 
         [TestMethod]

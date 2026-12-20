@@ -40,8 +40,8 @@ namespace NosCore.Packets.Tests
 
             Assert.AreEqual("implied_list 4.5 1.2 3.4 7|8", line);
             CollectionAssert.AreEqual(new List<short> { 4, 5 }, read.Values);
-            Assert.AreEqual(3, read.Items![1]!.Id);
-            Assert.AreEqual(8, read.PipeItems![0]!.Level);
+            Assert.AreEqual(3, read.Items.NotNull()[1].NotNull().Id);
+            Assert.AreEqual(8, read.PipeItems.NotNull()[0].NotNull().Level);
         }
 
         [TestMethod]
@@ -67,7 +67,7 @@ namespace NosCore.Packets.Tests
             var read = (ImpliedSpacedListPacket)Deserializer.Deserialize(line);
 
             Assert.AreEqual("implied_spaced 1 2 3", line);
-            Assert.AreEqual(2, read.Pairs![0]!.Amount);
+            Assert.AreEqual(2, read.Pairs.NotNull()[0].NotNull().Amount);
             Assert.AreEqual(3, read.Last);
         }
 
@@ -80,7 +80,7 @@ namespace NosCore.Packets.Tests
             var read = (ImpliedSpreadPacket)Deserializer.Deserialize(line);
 
             Assert.AreEqual("implied_spread 1 2 3", line);
-            Assert.AreEqual(2, read.Part!.Second);
+            Assert.AreEqual(2, read.Part.NotNull().Second);
             Assert.AreEqual(3, read.Last);
         }
 

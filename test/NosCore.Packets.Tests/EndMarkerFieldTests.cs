@@ -50,8 +50,8 @@ namespace NosCore.Packets.Tests
             var line = Serializer.Serialize(packet);
             StringAssert.EndsWith(line, " 1 127.0.0.1:4000:1:0.1.S1 -1:-1:-1:10000.10000.4");
             var read = (NsTestPacket)Deserializer.Deserialize(line);
-            Assert.HasCount(1, read.SubPacket!);
-            Assert.AreEqual("S1", read.SubPacket![0]!.Name);
+            Assert.HasCount(1, read.SubPacket.NotNull());
+            Assert.AreEqual("S1", read.SubPacket.NotNull()[0].NotNull().Name);
         }
     }
 }

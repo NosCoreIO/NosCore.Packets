@@ -142,9 +142,9 @@ namespace NosCore.Packets.Tests
             }));
 
             var stats = (RaidMemberStatsPacket)Deserializer.Deserialize("raid 3 1000001.6.81");
-            Assert.AreEqual(1000001L, stats.Members![0]!.CharacterId);
-            Assert.AreEqual((byte)6, stats.Members[0]!.HpPercent);
-            Assert.AreEqual((byte)81, stats.Members[0]!.MpPercent);
+            Assert.AreEqual(1000001L, stats.Members.NotNull()[0].NotNull().CharacterId);
+            Assert.AreEqual((byte)6, stats.Members[0].NotNull().HpPercent);
+            Assert.AreEqual((byte)81, stats.Members[0].NotNull().MpPercent);
         }
 
         [TestMethod]

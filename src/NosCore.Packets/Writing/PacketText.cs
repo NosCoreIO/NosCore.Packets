@@ -50,7 +50,9 @@ namespace NosCore.Packets.Writing
             // A nested value also sits inside a field of the packet above it.
             if (field.IsNested)
             {
+#pragma warning disable NosCoreWireEscape // the serializer is where the wire escape belongs
                 escaped = escaped.Replace(" ", "^");
+#pragma warning restore NosCoreWireEscape
             }
 
             return string.Concat(separator, escaped);

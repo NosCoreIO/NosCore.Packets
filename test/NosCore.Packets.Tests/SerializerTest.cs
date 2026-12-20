@@ -430,7 +430,9 @@ namespace NosCore.Packets.Tests
         [TestMethod]
         public void NullableReferenceInferRequiredAttribute()
         {
+#pragma warning disable NosCoreNullForgiving // the test feeds the null the type forbids
             var testPacket = new QstlistPacket(null!);
+#pragma warning restore NosCoreNullForgiving
             Assert.IsFalse(testPacket.IsValid);
             Assert.AreEqual("The QstlistPacket field is required.", testPacket.ValidationResult.Single().ErrorMessage);
         }
@@ -1137,7 +1139,7 @@ namespace NosCore.Packets.Tests
         public void SerializeInPacketCarriesAMountMorph()
         {
             var characterTest = CharacterInPacket();
-            characterTest.InCharacterSubPacket!.Morph = 2369;
+            characterTest.InCharacterSubPacket.NotNull().Morph = 2369;
             Assert.AreEqual(
                 "in 1 characterTest - 0 0 0 0 2 0 0 0 0 -1.-1.-1.-1.-1.-1.-1.-1.-1.-1.-1 0 0 0 -1 0 0 0 0 0 2369 0 0 -1 - 1 0 0 0 0 1 0 0|0|0 0 0 10 0 0",
                 Serializer.Serialize(characterTest));

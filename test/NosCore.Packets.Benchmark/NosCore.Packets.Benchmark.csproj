@@ -5,7 +5,8 @@
 		<TargetFramework>net11.0</TargetFramework>
 		<Nullable>enable</Nullable>
 		<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-		<NoWarn>AD0001</NoWarn>
+		<!-- These rules keep consumers off the wire text; the package benchmarks that text. -->
+		<NoWarn>AD0001;NosCorePacketText;NosCoreSharedRandom</NoWarn>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -19,7 +20,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="NosCore.Analyzers" Version="2.1.0">
+		<PackageReference Include="NosCore.Analyzers" Version="2.9.0">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>

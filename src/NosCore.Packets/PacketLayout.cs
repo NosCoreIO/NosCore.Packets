@@ -26,10 +26,9 @@ namespace NosCore.Packets
         {
             var properties = type.GetProperties();
             Fields = properties
-                .Select(property => (Property: property, Index: property.GetCustomAttributes(true).OfType<PacketIndexAttribute>().FirstOrDefault()))
-                .Where(field => field.Index != null)
-                .OrderBy(field => field.Index!.Index)
-                .Select(field => new PacketField(type, field.Property, field.Index!))
+                .SelectMany(property => property.GetCustomAttributes(true).OfType<PacketIndexAttribute>().Take(1),
+                    (property, index) => new PacketField(type, property, index))
+                .OrderBy(field => field.Index.Index)
                 .ToArray();
             MaxIndex = Fields.Length == 0 ? 0 : Fields.Max(field => field.Index.Index);
             HasHeader = type.GetCustomAttribute<PacketHeaderAttribute>() != null;
@@ -43,8 +42,10 @@ namespace NosCore.Packets
 
             JoinSeparators = Fields
                 .Select(field => field.Index)
-                .Where(index => index is { Index: > 0 } && !string.IsNullOrEmpty(index.SpecialSeparator) && index.SpecialSeparator != " ")
-                .Select(index => index.SpecialSeparator!)
+                .Where(index => index.Index > 0)
+                .Select(index => index.SpecialSeparator)
+                .OfType<string>()
+                .Where(separator => separator.Length > 0 && separator != " ")
                 .ToArray();
             ValueSeparators = properties
                 .Where(property => !typeof(IPacket).IsAssignableFrom(property.PropertyType))
@@ -146,7 +147,7 @@ namespace NosCore.Packets
             if (Kind == FieldKind.Enumeration)
             {
                 var enumType = Underlying ?? Type;
-                MinusOneIsDefault = !(Enum.TryParse(enumType, "-1", out var minusOne) && Enum.IsDefined(enumType, minusOne!));
+                MinusOneIsDefault = !(Enum.TryParse(enumType, "-1", out var minusOne) && minusOne is { } value && Enum.IsDefined(enumType, value));
             }
 
             foreach (var presentWhen in property.GetCustomAttributes<PacketPresentWhenAttribute>().Reverse())
@@ -194,11 +195,13 @@ namespace NosCore.Packets
         // How many of the fields after this one the line cannot leave out.
         public int RequiredAfter { get; set; }
 
-        public PacketLayout ElementLayout => _elementLayout ??= PacketLayout.Of(ElementType!);
+        public Type RequiredElementType => ElementType ?? throw new InvalidOperationException($"{Name} is not a list.");
+
+        public PacketLayout ElementLayout => _elementLayout ??= PacketLayout.Of(RequiredElementType);
 
         public PacketLayout Layout => _layout ??= PacketLayout.Of(Type);
 
-        public Func<IEnumerable<object?>, object> FillList => _fillList ??= ElementType!.GetAndFillListMethod();
+        public Func<IEnumerable<object?>, object> FillList => _fillList ??= RequiredElementType.GetAndFillListMethod();
 
         private static FieldKind KindOf(Type type) => type switch
         {

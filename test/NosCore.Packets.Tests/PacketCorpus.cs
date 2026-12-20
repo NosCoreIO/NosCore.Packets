@@ -174,7 +174,7 @@ namespace NosCore.Packets.Tests
         private static object? ListValue(Type listType, Counter counter, int depth)
         {
             var elementType = listType.IsArray
-                ? listType.GetElementType()!
+                ? listType.GetElementType()
                 : listType.GenericTypeArguments.FirstOrDefault();
 
             if (elementType == null || depth > 2)
@@ -187,7 +187,7 @@ namespace NosCore.Packets.Tests
                 .Where(v => v != null)
                 .ToList();
 
-            var typedList = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(elementType))!;
+            var typedList = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(elementType)).NotNull();
             foreach (var item in items)
             {
                 typedList.Add(item);

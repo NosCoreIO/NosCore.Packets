@@ -23,7 +23,7 @@ namespace NosCore.Packets.Tests
         {
             var deserializer = new Deserializer(new[] { typeof(QnamliPacket), typeof(ServerGuri) }, new[] { typeof(ClientGuri) });
 
-            var answer = (ClientGuri)((QnamliPacket)deserializer.Deserialize(Question)).YesPacket!;
+            var answer = (ClientGuri)((QnamliPacket)deserializer.Deserialize(Question)).YesPacket.NotNull();
 
             Assert.AreEqual(GuriPacketType.EventInWaiting, answer.Type);
             Assert.AreEqual(-1, answer.Argument);
