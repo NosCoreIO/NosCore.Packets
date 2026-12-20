@@ -30,7 +30,7 @@ namespace NosCore.Packets.Benchmark
             _distinct = Repeat(Lines.Distinct(_ => true, LineCount));
             _shared = Repeat(Lines.Distinct(IsShared, 300) is { Length: > 0 } traced ? traced : Lines.Server.Where(IsShared).ToArray());
             _client = Repeat(Lines.Client);
-            _unreadable = Repeat(Lines.Server.Select(Unreadable).ToArray());
+            _unreadable = Repeat(Lines.Server.Select(Unreadable).Where(Fails).ToArray());
         }
 
         [Benchmark(OperationsPerInvoke = LineCount, Description = "server lines, as seen in traffic")]
@@ -64,12 +64,25 @@ namespace NosCore.Packets.Benchmark
             return failed;
         }
 
-        // A letter in place of the first field after the header fits no shape of that header.
+        // A letter in place of the first field after the header; the lines it leaves readable are dropped.
         private static string Unreadable(string line)
         {
             var parts = line.Split(' ');
             parts[1] = "x";
             return string.Join(' ', parts);
+        }
+
+        private static bool Fails(string line)
+        {
+            try
+            {
+                Engines.ClientSide.Deserialize(line);
+                return false;
+            }
+            catch (System.ArgumentException)
+            {
+                return true;
+            }
         }
 
         private static bool IsShared(string line) => System.Array.IndexOf(SharedHeaders, Lines.Header(line)) >= 0;

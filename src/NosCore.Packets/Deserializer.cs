@@ -349,8 +349,9 @@ namespace NosCore.Packets
 
             public Unreadable(Exception exception) => _exception = exception;
 
-            public Unreadable(PacketField field, string token) =>
-                _reason = $"{field.Property.DeclaringType?.Name}.{field.Name} cannot hold \"{token}\".";
+            // The token is left out: the line is in Data["Packet"], and a message may be logged where it should not.
+            public Unreadable(PacketField field) =>
+                _reason = $"{field.Property.DeclaringType?.Name}.{field.Name} cannot be read.";
 
             public ArgumentException ToException(string packetContent) =>
                 new(null, _exception ?? new FormatException(_reason))
@@ -697,7 +698,7 @@ namespace NosCore.Packets
                         : text;
                 case FieldKind.Guid:
                     var guid = matches[currentIndex++];
-                    return guid == "NONE" ? null : Guid.TryParse(guid, out var parsedGuid) ? parsedGuid : new Unreadable(field, guid);
+                    return guid == "NONE" ? null : Guid.TryParse(guid, out var parsedGuid) ? parsedGuid : new Unreadable(field);
                 case FieldKind.Boolean:
                     var boolean = matches[currentIndex++];
                     return boolean == "-1" ? null : boolean == "1";
@@ -850,7 +851,7 @@ namespace NosCore.Packets
                 var count = matches[currentIndex + length];
                 if (!int.TryParse(count, NumberStyles.Integer, CultureInfo.InvariantCulture, out length))
                 {
-                    return new Unreadable(field, count);
+                    return new Unreadable(field);
                 }
             }
             else
@@ -942,15 +943,27 @@ namespace NosCore.Packets
             }
             else
             {
+                var itemType = Nullable.GetUnderlyingType(subType) ?? subType;
                 for (var i = 0; i < length; i++)
                 {
                     var token = splited != null ? splited[i] : matches[currentIndex + i];
                     if (!long.TryParse(token, NumberStyles.Integer, CultureInfo.InvariantCulture, out var value))
                     {
-                        return new Unreadable(field, token);
+                        return new Unreadable(field);
                     }
 
-                    list.Add(value == -1 ? null : Convert.ChangeType(value, Nullable.GetUnderlyingType(subType) ?? subType, CultureInfo.InvariantCulture));
+                    if (value == -1)
+                    {
+                        list.Add(null);
+                    }
+                    else if (Fits(value, itemType))
+                    {
+                        list.Add(Convert.ChangeType(value, itemType, CultureInfo.InvariantCulture));
+                    }
+                    else
+                    {
+                        return new Unreadable(field);
+                    }
                 }
 
                 currentIndex += splited != null ? 1 : length;
@@ -1071,7 +1084,7 @@ namespace NosCore.Packets
         private static object? DeserializeEnum(PacketField field, string value) =>
             (value == "-1" && field.MinusOneIsDefault) || IsAbsentOptional(field, value)
                 ? field.Default
-                : Enum.TryParse(field.Underlying ?? field.Type, value, out var parsed) ? parsed : new Unreadable(field, value);
+                : Enum.TryParse(field.Underlying ?? field.Type, value, out var parsed) ? parsed : new Unreadable(field);
 
         // The client ends some packets with a separator, which leaves an empty last field.
         private static bool IsAbsentOptional(PacketField field, string value) =>
@@ -1080,7 +1093,19 @@ namespace NosCore.Packets
         private static object? DeserializeDefault(PacketField field, string value) =>
             (value == "-1" && !field.Type.IsPrimitive) || IsAbsentOptional(field, value)
                 ? field.Default
-                : TryConvert(value, field.Underlying ?? field.Type, out var converted) ? converted : new Unreadable(field, value);
+                : TryConvert(value, field.Underlying ?? field.Type, out var converted) ? converted : new Unreadable(field);
+
+        private static bool Fits(long value, Type type) => Type.GetTypeCode(type) switch
+        {
+            TypeCode.Byte => value is >= byte.MinValue and <= byte.MaxValue,
+            TypeCode.SByte => value is >= sbyte.MinValue and <= sbyte.MaxValue,
+            TypeCode.Int16 => value is >= short.MinValue and <= short.MaxValue,
+            TypeCode.UInt16 => value is >= ushort.MinValue and <= ushort.MaxValue,
+            TypeCode.Int32 => value is >= int.MinValue and <= int.MaxValue,
+            TypeCode.UInt32 => value is >= uint.MinValue and <= uint.MaxValue,
+            TypeCode.UInt64 => value >= 0,
+            _ => true,
+        };
 
         // Reads a value as Convert.ChangeType would, failing without throwing for the types fields use.
         private static bool TryConvert(string value, Type type, out object? converted)

@@ -104,7 +104,15 @@ namespace NosCore.Packets.Tests
         {
             var thrown = Assert.ThrowsExactly<ArgumentException>(() => ClientSide.Deserialize("m_list 3 x 1012 2 -1"));
 
-            StringAssert.Contains(thrown.InnerException?.Message, "\"x\"");
+            Assert.AreEqual("MlistMaterialsPacket.Amount cannot be read.", thrown.InnerException?.Message);
+        }
+
+        [TestMethod]
+        public void AListValueTooLargeForItsItemsIsUnreadable()
+        {
+            var thrown = Assert.ThrowsExactly<ArgumentException>(() => ClientSide.Deserialize("m_list 2 40000 -100"));
+
+            Assert.AreEqual("MlistPacket.ItemVNums cannot be read.", thrown.InnerException?.Message);
         }
 
         [TestMethod]
