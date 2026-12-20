@@ -246,19 +246,25 @@ namespace NosCore.Packets
             return creators.TryGetValue(type, out var found) ? found : null;
         }
 
-        public IPacket Deserialize(string packetContent) => Deserialize(packetContent, nested: false);
+        public IPacket Deserialize(string packetContent) => Read(packetContent, nested: false) switch
+        {
+            IPacket packet => packet,
+            var failure => throw ((Unreadable)failure).ToException(packetContent),
+        };
 
-        private IPacket Deserialize(string packetContent, bool nested)
+        // Reads a line as an IPacket, or returns an Unreadable when it cannot: shapes that do not fit are tried
+        // without throwing, and only the public Deserialize turns the failure into an exception.
+        private object Read(string packetContent, bool nested)
         {
             if (!Nesting.TryEnter())
             {
-                throw new ArgumentException($"A packet nests more than {Nesting.Max} packets.")
+                return new Unreadable(new ArgumentException($"A packet nests more than {Nesting.Max} packets.")
                 {
                     Data =
                     {
                         ["Packet"] = packetContent
                     }
-                };
+                });
             }
 
             try
@@ -292,21 +298,29 @@ namespace NosCore.Packets
 
                 if (nested && _nestedDeserializerDictionary.TryGetValue(header, out var nestedCreator))
                 {
-                    var packet = DeserializeIPacket(nestedCreator, isSpecial || isCaretJoined ? packetstring : packetContent, includesKeepAliveIdentity, true);
-                    packet.Header = header;
-                    packet.KeepAliveId = includesKeepAliveIdentity ? keepalive : null;
-                    return packet;
+                    var read = DeserializeIPacket(nestedCreator, isSpecial || isCaretJoined ? packetstring : packetContent, includesKeepAliveIdentity, true);
+                    if (read is IPacket packet)
+                    {
+                        packet.Header = header;
+                        packet.KeepAliveId = includesKeepAliveIdentity ? keepalive : null;
+                    }
+
+                    return read;
                 }
 
                 if (_packetDeserializerDictionary.TryGetValue(header, out var creator))
                 {
                     var content = isSpecial || isCaretJoined ? packetstring : packetContent;
-                    var packet = _sharedHeaders.TryGetValue(header, out var shared)
+                    var read = _sharedHeaders.TryGetValue(header, out var shared)
                         ? DeserializeShared(shared, firstToken, content, includesKeepAliveIdentity)
                         : DeserializeIPacket(creator, content, includesKeepAliveIdentity, true);
-                    packet!.Header = header;
-                    packet!.KeepAliveId = includesKeepAliveIdentity ? keepalive : null;
-                    return packet;
+                    if (read is IPacket packet)
+                    {
+                        packet.Header = header;
+                        packet.KeepAliveId = includesKeepAliveIdentity ? keepalive : null;
+                    }
+
+                    return read;
                 }
 
                 var bodyIndex = (includesKeepAliveIdentity ? first.Length + 2 : 1) + headerLength;
@@ -319,19 +333,34 @@ namespace NosCore.Packets
             }
             catch (Exception ex)
             {
-                var exc = new ArgumentException(null, ex)
+                return new Unreadable(ex);
+            }
+            finally
+            {
+                Nesting.Exit();
+            }
+        }
+
+        // Why a line, or a field of it, could not be read as a shape.
+        private sealed class Unreadable
+        {
+            private readonly Exception? _exception;
+            private readonly string? _reason;
+
+            public Unreadable(Exception exception) => _exception = exception;
+
+            // The token is left out: the line is in Data["Packet"], and a message may be logged where it should not.
+            public Unreadable(PacketField field) =>
+                _reason = $"{field.Property.DeclaringType?.Name}.{field.Name} cannot be read.";
+
+            public ArgumentException ToException(string packetContent) =>
+                new(null, _exception ?? new FormatException(_reason))
                 {
                     Data =
                     {
                         ["Packet"] = packetContent
                     }
                 };
-                throw exc;
-            }
-            finally
-            {
-                Nesting.Exit();
-            }
         }
 
         // The protocol carries a packet inside another one at most a couple of levels deep, while a packet that
@@ -391,7 +420,7 @@ namespace NosCore.Packets
 
         // Packets sharing a header are told apart by their first field, which each one sets to its own value.
         // Where several share that value too, the one whose reading writes the line back unchanged is the one sent.
-        private IPacket? DeserializeShared(List<TypeCreator> shared, string? firstToken, string packetContent, bool includesKeepAliveIdentity)
+        private object DeserializeShared(List<TypeCreator> shared, string? firstToken, string packetContent, bool includesKeepAliveIdentity)
         {
             var candidates = shared.Where(creator => StartsWith(creator, firstToken)).ToList();
             if (candidates.Count == 0)
@@ -412,22 +441,22 @@ namespace NosCore.Packets
 
             IPacket? readable = null;
             IPacket? writtenBack = null;
-            Exception? failure = null;
+            Unreadable? failure = null;
             foreach (var creator in candidates)
             {
-                IPacket? packet;
+                object read;
                 try
                 {
-                    packet = DeserializeIPacket(creator, packetContent, includesKeepAliveIdentity, true);
+                    read = DeserializeIPacket(creator, packetContent, includesKeepAliveIdentity, true);
                 }
                 catch (Exception ex)
                 {
-                    failure ??= ex;
-                    continue;
+                    read = new Unreadable(ex);
                 }
 
-                if (packet == null)
+                if (read is not IPacket packet)
                 {
+                    failure ??= (Unreadable)read;
                     continue;
                 }
 
@@ -444,7 +473,7 @@ namespace NosCore.Packets
                 }
             }
 
-            return writtenBack ?? readable ?? throw failure ?? new InvalidOperationException();
+            return writtenBack ?? readable ?? (object?)failure ?? new Unreadable(new InvalidOperationException());
         }
 
         private static bool StartsWith(TypeCreator creator, string? firstToken)
@@ -467,14 +496,7 @@ namespace NosCore.Packets
                 return Enum.TryParse(first.Underlying ?? first.Type, firstToken, out var parsed) && Equals(own, parsed);
             }
 
-            try
-            {
-                return Equals(own, DeserializeDefault(first, firstToken));
-            }
-            catch (Exception)
-            {
-                return false;
-            }
+            return DeserializeDefault(first, firstToken) is var value and not Unreadable && Equals(own, value);
         }
 
         private static bool ClaimsFirstField(TypeCreator creator) =>
@@ -493,43 +515,59 @@ namespace NosCore.Packets
             }
         }
 
-        private IPacket DeserializeIPacket(TypeCreator dic, string packetContent, bool includesKeepAliveIdentity, bool hasHeader) =>
+        private object DeserializeIPacket(TypeCreator dic, string packetContent, bool includesKeepAliveIdentity, bool hasHeader) =>
             DeserializeIPacket(dic, Tokenize(packetContent), (hasHeader ? 1 : 0) + (includesKeepAliveIdentity ? 1 : 0), hasHeader);
 
-        private IPacket DeserializeIPacket(TypeCreator dic, string[] tokens, int start, bool hasHeader)
+        private object DeserializeIPacket(TypeCreator dic, string[] tokens, int start, bool hasHeader)
         {
             var matches = tokens;
             var position = start;
-            try
+            if (!hasHeader)
             {
                 return DeserializeFields(dic, ref matches, ref position, hasHeader, inLine: false, lastInLine: true);
             }
-            catch (Exception) when (hasHeader)
+
+            object read;
+            try
             {
-                // An optional field ahead of the last one can be left out of the line entirely; when reading it
-                // shifts every later field off its type, the line is read again without it.
-                foreach (var optional in dic.Layout.LeftOutCandidates)
+                read = DeserializeFields(dic, ref matches, ref position, hasHeader, inLine: false, lastInLine: true);
+            }
+            catch (Exception ex)
+            {
+                read = new Unreadable(ex);
+            }
+
+            if (read is IPacket)
+            {
+                return read;
+            }
+
+            // An optional field ahead of the last one can be left out of the line entirely; when reading it
+            // shifts every later field off its type, the line is read again without it.
+            foreach (var optional in dic.Layout.LeftOutCandidates)
+            {
+                try
                 {
-                    try
+                    var retry = tokens;
+                    var retryStart = start;
+                    if (DeserializeFields(dic, ref retry, ref retryStart, hasHeader, inLine: false,
+                            lastInLine: true, leftOut: optional) is IPacket packet)
                     {
-                        var retry = tokens;
-                        var retryStart = start;
-                        return DeserializeFields(dic, ref retry, ref retryStart, hasHeader, inLine: false,
-                            lastInLine: true, leftOut: optional);
-                    }
-                    catch (Exception)
-                    {
-                        // the next optional field is tried
+                        return packet;
                     }
                 }
-
-                throw;
+                catch (Exception)
+                {
+                    // the next optional field is tried
+                }
             }
+
+            return read;
         }
 
         // Reads a packet's fields from the tokens at a position. A sub-packet written with spaces between its
         // fields is read inLine, from its parent's own tokens, so whatever its fields span is consumed.
-        private IPacket DeserializeFields(TypeCreator dic, ref string[] matches, ref int start, bool hasHeader, bool inLine, bool lastInLine, string? leftOut = null)
+        private object DeserializeFields(TypeCreator dic, ref string[] matches, ref int start, bool hasHeader, bool inLine, bool lastInLine, string? leftOut = null)
         {
             var deg = (IPacket)dic.Create();
             var fields = dic.Layout.Fields;
@@ -600,6 +638,10 @@ namespace NosCore.Packets
                     var value = field.FreeTextWhen?.Holds(deg) == true
                         ? ReadFreeText(matches, ref trueIndex)
                         : DeserializeValue(field, ref matches, ref trueIndex, isMaxIndex, field.RequiredAfter);
+                    if (value is Unreadable)
+                    {
+                        return value;
+                    }
 
                     set(deg, value);
                 }
@@ -656,7 +698,7 @@ namespace NosCore.Packets
                         : text;
                 case FieldKind.Guid:
                     var guid = matches[currentIndex++];
-                    return guid == "NONE" ? null : Guid.Parse(guid);
+                    return guid == "NONE" ? null : Guid.TryParse(guid, out var parsedGuid) ? parsedGuid : new Unreadable(field);
                 case FieldKind.Boolean:
                     var boolean = matches[currentIndex++];
                     return boolean == "-1" ? null : boolean == "1";
@@ -677,7 +719,13 @@ namespace NosCore.Packets
                     }
                     return g18n;
                 case FieldKind.Array:
-                    var items = DeserializeList(field, matches, ref currentIndex, isMaxIndex, reserved) as IList;
+                    var read = DeserializeList(field, matches, ref currentIndex, isMaxIndex, reserved);
+                    if (read is Unreadable)
+                    {
+                        return read;
+                    }
+
+                    var items = read as IList;
                     var array = Array.CreateInstance(field.ElementType!, items?.Count ?? 0);
                     items?.CopyTo(array, 0);
                     return array;
@@ -691,19 +739,19 @@ namespace NosCore.Packets
                 case FieldKind.AnyPacket when field.Index.RemoveHash && isMaxIndex:
                     var inlinePacket = string.Join(' ', matches, currentIndex, matches.Length - currentIndex);
                     currentIndex = matches.Length;
-                    return Deserialize(inlinePacket, nested: true);
+                    return Read(inlinePacket, nested: true);
                 case FieldKind.AnyPacket when field.Index.RemoveHeader && field.Index.EmbeddedHeader != null:
                     var fields = matches[currentIndex++];
-                    return fields == "-1" ? null : Deserialize($"{field.Index.EmbeddedHeader} {fields.Replace('^', ' ')}");
+                    return fields == "-1" ? null : Read($"{field.Index.EmbeddedHeader} {fields.Replace('^', ' ')}", nested: false);
                 case FieldKind.AnyPacket:
                     var embedded = matches[currentIndex++];
                     if (embedded.StartsWith('#'))
                     {
-                        return Deserialize(embedded, nested: true);
+                        return Read(embedded, nested: true);
                     }
 
                     // Its fields are still joined with '^'.
-                    var bare = Deserialize($"#{embedded}", nested: true);
+                    var bare = Read($"#{embedded}", nested: true);
                     if (bare is PacketBase written)
                     {
                         written.IsWrittenWithoutHash = true;
@@ -722,7 +770,7 @@ namespace NosCore.Packets
             }
         }
 
-        private IPacket? DeserializeSubPacket(PacketField field, ref string[] matches, ref int currentIndex, bool isMaxIndex)
+        private object? DeserializeSubPacket(PacketField field, ref string[] matches, ref int currentIndex, bool isMaxIndex)
         {
             // A field typed with a family of packets sharing one header (e_info) has nothing to say which
             // one it holds, so it is skipped rather than read as the wrong one.
@@ -800,7 +848,11 @@ namespace NosCore.Packets
 
             if (length < 0)
             {
-                length = int.Parse(matches[currentIndex + length], NumberStyles.Integer, CultureInfo.InvariantCulture);
+                var count = matches[currentIndex + length];
+                if (!int.TryParse(count, NumberStyles.Integer, CultureInfo.InvariantCulture, out length))
+                {
+                    return new Unreadable(field);
+                }
             }
             else
             {
@@ -884,14 +936,34 @@ namespace NosCore.Packets
             var list = new List<object?>(Math.Min(length, splited?.Length ?? Math.Max(0, matches.Length - currentIndex)));
             if (isPacketList)
             {
-                ReadPackets(field, list, splited, matches, ref currentIndex, length, untilLastToken ? lastToken : -1);
+                if (ReadPackets(field, list, splited, matches, ref currentIndex, length, untilLastToken ? lastToken : -1) is { } failure)
+                {
+                    return failure;
+                }
             }
             else
             {
+                var itemType = Nullable.GetUnderlyingType(subType) ?? subType;
                 for (var i = 0; i < length; i++)
                 {
-                    var value = long.Parse(splited != null ? splited[i] : matches[currentIndex + i], NumberStyles.Integer, CultureInfo.InvariantCulture);
-                    list.Add(value == -1 ? null : Convert.ChangeType(value, Nullable.GetUnderlyingType(subType) ?? subType, CultureInfo.InvariantCulture));
+                    var token = splited != null ? splited[i] : matches[currentIndex + i];
+                    if (!long.TryParse(token, NumberStyles.Integer, CultureInfo.InvariantCulture, out var value))
+                    {
+                        return new Unreadable(field);
+                    }
+
+                    if (value == -1)
+                    {
+                        list.Add(null);
+                    }
+                    else if (Fits(value, itemType))
+                    {
+                        list.Add(Convert.ChangeType(value, itemType, CultureInfo.InvariantCulture));
+                    }
+                    else
+                    {
+                        return new Unreadable(field);
+                    }
                 }
 
                 currentIndex += splited != null ? 1 : length;
@@ -903,14 +975,14 @@ namespace NosCore.Packets
         // Reads a list's sub-packets: one per part of the token when the list has its own separator, otherwise from
         // the line's tokens, where an item is its "-1" when absent, one token when its fields are joined, or one
         // token per field. With lastToken set, the items run to that token rather than to a count.
-        private void ReadPackets(PacketField field, List<object?> list, string[]? splited, string[] matches, ref int currentIndex,
+        private Unreadable? ReadPackets(PacketField field, List<object?> list, string[]? splited, string[] matches, ref int currentIndex,
             int length, int lastToken)
         {
             var listSeparator = field.Index.SpecialSeparator ?? ".";
             if (CreatorOf(field.ElementType!) is not { } creator)
             {
                 currentIndex += splited != null ? 1 : 0;
-                return;
+                return null;
             }
 
             var position = currentIndex;
@@ -924,6 +996,7 @@ namespace NosCore.Packets
 
                 var token = splited != null ? splited[i] : matches[position];
                 string[] tokens;
+                object item;
                 if (token == "-1")
                 {
                     list.Add(null);
@@ -940,6 +1013,7 @@ namespace NosCore.Packets
                         ? SplitJoined(token, creator.Layout, listSeparator)
                         : Tokenize(new[] { token });
                     position++;
+                    item = DeserializeIPacket(creator, tokens, 0, false);
                 }
                 else
                 {
@@ -948,14 +1022,19 @@ namespace NosCore.Packets
                     position = itemEnd;
                     // Read in line so that a field joined to the one before it is split off its token.
                     var start = 0;
-                    list.Add(DeserializeFields(creator, ref tokens, ref start, hasHeader: false, inLine: true, lastInLine: true));
-                    continue;
+                    item = DeserializeFields(creator, ref tokens, ref start, hasHeader: false, inLine: true, lastInLine: true);
                 }
 
-                list.Add(DeserializeIPacket(creator, tokens, 0, false));
+                if (item is Unreadable failure)
+                {
+                    return failure;
+                }
+
+                list.Add(item);
             }
 
             currentIndex = splited != null ? currentIndex + 1 : position;
+            return null;
         }
 
         // Splits a sub-packet written as one token into a token per field. When the line carries fewer fields
@@ -1005,7 +1084,7 @@ namespace NosCore.Packets
         private static object? DeserializeEnum(PacketField field, string value) =>
             (value == "-1" && field.MinusOneIsDefault) || IsAbsentOptional(field, value)
                 ? field.Default
-                : Enum.Parse(field.Underlying ?? field.Type, value);
+                : Enum.TryParse(field.Underlying ?? field.Type, value, out var parsed) ? parsed : new Unreadable(field);
 
         // The client ends some packets with a separator, which leaves an empty last field.
         private static bool IsAbsentOptional(PacketField field, string value) =>
@@ -1014,7 +1093,54 @@ namespace NosCore.Packets
         private static object? DeserializeDefault(PacketField field, string value) =>
             (value == "-1" && !field.Type.IsPrimitive) || IsAbsentOptional(field, value)
                 ? field.Default
-                : Convert.ChangeType(value, field.Underlying ?? field.Type, CultureInfo.InvariantCulture);
+                : TryConvert(value, field.Underlying ?? field.Type, out var converted) ? converted : new Unreadable(field);
+
+        private static bool Fits(long value, Type type) => Type.GetTypeCode(type) switch
+        {
+            TypeCode.Byte => value is >= byte.MinValue and <= byte.MaxValue,
+            TypeCode.SByte => value is >= sbyte.MinValue and <= sbyte.MaxValue,
+            TypeCode.Int16 => value is >= short.MinValue and <= short.MaxValue,
+            TypeCode.UInt16 => value is >= ushort.MinValue and <= ushort.MaxValue,
+            TypeCode.Int32 => value is >= int.MinValue and <= int.MaxValue,
+            TypeCode.UInt32 => value is >= uint.MinValue and <= uint.MaxValue,
+            TypeCode.UInt64 => value >= 0,
+            _ => true,
+        };
+
+        // Reads a value as Convert.ChangeType would, failing without throwing for the types fields use.
+        private static bool TryConvert(string value, Type type, out object? converted)
+        {
+            const NumberStyles integer = NumberStyles.Integer;
+            var culture = CultureInfo.InvariantCulture;
+            bool read;
+            (read, converted) = Type.GetTypeCode(type) switch
+            {
+                TypeCode.Byte => (byte.TryParse(value, integer, culture, out var number), number),
+                TypeCode.SByte => (sbyte.TryParse(value, integer, culture, out var number), number),
+                TypeCode.Int16 => (short.TryParse(value, integer, culture, out var number), number),
+                TypeCode.UInt16 => (ushort.TryParse(value, integer, culture, out var number), number),
+                TypeCode.Int32 => (int.TryParse(value, integer, culture, out var number), number),
+                TypeCode.UInt32 => (uint.TryParse(value, integer, culture, out var number), number),
+                TypeCode.Int64 => (long.TryParse(value, integer, culture, out var number), number),
+                TypeCode.UInt64 => (ulong.TryParse(value, integer, culture, out var number), (object?)number),
+                TypeCode.String => (true, value),
+                _ => (false, null),
+            };
+            if (read || Type.GetTypeCode(type) is >= TypeCode.SByte and <= TypeCode.UInt64)
+            {
+                return read;
+            }
+
+            try
+            {
+                converted = Convert.ChangeType(value, type, CultureInfo.InvariantCulture);
+                return true;
+            }
+            catch (Exception ex) when (ex is FormatException or InvalidCastException or OverflowException)
+            {
+                return false;
+            }
+        }
 
         private static string? DeserializeString(string[] matches, ref int currentIndex, bool isMaxIndex)
         {
