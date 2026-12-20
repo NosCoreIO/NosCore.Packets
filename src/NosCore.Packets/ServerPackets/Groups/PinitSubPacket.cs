@@ -57,7 +57,7 @@ namespace NosCore.Packets.ServerPackets.Groups
             {
                 if (IsPlayer)
                 {
-                    Gender = (GenderType)value;
+                    Gender = checked((GenderType)value);
                 }
                 else
                 {
@@ -108,7 +108,7 @@ namespace NosCore.Packets.ServerPackets.Groups
             {
                 if (IsPlayer)
                 {
-                    HeroLevel = (byte)value;
+                    HeroLevel = checked((byte)value);
                 }
                 else
                 {
