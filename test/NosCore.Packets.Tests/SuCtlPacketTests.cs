@@ -26,9 +26,9 @@ namespace NosCore.Packets.Tests
 
             Assert.AreEqual((short)2101, packet.MapId);
             Assert.AreEqual((byte)1, packet.Amount);
-            Assert.HasCount(1, packet.Mates!);
+            Assert.HasCount(1, packet.Mates.NotNull());
             Assert.AreEqual((7602121L, VisualType.Monster, 7603446L),
-                (packet.Mates![0]!.MateTransportId, packet.Mates[0]!.TargetType, packet.Mates[0]!.TargetId));
+                (packet.Mates.NotNull()[0].NotNull().MateTransportId, packet.Mates[0].NotNull().TargetType, packet.Mates[0].NotNull().TargetId));
         }
 
         [TestMethod]
@@ -40,8 +40,8 @@ namespace NosCore.Packets.Tests
             Assert.AreEqual((short)4003, packet.MapId);
             Assert.AreEqual((byte)5, packet.Amount);
             CollectionAssert.AreEqual(new[] { 6244040L, 6244041L, 6244042L, 6244039L, 5922205L },
-                packet.Mates!.Select(mate => mate!.MateTransportId).ToArray());
-            Assert.IsTrue(packet.Mates!.All(mate => mate!.TargetType == VisualType.Monster && mate.TargetId == 6244076));
+                packet.Mates.NotNull().Select(mate => mate.NotNull().MateTransportId).ToArray());
+            Assert.IsTrue(packet.Mates.NotNull().All(mate => mate.NotNull().TargetType == VisualType.Monster && mate.TargetId == 6244076));
         }
 
         [TestMethod]
@@ -50,7 +50,7 @@ namespace NosCore.Packets.Tests
             var packet = (SuCtlPacket)Deserializer.Deserialize("suctl 5 1 7560452 2 4294967195");
 
             Assert.AreEqual((short)5, packet.MapId);
-            Assert.AreEqual((VisualType.Npc, 4294967195L), (packet.Mates![0]!.TargetType, packet.Mates[0]!.TargetId));
+            Assert.AreEqual((VisualType.Npc, 4294967195L), (packet.Mates.NotNull()[0].NotNull().TargetType, packet.Mates[0].NotNull().TargetId));
         }
 
         [TestMethod]

@@ -164,7 +164,7 @@ namespace NosCore.Packets.Tests
             Assert.AreEqual("gorlik", packet.AccountName);
             Assert.AreEqual(4, packet.ServerCharacters[1].CharacterCount);
             Assert.AreEqual(31135, packet.SessionId);
-            Assert.HasCount(7, packet.SubPacket!);
+            Assert.HasCount(7, packet.SubPacket.NotNull());
         }
 
         [TestMethod]
@@ -337,10 +337,10 @@ namespace NosCore.Packets.Tests
                 " 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 admin Stand"
                 );
             Assert.AreEqual(CreateShopPacketType.Open, packet.Type);
-            Assert.AreEqual(PocketType.Equipment, packet.ItemList![1]!.Type);
-            Assert.AreEqual(21, packet.ItemList[1]!.Slot);
-            Assert.AreEqual(1, packet.ItemList[1]!.Amount);
-            Assert.AreEqual(10692, packet.ItemList[1]!.Price);
+            Assert.AreEqual(PocketType.Equipment, packet.ItemList.NotNull()[1].NotNull().Type);
+            Assert.AreEqual(21, packet.ItemList[1].NotNull().Slot);
+            Assert.AreEqual(1, packet.ItemList[1].NotNull().Amount);
+            Assert.AreEqual(10692, packet.ItemList[1].NotNull().Price);
             Assert.AreEqual("admin Stand", packet.Name);
         }
 
@@ -351,8 +351,8 @@ namespace NosCore.Packets.Tests
                 "rest 1 2 3"
                 );
             Assert.AreEqual(1, packet.Amount);
-            Assert.AreEqual(VisualType.Npc, packet.Users![0]!.VisualType);
-            Assert.AreEqual(3, packet.Users[0]!.VisualId);
+            Assert.AreEqual(VisualType.Npc, packet.Users.NotNull()[0].NotNull().VisualType);
+            Assert.AreEqual(3, packet.Users[0].NotNull().VisualId);
         }
 
         [TestMethod]
@@ -361,9 +361,9 @@ namespace NosCore.Packets.Tests
             var packet = (StPacket)Deserializer.Deserialize(
                 "st 1 2 3 4 5 6 7 8 9 10 11 153.76 154.1"
                 );
-            Assert.HasCount(2, packet.Buffs!);
-            Assert.AreEqual((short)153, packet.Buffs![0]!.CardId);
-            Assert.AreEqual((byte)76, packet.Buffs[0]!.Level);
+            Assert.HasCount(2, packet.Buffs.NotNull());
+            Assert.AreEqual((short)153, packet.Buffs.NotNull()[0].NotNull().CardId);
+            Assert.AreEqual((byte)76, packet.Buffs[0].NotNull().Level);
         }
 
         [TestMethod]
@@ -392,13 +392,13 @@ namespace NosCore.Packets.Tests
             var packet = (FinfoPacket)Deserializer.Deserialize(
                 "finfo 2.1.Friend1 3.0.Friend2"
             );
-            Assert.HasCount(2, packet.FriendList!);
-            Assert.AreEqual(2, packet.FriendList!.First()!.CharacterId);
-            Assert.IsTrue(packet.FriendList!.First()!.IsConnected);
-            Assert.AreEqual("Friend1", packet.FriendList!.First()!.CharacterName);
-            Assert.AreEqual(3, packet.FriendList!.Skip(1).First()!.CharacterId);
-            Assert.IsFalse(packet.FriendList!.Skip(1).First()!.IsConnected);
-            Assert.AreEqual("Friend2", packet.FriendList!.Skip(1).First()!.CharacterName);
+            Assert.HasCount(2, packet.FriendList.NotNull());
+            Assert.AreEqual(2, packet.FriendList.NotNull().First().NotNull().CharacterId);
+            Assert.IsTrue(packet.FriendList.NotNull().First().NotNull().IsConnected);
+            Assert.AreEqual("Friend1", packet.FriendList.NotNull().First().NotNull().CharacterName);
+            Assert.AreEqual(3, packet.FriendList.NotNull().Skip(1).First().NotNull().CharacterId);
+            Assert.IsFalse(packet.FriendList.NotNull().Skip(1).First().NotNull().IsConnected);
+            Assert.AreEqual("Friend2", packet.FriendList.NotNull().Skip(1).First().NotNull().CharacterName);
         }
 
         [TestMethod]
@@ -407,11 +407,11 @@ namespace NosCore.Packets.Tests
             var packet = (SitPacket)Deserializer.Deserialize(
                 "rest 2 1 5 1 4"
             );
-            Assert.HasCount(2, packet.Users!);
-            Assert.AreEqual(VisualType.Player, packet.Users!.First()!.VisualType);
-            Assert.AreEqual(5, packet.Users!.First()!.VisualId);
-            Assert.AreEqual(VisualType.Player, packet.Users!.Skip(1).First()!.VisualType);
-            Assert.AreEqual(4, packet.Users!.Skip(1).First()!.VisualId);
+            Assert.HasCount(2, packet.Users.NotNull());
+            Assert.AreEqual(VisualType.Player, packet.Users.NotNull().First().NotNull().VisualType);
+            Assert.AreEqual(5, packet.Users.NotNull().First().NotNull().VisualId);
+            Assert.AreEqual(VisualType.Player, packet.Users.NotNull().Skip(1).First().NotNull().VisualType);
+            Assert.AreEqual(4, packet.Users.NotNull().Skip(1).First().NotNull().VisualId);
         }
 
         [TestMethod]
@@ -419,11 +419,11 @@ namespace NosCore.Packets.Tests
         {
             var packet = (MultiTargetListPacket)Deserializer.Deserialize("mtlist 2 3 990001 3 990002 ");
             Assert.AreEqual(2, packet.TargetsAmount);
-            Assert.HasCount(2, packet.Targets!);
-            Assert.AreEqual(VisualType.Monster, packet.Targets![0]!.VisualType);
-            Assert.AreEqual(990001, packet.Targets[0]!.VisualId);
-            Assert.AreEqual(VisualType.Monster, packet.Targets[1]!.VisualType);
-            Assert.AreEqual(990002, packet.Targets[1]!.VisualId);
+            Assert.HasCount(2, packet.Targets.NotNull());
+            Assert.AreEqual(VisualType.Monster, packet.Targets.NotNull()[0].NotNull().VisualType);
+            Assert.AreEqual(990001, packet.Targets[0].NotNull().VisualId);
+            Assert.AreEqual(VisualType.Monster, packet.Targets[1].NotNull().VisualType);
+            Assert.AreEqual(990002, packet.Targets[1].NotNull().VisualId);
         }
 
         [TestMethod]
@@ -432,9 +432,9 @@ namespace NosCore.Packets.Tests
             var packet = (DlgPacket)Deserializer.Deserialize(
                 "dlg #fins^-1^2 #fins^-99^2 test"
             );
-            Assert.AreEqual(FinsPacketType.Accepted, ((FinsPacket)packet.YesPacket!).Type);
-            Assert.AreEqual(2, ((FinsPacket)packet.YesPacket!).CharacterId);
-            Assert.AreEqual(FinsPacketType.Rejected, ((FinsPacket)packet.NoPacket!).Type);
+            Assert.AreEqual(FinsPacketType.Accepted, ((FinsPacket)packet.YesPacket.NotNull()).Type);
+            Assert.AreEqual(2, ((FinsPacket)packet.YesPacket.NotNull()).CharacterId);
+            Assert.AreEqual(FinsPacketType.Rejected, ((FinsPacket)packet.NoPacket.NotNull()).Type);
             Assert.AreEqual(2, ((FinsPacket)packet.NoPacket).CharacterId);
             Assert.AreEqual("test", packet.Question);
         }
@@ -508,7 +508,7 @@ namespace NosCore.Packets.Tests
             Assert.AreEqual("37633936363633662D633332352D346461612D383933612D373031346639653063646463", packet.AuthToken);
             Assert.AreEqual(Guid.Parse("c437f3f4-06cb-405d-b3c8-73e5c7772c80"), packet.ClientId);
             Assert.AreEqual("0034F3E8", packet.UnknownYet);
-            Assert.AreEqual(0, packet.ClientVersion!.Major);
+            Assert.AreEqual(0, packet.ClientVersion.NotNull().Major);
             Assert.AreEqual(9, packet.ClientVersion.Minor);
             Assert.AreEqual(3, packet.ClientVersion.Fix);
             Assert.AreEqual(RegionType.EN, packet.RegionType);
@@ -530,7 +530,7 @@ namespace NosCore.Packets.Tests
             Assert.AreEqual(Guid.Parse("c437f3f4-06cb-405d-b3c8-73e5c7772c80"), packet.ClientId);
             Assert.AreEqual("006548C6", packet.UnknownYet);
             Assert.AreEqual(0, packet.Unknown2);
-            Assert.AreEqual(0, packet.ClientVersion!.Major);
+            Assert.AreEqual(0, packet.ClientVersion.NotNull().Major);
             Assert.AreEqual(9, packet.ClientVersion.Minor);
             Assert.AreEqual(3, packet.ClientVersion.Fix);
             Assert.AreEqual(3125, packet.ClientVersion.SubFix);
@@ -557,14 +557,14 @@ namespace NosCore.Packets.Tests
                 "clinit 5130502|99|68|547|Trippybell 7170218|99|94|325|Hamu");
 
             Assert.IsNotNull(packet.SubPackets);
-            Assert.HasCount(2, packet.SubPackets!);
-            Assert.AreEqual(5130502L, packet.SubPackets[0]!.CharacterId);
-            Assert.AreEqual((byte)99, packet.SubPackets[0]!.Level);
-            Assert.AreEqual((byte)68, packet.SubPackets[0]!.HeroLevel);
-            Assert.AreEqual(547, packet.SubPackets[0]!.Compliment);
-            Assert.AreEqual("Trippybell", packet.SubPackets[0]!.CharacterName);
-            Assert.AreEqual(7170218L, packet.SubPackets[1]!.CharacterId);
-            Assert.AreEqual("Hamu", packet.SubPackets[1]!.CharacterName);
+            Assert.HasCount(2, packet.SubPackets.NotNull());
+            Assert.AreEqual(5130502L, packet.SubPackets[0].NotNull().CharacterId);
+            Assert.AreEqual((byte)99, packet.SubPackets[0].NotNull().Level);
+            Assert.AreEqual((byte)68, packet.SubPackets[0].NotNull().HeroLevel);
+            Assert.AreEqual(547, packet.SubPackets[0].NotNull().Compliment);
+            Assert.AreEqual("Trippybell", packet.SubPackets[0].NotNull().CharacterName);
+            Assert.AreEqual(7170218L, packet.SubPackets[1].NotNull().CharacterId);
+            Assert.AreEqual("Hamu", packet.SubPackets[1].NotNull().CharacterName);
         }
 
         [TestMethod]
@@ -603,7 +603,7 @@ namespace NosCore.Packets.Tests
             var packet = (ServerPackets.Inventory.InvPacket)deserializer.Deserialize("inv 1 0.5110.1 1.9023.3");
 
             Assert.IsNotNull(packet.IvnSubPackets);
-            Assert.HasCount(2, packet.IvnSubPackets!);
+            Assert.HasCount(2, packet.IvnSubPackets.NotNull());
             Assert.AreEqual((short)0, packet.IvnSubPackets[0].Slot);
             Assert.AreEqual((short)5110, packet.IvnSubPackets[0].VNum);
             Assert.AreEqual((short)1, packet.IvnSubPackets[0].RareAmount);
@@ -624,9 +624,9 @@ namespace NosCore.Packets.Tests
 
             var packet = (ServerPackets.Inventory.EquipPacket)deserializer.Deserialize("equip 108 -2");
 
-            Assert.AreEqual((byte)10, packet.WeaponUpgradeRareSubPacket!.Upgrade);
+            Assert.AreEqual((byte)10, packet.WeaponUpgradeRareSubPacket.NotNull().Upgrade);
             Assert.AreEqual((sbyte)8, packet.WeaponUpgradeRareSubPacket.Rare);
-            Assert.AreEqual((byte)0, packet.ArmorUpgradeRareSubPacket!.Upgrade);
+            Assert.AreEqual((byte)0, packet.ArmorUpgradeRareSubPacket.NotNull().Upgrade);
             Assert.AreEqual((sbyte)-2, packet.ArmorUpgradeRareSubPacket.Rare);
         }
 
@@ -636,22 +636,22 @@ namespace NosCore.Packets.Tests
             var packet = (ExcListPacket)Deserializer.Deserialize("exc_list 21 44 10 53 21 2 87 55");
             Assert.AreEqual(21, packet.Gold);
             Assert.AreEqual(44, packet.BankGold);
-            Assert.HasCount(2, packet.SubPackets!);
-            Assert.AreEqual(PocketType.Raid, packet.SubPackets![0]!.PocketType);
-            Assert.AreEqual(53, packet.SubPackets[0]!.Slot);
-            Assert.AreEqual(21, packet.SubPackets[0]!.Amount);
-            Assert.AreEqual(PocketType.Etc, packet.SubPackets[1]!.PocketType);
-            Assert.AreEqual(87, packet.SubPackets[1]!.Slot);
-            Assert.AreEqual(55, packet.SubPackets[1]!.Amount);
+            Assert.HasCount(2, packet.SubPackets.NotNull());
+            Assert.AreEqual(PocketType.Raid, packet.SubPackets.NotNull()[0].NotNull().PocketType);
+            Assert.AreEqual(53, packet.SubPackets[0].NotNull().Slot);
+            Assert.AreEqual(21, packet.SubPackets[0].NotNull().Amount);
+            Assert.AreEqual(PocketType.Etc, packet.SubPackets[1].NotNull().PocketType);
+            Assert.AreEqual(87, packet.SubPackets[1].NotNull().Slot);
+            Assert.AreEqual(55, packet.SubPackets[1].NotNull().Amount);
         }
 
         [TestMethod]
         public void DeserializeSpaceSeparatedSubPacketListWithASingleSubPacket()
         {
             var packet = (ExcListPacket)Deserializer.Deserialize("exc_list 5000 0 0 3 2");
-            Assert.HasCount(1, packet.SubPackets!);
-            Assert.AreEqual(3, packet.SubPackets![0]!.Slot);
-            Assert.AreEqual(2, packet.SubPackets[0]!.Amount);
+            Assert.HasCount(1, packet.SubPackets.NotNull());
+            Assert.AreEqual(3, packet.SubPackets.NotNull()[0].NotNull().Slot);
+            Assert.AreEqual(2, packet.SubPackets[0].NotNull().Amount);
         }
 
         [TestMethod]
@@ -698,7 +698,7 @@ namespace NosCore.Packets.Tests
         [TestMethod]
         public void ExchangeRequestIsAcceptedWhileTrading()
         {
-            var scopes = typeof(ExchangeRequestPacket).GetCustomAttribute<PacketHeaderAttribute>()!.Scopes;
+            var scopes = typeof(ExchangeRequestPacket).GetCustomAttribute<PacketHeaderAttribute>().NotNull().Scopes;
             Assert.IsTrue(scopes.HasFlag(Scope.InTrade));
         }
 

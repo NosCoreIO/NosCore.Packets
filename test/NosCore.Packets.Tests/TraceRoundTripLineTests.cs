@@ -34,7 +34,7 @@ namespace NosCore.Packets.Tests
             .Where(t => IsServerPacket(t) || !ServerHeaders.Contains(t.GetCustomAttribute<PacketHeaderAttribute>()?.Identification ?? string.Empty)));
 
         private static HashSet<string> ServerHeaders => PacketCorpus.PacketTypes.Where(IsServerPacket)
-            .Select(t => t.GetCustomAttribute<PacketHeaderAttribute>()!.Identification).ToHashSet();
+            .Select(t => t.GetCustomAttribute<PacketHeaderAttribute>().NotNull().Identification).ToHashSet();
 
         private static bool IsServerPacket(Type type) => type.Namespace?.Contains(".ServerPackets", StringComparison.Ordinal) == true;
 
@@ -87,8 +87,8 @@ namespace NosCore.Packets.Tests
         {
             var question = (Dlgi2Packet)ClientSide.Deserialize("dlgi2 #fins^-1^1000002 #fins^-99^1000002 243 1 PlayerB");
 
-            Assert.AreEqual(FinsPacketType.Accepted, ((NosCore.Packets.ClientPackets.Relations.FinsPacket)question.YesPacket!).Type);
-            Assert.AreEqual(FinsPacketType.Rejected, ((NosCore.Packets.ClientPackets.Relations.FinsPacket)question.NoPacket!).Type);
+            Assert.AreEqual(FinsPacketType.Accepted, ((NosCore.Packets.ClientPackets.Relations.FinsPacket)question.YesPacket.NotNull()).Type);
+            Assert.AreEqual(FinsPacketType.Rejected, ((NosCore.Packets.ClientPackets.Relations.FinsPacket)question.NoPacket.NotNull()).Type);
         }
 
         [TestMethod]
@@ -123,7 +123,7 @@ namespace NosCore.Packets.Tests
             var umi = (UmiPacket)ClientSide.Deserialize("umi 5061.157 5675.-1");
 
             CollectionAssert.AreEqual(new[] { (5061, 157), (5675, -1) },
-                umi.Items!.Select(item => ((int)item!.ItemVNum, item.Time)).ToList());
+                umi.Items.NotNull().Select(item => ((int)item.NotNull().ItemVNum, item.Time)).ToList());
         }
 
         [TestMethod]
@@ -193,8 +193,8 @@ namespace NosCore.Packets.Tests
         {
             var list = (ServerPackets.Exchanges.ServerExcListPacket)ClientSide.Deserialize("exc_list 1 1000001 0 0 2.0.115.-1.0.0.0 8.2.2003.20.0");
 
-            Assert.AreEqual(((short)-1, (byte?)0), (list.SubPackets![0]!.AmountOrRare, list.SubPackets[0]!.Unknown2));
-            Assert.AreEqual(((short)20, (byte?)null), (list.SubPackets[1]!.AmountOrRare, list.SubPackets[1]!.Unknown));
+            Assert.AreEqual(((short)-1, (byte?)0), (list.SubPackets.NotNull()[0].NotNull().AmountOrRare, list.SubPackets[0].NotNull().Unknown2));
+            Assert.AreEqual(((short)20, (byte?)null), (list.SubPackets[1].NotNull().AmountOrRare, list.SubPackets[1].NotNull().Unknown));
         }
 
         [TestMethod]
@@ -203,7 +203,7 @@ namespace NosCore.Packets.Tests
             var shell = (EInfoShellPacket)ClientSide.Deserialize("e_info 9 575 74 7 500 2 1.11.7 2.28.8");
 
             Assert.AreEqual(((byte)1, (byte)11, 7, (short?)null),
-                (shell.ShellOptions![0].Level, shell.ShellOptions[0].Type, shell.ShellOptions[0].Value, shell.ShellOptions[0].Unknown));
+                (shell.ShellOptions.NotNull()[0].Level, shell.ShellOptions[0].Type, shell.ShellOptions[0].Value, shell.ShellOptions[0].Unknown));
         }
 
         [TestMethod]

@@ -114,7 +114,7 @@ namespace NosCore.Packets.Tests
         {
             var packet = (InvPacket)Deserializer.Deserialize("inv 9 0.9149.1 1.13414.1");
 
-            Assert.IsNull(packet.IvnSubPackets![1]!.UpgradeDesign);
+            Assert.IsNull(packet.IvnSubPackets.NotNull()[1].NotNull().UpgradeDesign);
             Assert.AreEqual("inv 9 0.9149.1 1.13414.1", Serializer.Serialize(packet));
         }
 
@@ -146,9 +146,9 @@ namespace NosCore.Packets.Tests
             var packet = (EquipPacket)deserializer.Deserialize(line);
 
             Assert.IsNull(packet.MainWeapon);
-            Assert.AreEqual((short)4002, packet.Hat!.VNum);
+            Assert.AreEqual((short)4002, packet.Hat.NotNull().VNum);
             Assert.AreEqual((short)3, packet.Hat.Upgrade);
-            Assert.AreEqual((short)901, packet.Sp!.VNum);
+            Assert.AreEqual((short)901, packet.Sp.NotNull().VNum);
             Assert.AreEqual(line, Serializer.Serialize(packet));
         }
 
@@ -156,11 +156,11 @@ namespace NosCore.Packets.Tests
         public void APlayerLineWithANegativeRareReadsBack()
         {
             const string line = "in 1 Alice - 1234 38 72 2 0 0 1 96 1 200.165.141.70.372.280.624.4164.-1.-1.-1 100 100 0 -1 4 3 0 7 0 0 3 -2 100.918 Family 23 0 0 0 0 81 10 0|0|2 0 0 100 0 9337";
-            var deserializer = new Deserializer(PacketCorpus.SerializableTypes.Where(t => t.Namespace!.StartsWith("NosCore.Packets.ServerPackets.Visibility") || t.Namespace!.StartsWith("NosCore.Packets.ServerPackets.Inventory")));
+            var deserializer = new Deserializer(PacketCorpus.SerializableTypes.Where(t => t.Namespace.NotNull().StartsWith("NosCore.Packets.ServerPackets.Visibility") || t.Namespace.NotNull().StartsWith("NosCore.Packets.ServerPackets.Inventory")));
 
             var packet = (InPacket)deserializer.Deserialize(line);
 
-            Assert.AreEqual((sbyte)-2, packet.InCharacterSubPacket!.ArmorUpgradeRareSubPacket!.Rare);
+            Assert.AreEqual((sbyte)-2, packet.InCharacterSubPacket.NotNull().ArmorUpgradeRareSubPacket.NotNull().Rare);
             Assert.AreEqual(line, Serializer.Serialize(packet));
         }
 
@@ -168,11 +168,11 @@ namespace NosCore.Packets.Tests
         public void APlayerInAFamilyCarriesTheFamilyRankAndTheBareFamilyName()
         {
             const string line = "in 1 Alice - 6805743 75 3 2 0 0 1 8 3 4642.8647.8631.8639.8687.4132.8680.8682.8748.4443.8696 100 100 0 -1 4 4 0 43 0 3728 77 78 1618.917 Testers 27 0 0 0 5 99 30 0|0|0 0 0 100 99 0";
-            var deserializer = new Deserializer(PacketCorpus.SerializableTypes.Where(t => t.Namespace!.StartsWith("NosCore.Packets.ServerPackets.Visibility") || t.Namespace!.StartsWith("NosCore.Packets.ServerPackets.Inventory")));
+            var deserializer = new Deserializer(PacketCorpus.SerializableTypes.Where(t => t.Namespace.NotNull().StartsWith("NosCore.Packets.ServerPackets.Visibility") || t.Namespace.NotNull().StartsWith("NosCore.Packets.ServerPackets.Inventory")));
 
             var packet = (InPacket)deserializer.Deserialize(line);
 
-            var character = packet.InCharacterSubPacket!;
+            var character = packet.InCharacterSubPacket.NotNull();
             Assert.AreEqual((1618L, Game18NConstString.Familykeeper, "Testers"),
                 (character.FamilySubPacket?.FamilyId, character.FamilySubPacket?.FamilyRank, character.FamilyName));
             Assert.AreEqual(line, Serializer.Serialize(packet));
@@ -182,12 +182,12 @@ namespace NosCore.Packets.Tests
         public void APlayerWithoutAFamilySendsOneMinusOneAndADash()
         {
             const string line = "in 1 Bob - 12738248 71 78 2 0 0 0 38 1 337.4918.4900.4911.227.4132.4441.478.8699.4443.-1 100 100 0 -1 4 4 0 43 0 0 97 87 -1 - 23 0 0 0 0 85 0 0|0|0 0 0 100 1 9372";
-            var deserializer = new Deserializer(PacketCorpus.SerializableTypes.Where(t => t.Namespace!.StartsWith("NosCore.Packets.ServerPackets.Visibility") || t.Namespace!.StartsWith("NosCore.Packets.ServerPackets.Inventory")));
+            var deserializer = new Deserializer(PacketCorpus.SerializableTypes.Where(t => t.Namespace.NotNull().StartsWith("NosCore.Packets.ServerPackets.Visibility") || t.Namespace.NotNull().StartsWith("NosCore.Packets.ServerPackets.Inventory")));
 
             var packet = (InPacket)deserializer.Deserialize(line);
 
             Assert.AreEqual(((FamilySubPacket?)null, (string?)null),
-                (packet.InCharacterSubPacket!.FamilySubPacket, packet.InCharacterSubPacket.FamilyName));
+                (packet.InCharacterSubPacket.NotNull().FamilySubPacket, packet.InCharacterSubPacket.FamilyName));
             Assert.AreEqual(line, Serializer.Serialize(packet));
         }
 
@@ -218,11 +218,11 @@ namespace NosCore.Packets.Tests
         public void ANonPlayerTitleCarriesItsArgument()
         {
             const string line = "in 2 1428 2345 70 66 2 76 100 10000 0 0 -1 1 0 -1 @ 0 -1 0 0 0 0 0 0 0 0 595 Alice 0 0 0";
-            var deserializer = new Deserializer(PacketCorpus.SerializableTypes.Where(t => t.Namespace!.StartsWith("NosCore.Packets.ServerPackets.Visibility") || t.Namespace!.StartsWith("NosCore.Packets.ServerPackets.Inventory")));
+            var deserializer = new Deserializer(PacketCorpus.SerializableTypes.Where(t => t.Namespace.NotNull().StartsWith("NosCore.Packets.ServerPackets.Visibility") || t.Namespace.NotNull().StartsWith("NosCore.Packets.ServerPackets.Inventory")));
 
             var packet = (InPacket)deserializer.Deserialize(line);
 
-            Assert.AreEqual(Game18NConstString.UserMiniland, packet.InNonPlayerSubPacket!.Title);
+            Assert.AreEqual(Game18NConstString.UserMiniland, packet.InNonPlayerSubPacket.NotNull().Title);
             Assert.AreEqual("Alice", packet.InNonPlayerSubPacket.TitleArguments.Single());
             Assert.AreEqual(line, Serializer.Serialize(packet));
         }
@@ -231,10 +231,10 @@ namespace NosCore.Packets.Tests
         public void ANonPlayerTitleWithoutArgumentSendsZero()
         {
             const string line = "in 2 317 3456 49 132 2 100 100 0 0 3 1234 1 0 2789 @ 1 0 1 307 308 309 4237 4238 4239 0 2646 0 0 0 0";
-            var deserializer = new Deserializer(PacketCorpus.SerializableTypes.Where(t => t.Namespace!.StartsWith("NosCore.Packets.ServerPackets.Visibility") || t.Namespace!.StartsWith("NosCore.Packets.ServerPackets.Inventory")));
+            var deserializer = new Deserializer(PacketCorpus.SerializableTypes.Where(t => t.Namespace.NotNull().StartsWith("NosCore.Packets.ServerPackets.Visibility") || t.Namespace.NotNull().StartsWith("NosCore.Packets.ServerPackets.Inventory")));
 
             var packet = (InPacket)deserializer.Deserialize(line);
-            packet.InNonPlayerSubPacket!.TitleArguments = new Game18NArguments(1);
+            packet.InNonPlayerSubPacket.NotNull().TitleArguments = new Game18NArguments(1);
 
             Assert.AreEqual(line, Serializer.Serialize(packet));
         }
@@ -260,7 +260,7 @@ namespace NosCore.Packets.Tests
         {
             var packet = (IvnPacket)Deserializer.Deserialize("ivn 7 2.-4115.0.0.0");
 
-            Assert.AreEqual((short)4115, packet.IvnSubPackets![0].VNum);
+            Assert.AreEqual((short)4115, packet.IvnSubPackets.NotNull()[0].VNum);
             Assert.IsTrue(packet.IvnSubPackets[0].IsLimited);
         }
 

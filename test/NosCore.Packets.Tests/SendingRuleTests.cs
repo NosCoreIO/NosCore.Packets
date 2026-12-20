@@ -20,7 +20,7 @@ namespace NosCore.Packets.Tests
         public void OnlyTheDeathScreenPacketsAreAcceptedWhileDead()
         {
             var headers = PacketCorpus.PacketTypes
-                .Select(t => t.GetCustomAttribute<PacketHeaderAttribute>()!)
+                .Select(t => t.GetCustomAttribute<PacketHeaderAttribute>().NotNull())
                 .Where(h => h.Scopes.HasFlag(Scope.WhileDead))
                 .Select(h => h.Identification)
                 .OrderBy(h => h, System.StringComparer.Ordinal)
@@ -36,7 +36,7 @@ namespace NosCore.Packets.Tests
         [TestMethod]
         public void RevivingIsRefusedWhileAlive()
         {
-            var refusal = typeof(RevivalPacket).GetCustomAttribute<RefusedWhileAttribute>()!;
+            var refusal = typeof(RevivalPacket).GetCustomAttribute<RefusedWhileAttribute>().NotNull();
             Assert.AreEqual(SenderState.Alive, refusal.States);
             Assert.IsNull(refusal.Message);
         }

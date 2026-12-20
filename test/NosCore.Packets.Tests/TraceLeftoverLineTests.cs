@@ -30,7 +30,7 @@ namespace NosCore.Packets.Tests
             .Where(t => IsServerPacket(t) || !ServerHeaders.Contains(t.GetCustomAttribute<PacketHeaderAttribute>()?.Identification ?? string.Empty)));
 
         private static HashSet<string> ServerHeaders => PacketCorpus.PacketTypes.Where(IsServerPacket)
-            .Select(t => t.GetCustomAttribute<PacketHeaderAttribute>()!.Identification).ToHashSet();
+            .Select(t => t.GetCustomAttribute<PacketHeaderAttribute>().NotNull().Identification).ToHashSet();
 
         private static bool IsServerPacket(Type type) => type.Namespace?.Contains(".ServerPackets", StringComparison.Ordinal) == true;
 
@@ -100,7 +100,7 @@ namespace NosCore.Packets.Tests
         {
             var card = (RbrPacket)ClientSide.Deserialize(Maze);
 
-            Assert.AreEqual("A Difficult Decision", card.TitleAndDescription!.Title);
+            Assert.AreEqual("A Difficult Decision", card.TitleAndDescription.NotNull().Title);
             StringAssert.StartsWith(card.TitleAndDescription.Description, "Your skills will be seriously put");
         }
 
@@ -145,8 +145,8 @@ namespace NosCore.Packets.Tests
         {
             var dialog = (DlgiPacket)DialogDeserializer.Deserialize("dlgi #rstart^1 rstart 92 0 0");
 
-            Assert.IsFalse(((PacketBase)dialog.YesPacket!).IsWrittenWithoutHash);
-            Assert.IsTrue(((PacketBase)dialog.NoPacket!).IsWrittenWithoutHash);
+            Assert.IsFalse(((PacketBase)dialog.YesPacket.NotNull()).IsWrittenWithoutHash);
+            Assert.IsTrue(((PacketBase)dialog.NoPacket.NotNull()).IsWrittenWithoutHash);
             Assert.AreEqual("dlgi #rstart^1 rstart 92 0 0", Serializer.Serialize(new DlgiPacket
             {
                 YesPacket = new ClientPackets.Instance.RStartPacket { Type = RStartPacketType.TimeSpaceInstanceEntry },
@@ -170,10 +170,10 @@ namespace NosCore.Packets.Tests
         {
             var sword = (EInfoWeaponPacket)ClientSide.Deserialize(RunedSword);
 
-            Assert.AreEqual(((byte)9, (short)88, 9), (sword.ShellOptionCount, sword.ShellLevel, sword.ShellOptions!.Count));
+            Assert.AreEqual(((byte)9, (short)88, 9), (sword.ShellOptionCount, sword.ShellLevel, sword.ShellOptions.NotNull().Count));
             Assert.AreEqual(((byte)1, (byte)16, 41, (short)2),
                 (sword.ShellOptions[0].Level, sword.ShellOptions[0].Type, sword.ShellOptions[0].Value, sword.ShellOptions[0].Unknown));
-            Assert.AreEqual(((byte?)20, (byte?)7, 7), (sword.RuneUpgrade, sword.RuneCount, sword.Runes!.Count));
+            Assert.AreEqual(((byte?)20, (byte?)7, 7), (sword.RuneUpgrade, sword.RuneCount, sword.Runes.NotNull().Count));
             Assert.AreEqual(((byte)106, (byte)1, 16, 7732, (short)4),
                 (sword.Runes[6].Type, sword.Runes[6].SubType, sword.Runes[6].FirstData, sword.Runes[6].SecondData, sword.Runes[6].Unknown));
             Assert.AreEqual((short)0, sword.PityGauge);
@@ -187,7 +187,7 @@ namespace NosCore.Packets.Tests
             var armour = (EInfoArmorPacket)ClientSide.Deserialize(ShelledArmour);
 
             Assert.AreEqual(((byte)1, (byte)2, 39, true),
-                (armour.ShellOptions![0].Level, armour.ShellOptions[0].Type, armour.ShellOptions[0].Value, armour.ShellOptions[0].IsArmor));
+                (armour.ShellOptions.NotNull()[0].Level, armour.ShellOptions[0].Type, armour.ShellOptions[0].Value, armour.ShellOptions[0].IsArmor));
             Assert.AreEqual(((byte)12, (byte)37, 15, true),
                 (armour.ShellOptions[9].Level, armour.ShellOptions[9].Type, armour.ShellOptions[9].Value, armour.ShellOptions[9].IsArmor));
         }
@@ -221,7 +221,7 @@ namespace NosCore.Packets.Tests
         [TestMethod]
         public void AWeaponWithoutRunesEndsWithItsPityGauge()
         {
-            var sword = (EInfoWeaponPacket)((SayItemtPacket)ClientSide.Deserialize("sayitemt 1 1000003 17 1 8638 Anonymous wts|{%s} e_info 0 8638 6 10 0 88 1054 1214 965 30 497 0 100 1700000 -1 0 1000003 9 83 1.16.50.2 1.17.100.0 2.12.7.0 2.20.57.-1 3.26.14.0 3.24.190.0 4.2.13.0 12.35.26.0 11.38.9.0 485")).ItemInfo!;
+            var sword = (EInfoWeaponPacket)((SayItemtPacket)ClientSide.Deserialize("sayitemt 1 1000003 17 1 8638 Anonymous wts|{%s} e_info 0 8638 6 10 0 88 1054 1214 965 30 497 0 100 1700000 -1 0 1000003 9 83 1.16.50.2 1.17.100.0 2.12.7.0 2.20.57.-1 3.26.14.0 3.24.190.0 4.2.13.0 12.35.26.0 11.38.9.0 485")).ItemInfo.NotNull();
 
             Assert.IsNull(sword.RuneUpgrade);
             Assert.IsNull(sword.Runes);
@@ -235,7 +235,7 @@ namespace NosCore.Packets.Tests
 
             Assert.AreEqual((ElementType.Fire, (short)80, 11641L, 2000L, 7709L, 1000001L),
                 (fairy.Element, fairy.ElementRate, fairy.Experience, fairy.Price, fairy.ExperienceLeft, fairy.BoundCharacterId));
-            Assert.AreEqual(((byte?)7, 7), (fairy.OptionCount, fairy.Options!.Count));
+            Assert.AreEqual(((byte?)7, 7), (fairy.OptionCount, fairy.Options.NotNull().Count));
             Assert.AreEqual(((byte)5, (byte)16, 11), (fairy.Options[0].Level, fairy.Options[0].Type, fairy.Options[0].Value));
         }
 

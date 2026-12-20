@@ -56,7 +56,7 @@ namespace NosCore.Packets.Tests
         [TestMethod]
         public void RaidTargetFlagIsTheLastNonPlayerField()
         {
-            var property = typeof(InNonPlayerSubPacket).GetProperty(nameof(InNonPlayerSubPacket.IsRaidTarget))!;
+            var property = typeof(InNonPlayerSubPacket).GetProperty(nameof(InNonPlayerSubPacket.IsRaidTarget)).NotNull();
             var index = property.GetCustomAttributes(typeof(Attributes.PacketIndexAttribute), false)
                 .Cast<Attributes.PacketIndexAttribute>().Single().Index;
 

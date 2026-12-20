@@ -22,15 +22,23 @@ namespace NosCore.Packets
 {
     public class TypeCreator
     {
+        internal TypeCreator(Type packetType, PacketLayout layout, Func<object> create, Lazy<object?> firstFieldDefault)
+        {
+            PacketType = packetType;
+            Layout = layout;
+            Create = create;
+            FirstFieldDefault = firstFieldDefault;
+        }
+
         public int PropertyAmount { get; set; }
-        public Type? PacketType { get; set; }
+        public Type PacketType { get; }
         public Delegate? Constructor { get; set; }
 
         public Dictionary<Tuple<Type, PacketIndexAttribute, string, IEnumerable<ValidationAttribute>>, Delegate> PacketDeserializerDictionary = new Dictionary<Tuple<Type, PacketIndexAttribute, string, IEnumerable<ValidationAttribute>>, Delegate>();
 
-        internal PacketLayout Layout { get; init; } = null!;
+        internal PacketLayout Layout { get; }
 
-        internal Func<object> Create { get; init; } = null!;
+        internal Func<object> Create { get; }
 
         // One per field of the layout, in the same order.
         internal Action<object, object?>[] Setters { get; init; } = Array.Empty<Action<object, object?>>();
@@ -40,7 +48,7 @@ namespace NosCore.Packets
         // run on a fresh packet only fails the lines that need it.
         internal PacketField? FirstField { get; init; }
 
-        internal Lazy<object?> FirstFieldDefault { get; init; } = null!;
+        internal Lazy<object?> FirstFieldDefault { get; }
     }
 
     public static class TypeExtension
@@ -48,12 +56,12 @@ namespace NosCore.Packets
         private static readonly ConcurrentDictionary<Type, Func<object?>> Defaults = new();
 
         // Each call gets a box of its own, so a caller mutating a struct default cannot change the next caller's.
-        public static object GetDefaultValue(this Type type)
+        public static object? GetDefaultValue(this Type type)
         {
             ArgumentNullException.ThrowIfNull(type);
             return Defaults.GetOrAdd(type, static type => type.IsValueType && Nullable.GetUnderlyingType(type) == null
                 ? () => Activator.CreateInstance(type)
-                : static () => null)()!;
+                : static () => null)();
         }
 
         //https://stackoverflow.com/questions/35913495/moving-from-reflection-to-expression-tree
@@ -69,16 +77,18 @@ namespace NosCore.Packets
 
             var instance = Expression.Variable(listGenericType, "list");
 
-            var parameters = ctor!.GetParameters();
+            var parameters = ctor.GetParameters();
             var parameterExpression = parameters.Select(p => Expression.Default(p.ParameterType)).ToArray();
             var assign = Expression.Assign(instance, Expression.New(ctor, parameterExpression));
 
-            var addMethod = listGenericType.GetMethod("AddRange", new[] { typeof(IEnumerable<>).MakeGenericType(genericType) });
+            var addMethod = listGenericType.GetMethod("AddRange", new[] { typeof(IEnumerable<>).MakeGenericType(genericType) })
+                ?? throw new MissingMethodException(listGenericType.Name, "AddRange");
 
-            var castMethod = typeof(Enumerable).GetMethod("Cast", new[] { typeof(IEnumerable) })!.MakeGenericMethod(genericType);
+            var castMethod = (typeof(Enumerable).GetMethod("Cast", new[] { typeof(IEnumerable) })
+                ?? throw new MissingMethodException(nameof(Enumerable), nameof(Enumerable.Cast))).MakeGenericMethod(genericType);
 
             var castCall = Expression.Call(castMethod, values);
-            var addCall = Expression.Call(instance, addMethod!, castCall);
+            var addCall = Expression.Call(instance, addMethod, castCall);
 
             var block = Expression.Block(
                 new[] { instance },
@@ -130,15 +140,15 @@ namespace NosCore.Packets
             var header = headerAttribute?.Identification;
             if (_packetDeserializerDictionary.ContainsKey(header ?? type.Name))
             {
-                if (type.Namespace!.Contains("ServerPackets"))
+                if (type.Namespace?.Contains("ServerPackets") == true)
                 {
-                    if (headerAttribute?.AllowDuplicateHeader == true
-                        && _packetDeserializerDictionary[header!].PacketType!.Namespace!.Contains("ServerPackets"))
+                    if (headerAttribute is { AllowDuplicateHeader: true, Identification: var sharedHeader }
+                        && _packetDeserializerDictionary[sharedHeader].PacketType.Namespace?.Contains("ServerPackets") == true)
                     {
-                        if (!_sharedHeaders.TryGetValue(header!, out var shared))
+                        if (!_sharedHeaders.TryGetValue(sharedHeader, out var shared))
                         {
-                            shared = new List<TypeCreator> { _packetDeserializerDictionary[header!] };
-                            _sharedHeaders.Add(header!, shared);
+                            shared = new List<TypeCreator> { _packetDeserializerDictionary[sharedHeader] };
+                            _sharedHeaders.Add(sharedHeader, shared);
                         }
 
                         shared.Add(CreateTypeCreator(type));
@@ -183,20 +193,17 @@ namespace NosCore.Packets
             }
 
             var first = layout.Fields.FirstOrDefault(field => field.Index.Index == 0);
-            return new TypeCreator
+            // A getter that failed is tried again on the next line rather than failing every line after it.
+            var firstFieldDefault = new Lazy<object?>(() => first == null ? null
+                : accessor != null && accessor.Getters.TryGetValue(first.Name, out var read) ? read(create()) : first.Property.GetValue(create()),
+                LazyThreadSafetyMode.PublicationOnly);
+            return new TypeCreator(type, layout, create, firstFieldDefault)
             {
-                PacketType = type,
                 PropertyAmount = layout.MaxIndex,
                 Constructor = create,
                 PacketDeserializerDictionary = dictionary,
-                Layout = layout,
-                Create = create,
                 Setters = setters,
                 FirstField = first,
-                // A getter that failed is tried again on the next line rather than failing every line after it.
-                FirstFieldDefault = new Lazy<object?>(() => first == null ? null
-                    : accessor != null && accessor.Getters.TryGetValue(first.Name, out var read) ? read(create()) : first.Property.GetValue(create()),
-                    LazyThreadSafetyMode.PublicationOnly),
             };
         }
 
@@ -237,7 +244,7 @@ namespace NosCore.Packets
                 creators = new Dictionary<Type, TypeCreator>();
                 foreach (var creator in _packetDeserializerDictionary.Values)
                 {
-                    creators.TryAdd(creator.PacketType!, creator);
+                    creators.TryAdd(creator.PacketType, creator);
                 }
 
                 _creatorsByType = creators;
@@ -273,7 +280,7 @@ namespace NosCore.Packets
                 // The header is read with '^' as a space and without the blanks closing the line.
                 var packetstring = packetContent.Replace('^', ' ').TrimEnd();
                 var position = 0;
-                var first = NextField(packetstring, ref position)!;
+                var first = NextField(packetstring, ref position) ?? throw new InvalidOperationException("A line holds no header.");
                 var includesKeepAliveIdentity = ushort.TryParse(first, NumberStyles.Integer, CultureInfo.InvariantCulture, out var keepalive);
                 var header = includesKeepAliveIdentity ? NextField(packetstring, ref position) ?? throw new InvalidOperationException("A line holds a keep-alive number and no header.") : first;
                 // A packet another one carried without its '#' comes back with '^' after its header ("guri^9999").
@@ -504,7 +511,7 @@ namespace NosCore.Packets
 
         private bool WritesBack(List<TypeCreator> shared, IPacket packet, string packetContent)
         {
-            var writer = _sharedWriters.GetOrAdd(shared, s => new Serializer(s.Select(c => c.PacketType!)));
+            var writer = _sharedWriters.GetOrAdd(shared, s => new Serializer(s.Select(c => c.PacketType)));
             try
             {
                 return string.Equals(writer.Serialize(packet), packetContent.TrimEnd(), StringComparison.Ordinal);
@@ -726,7 +733,7 @@ namespace NosCore.Packets
                     }
 
                     var items = read as IList;
-                    var array = Array.CreateInstance(field.ElementType!, items?.Count ?? 0);
+                    var array = Array.CreateInstance(field.RequiredElementType, items?.Count ?? 0);
                     items?.CopyTo(array, 0);
                     return array;
                 case FieldKind.List:
@@ -830,7 +837,7 @@ namespace NosCore.Packets
 
         private object? DeserializeList(PacketField field, string[] matches, ref int currentIndex, bool isMaxIndex, int reserved)
         {
-            var subType = field.ElementType!;
+            var subType = field.RequiredElementType;
             var packetIndexAttribute = field.Index;
             var isPacketList = typeof(IPacket).IsAssignableFrom(subType);
             var listSeparator = packetIndexAttribute.SpecialSeparator ?? ".";
@@ -979,7 +986,7 @@ namespace NosCore.Packets
             int length, int lastToken)
         {
             var listSeparator = field.Index.SpecialSeparator ?? ".";
-            if (CreatorOf(field.ElementType!) is not { } creator)
+            if (CreatorOf(field.RequiredElementType) is not { } creator)
             {
                 currentIndex += splited != null ? 1 : 0;
                 return null;

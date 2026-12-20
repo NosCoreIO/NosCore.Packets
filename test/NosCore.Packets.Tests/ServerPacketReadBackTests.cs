@@ -27,7 +27,7 @@ namespace NosCore.Packets.Tests
             .Where(t => IsServerPacket(t) || !ServerHeaders.Contains(t.GetCustomAttribute<PacketHeaderAttribute>()?.Identification ?? string.Empty)));
 
         private static HashSet<string> ServerHeaders => PacketCorpus.PacketTypes.Where(IsServerPacket)
-            .Select(t => t.GetCustomAttribute<PacketHeaderAttribute>()!.Identification).ToHashSet();
+            .Select(t => t.GetCustomAttribute<PacketHeaderAttribute>().NotNull().Identification).ToHashSet();
 
         // Packets the line alone cannot bring back. Remove an entry once it reads back; never add one to get green.
         private static readonly Dictionary<string, string> Unreadable = new()
@@ -150,7 +150,7 @@ namespace NosCore.Packets.Tests
             var shop = (ServerPackets.Shop.NInvPacket)ClientSide.Deserialize("n_inv 1 422 0 0 2.0.2024.4.30 2.1.2027.2.700 -1");
 
             Assert.AreEqual(3, shop.Items?.Count);
-            Assert.AreEqual((2027, (short?)2, 700), (shop.Items![1]!.VNum, shop.Items[1]!.RareAmount, shop.Items[1]!.Price));
+            Assert.AreEqual((2027, (short?)2, 700), (shop.Items.NotNull()[1].NotNull().VNum, shop.Items[1].NotNull().RareAmount, shop.Items[1].NotNull().Price));
         }
 
         [TestMethod]

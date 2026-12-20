@@ -35,7 +35,7 @@ namespace NosCore.Packets.Tests
                 .Where(s => s.GetInterfaces().Any(p => p == typeof(IPacket)))
                 .Where(s => !s.IsAbstract)
                 .Where(s => s.Namespace?.Contains(name) ?? true)
-                .GroupBy(s => s.Namespace!.Substring(s.Namespace.LastIndexOf('.') + 1))
+                .GroupBy(s => s.Namespace.NotNull().Substring(s.Namespace.LastIndexOf('.') + 1))
                 .OrderBy(s => s.Key);
         }
 
@@ -72,7 +72,7 @@ namespace NosCore.Packets.Tests
         {
             var serverPackets = GetPacketsWithinNamespace("ServerPackets")
                 .SelectMany(GetPackets)
-                .GroupBy(packet => packet.GetCustomAttribute<PacketHeaderAttribute>()!.Identification);
+                .GroupBy(packet => packet.GetCustomAttribute<PacketHeaderAttribute>().NotNull().Identification);
             foreach (var packet in serverPackets.Where(x => x.Count() > 1))
             {
                 // Opt-in duplicates: classes decorated with AllowDuplicateHeader=true model
@@ -81,7 +81,7 @@ namespace NosCore.Packets.Tests
                 // set the flag — otherwise we fail, because a silent duplicate likely
                 // signals a copy-paste mistake.
                 var duplicates = packet.ToList();
-                if (duplicates.All(t => t.GetCustomAttribute<PacketHeaderAttribute>()!.AllowDuplicateHeader))
+                if (duplicates.All(t => t.GetCustomAttribute<PacketHeaderAttribute>().NotNull().AllowDuplicateHeader))
                 {
                     continue;
                 }
@@ -96,7 +96,7 @@ namespace NosCore.Packets.Tests
             var notSendable = typeof(UnresolvedPacket).Assembly.GetTypes()
                 .Where(s => s.GetCustomAttribute<PacketHeaderAttribute>() != null)
                 .Where(s => !typeof(IPacket).IsAssignableFrom(s))
-                .Select(s => s.FullName!)
+                .Select(s => s.FullName.NotNull())
                 .OrderBy(s => s)
                 .ToList();
             Assert.AreEqual(0, notSendable.Count,
@@ -108,7 +108,7 @@ namespace NosCore.Packets.Tests
         {
             var clientPackets = GetPacketsWithinNamespace("ClientPackets")
                 .SelectMany(GetPackets)
-                .GroupBy(packet => packet.GetCustomAttribute<PacketHeaderAttribute>()!.Identification);
+                .GroupBy(packet => packet.GetCustomAttribute<PacketHeaderAttribute>().NotNull().Identification);
             foreach (var packet in clientPackets.Where(x => x.Count() > 1))
             {
                 Assert.Fail($"header {packet.Key} has duplicate client packet definition");
@@ -129,7 +129,7 @@ namespace NosCore.Packets.Tests
                 foreach (var packet in GetPackets(packetGroup))
                 {
                     builder.AppendLine(
-                        $"- [{packet.GetCustomAttribute<PacketHeaderAttribute>()!.Identification}](../src/NosCore.Packets/ClientPackets/{packetGroup.Key}/{packet.Name}.cs) *{string.Join(" | ", ListScopes((packet.GetCustomAttributes(typeof(PacketHeaderAttribute))?.FirstOrDefault() as PacketHeaderAttribute)?.Scopes ?? Scope.Unknown))}*{DescribeSendingRules(packet)}");
+                        $"- [{packet.GetCustomAttribute<PacketHeaderAttribute>().NotNull().Identification}](../src/NosCore.Packets/ClientPackets/{packetGroup.Key}/{packet.Name}.cs) *{string.Join(" | ", ListScopes((packet.GetCustomAttributes(typeof(PacketHeaderAttribute))?.FirstOrDefault() as PacketHeaderAttribute)?.Scopes ?? Scope.Unknown))}*{DescribeSendingRules(packet)}");
                 }
             }
 
@@ -142,7 +142,7 @@ namespace NosCore.Packets.Tests
                 foreach (var packet in GetPackets(packetGroup))
                 {
                     builder.AppendLine(
-                        $"- [{packet.GetCustomAttribute<PacketHeaderAttribute>()!.Identification}](../src/NosCore.Packets/ServerPackets/{packetGroup.Key}/{packet.Name}.cs) *{string.Join(" | ", ListScopes((packet.GetCustomAttributes(typeof(PacketHeaderAttribute))?.FirstOrDefault() as PacketHeaderAttribute)?.Scopes ?? Scope.Unknown))}*");
+                        $"- [{packet.GetCustomAttribute<PacketHeaderAttribute>().NotNull().Identification}](../src/NosCore.Packets/ServerPackets/{packetGroup.Key}/{packet.Name}.cs) *{string.Join(" | ", ListScopes((packet.GetCustomAttributes(typeof(PacketHeaderAttribute))?.FirstOrDefault() as PacketHeaderAttribute)?.Scopes ?? Scope.Unknown))}*");
                 }
             }
             Verifier.UseProjectRelativeDirectory("../../documentation");
@@ -208,7 +208,7 @@ namespace NosCore.Packets.Tests
             var nullvalues = new List<KeyValuePair<int, string>>();
             foreach (var value in dictionary.OrderBy(s => s.Key))
             {
-                var enumeration = enums.FirstOrDefault(s => (int)(s!) == value.Key);
+                var enumeration = enums.FirstOrDefault(s => (int)s.NotNull() == value.Key);
                 if (enumeration == null)
                 {
                     nullvalues.Add(value);
@@ -241,7 +241,7 @@ namespace NosCore.Packets.Tests
                     }
                     builder.AppendLine(@$"        [Game18NArguments({string.Join(", ", arguments)})]");
                 }
-                builder.AppendLine(@$"        {enumeration} = {(int)enumeration!},");
+                builder.AppendLine(@$"        {enumeration} = {(int)enumeration.Value},");
             }
             builder.AppendLine(@"    }");
             builder.AppendLine(@"}");

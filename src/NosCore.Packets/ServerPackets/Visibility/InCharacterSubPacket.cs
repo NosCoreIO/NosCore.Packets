@@ -35,15 +35,17 @@ namespace NosCore.Packets.ServerPackets.Visibility
         [PacketIndex(6)]
         public InAliveSubPacket? InAliveSubPacket { get; set; }
 
+        private const byte SittingAnimation = 1;
+
         // The action animation the client plays on the character as it appears, the same one act and su
-        // carry; 1 is sitting.
+        // carry.
         [PacketIndex(7)]
         public byte Animation { get; set; }
 
         public bool IsSitting
         {
-            get => Animation == 1;
-            set => Animation = value ? (byte)1 : (byte)0;
+            get => Animation == SittingAnimation;
+            set => Animation = value ? SittingAnimation : default;
         }
 
         [PacketIndex(8)]

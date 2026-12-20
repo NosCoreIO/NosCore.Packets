@@ -17,11 +17,11 @@ namespace NosCore.Packets.Benchmark
         private const int LineCount = 1000;
         private static readonly string[] SharedHeaders = { "guri", "score", "e_info" };
 
-        private string[] _traffic = null!;
-        private string[] _distinct = null!;
-        private string[] _shared = null!;
-        private string[] _client = null!;
-        private string[] _unreadable = null!;
+        private string[] _traffic = [];
+        private string[] _distinct = [];
+        private string[] _shared = [];
+        private string[] _client = [];
+        private string[] _unreadable = [];
 
         [GlobalSetup]
         public void Setup()
