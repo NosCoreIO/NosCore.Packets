@@ -18,7 +18,7 @@ namespace NosCore.Packets.ServerPackets.Visibility
         public short Dialog { get; set; }
 
         [PacketIndex(3)]
-        public byte Faction { get; set; }
+        public InFactionType Faction { get; set; }
 
         [PacketIndex(4)]
         
