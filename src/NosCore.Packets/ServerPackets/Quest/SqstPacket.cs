@@ -9,6 +9,9 @@ namespace NosCore.Packets.ServerPackets.Quest
     public class SqstPacket : PacketBase
     {
         public const int QuestsPerBlock = 1500;
+
+        // Traces list blocks 0 to 6 at game start, even with no quest completed in the later ones.
+        public const int BlocksAtGameStart = 7;
         private const int QuestsPerChar = 6;
         private const string Digits = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz{}";
 
