@@ -112,6 +112,24 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
+        public void InGlacernonAMateCarriesItsOwnersFaction()
+        {
+            var packet = new InPacket
+            {
+                VisualType = VisualType.Npc, VNum = "830", VisualId = 1135624, PositionX = 14, PositionY = 11, Direction = 2,
+                InNonPlayerSubPacket = new InNonPlayerSubPacket
+                {
+                    InAliveSubPacket = new InAliveSubPacket { Hp = 100, Mp = 100 }, Faction = InFactionType.Demon,
+                    GroupEffect = 3, Owner = 12988838, SpawnEffect = SpawnEffectType.NoEffect, Name = "@", MateType = MateVisualType.Pet
+                }
+            };
+
+            const string wire = "in 2 830 1135624 14 11 2 100 100 0 4 3 12988838 1 0 -1 @ 2 -1 0 0 0 0 0 0 0 0 0 0 0 0 0";
+            Assert.AreEqual(wire, Serializer.Serialize(packet));
+            Assert.AreEqual(InFactionType.Demon, ((InPacket)Deserializer.Deserialize(wire)).InNonPlayerSubPacket!.Faction);
+        }
+
+        [TestMethod]
         public void TheFollowReportListsEachMateThenOneSpeed()
         {
             var packet = (PtctlPacket)Deserializer.Deserialize("ptctl 1 2 1135623 50 132 1135626 49 133 1135623 9");
