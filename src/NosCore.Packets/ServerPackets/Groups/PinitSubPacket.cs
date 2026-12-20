@@ -33,37 +33,115 @@ namespace NosCore.Packets.ServerPackets.Groups
         [PacketIndex(5)]
         public int Unknown { get; set; } //TODO: Find what this is made for
 
-        [PacketIndex(6)]
         public int VNum { get; set; }
 
         public GenderType Gender { get; set; }
 
         public bool IsPartner { get; set; }
 
-        // A player's gender; a mate entry carries 1 for a partner and 0 for a pet instead.
-        [PacketIndex(7)]
-        public byte WireGender
+        public short Race { get; set; }
+
+        public short Morph { get; set; }
+
+        public byte HeroLevel { get; set; }
+
+        private bool IsPlayer => VisualType == VisualType.Player;
+
+        // A player's entry has no vnum: its gender, class, morph and hero level take the fields a mate
+        // uses for its vnum, partner flag, race and morph, and it ends with three 0 fields.
+        [PacketIndex(6)]
+        public int Field6
         {
-            get => VisualType == VisualType.Player ? (byte)Gender : (byte)(IsPartner ? 1 : 0);
+            get => IsPlayer ? (int)Gender : VNum;
             set
             {
-                Gender = (GenderType)value;
-                IsPartner = VisualType != VisualType.Player && value == 1;
+                if (IsPlayer)
+                {
+                    Gender = checked((GenderType)value);
+                }
+                else
+                {
+                    VNum = value;
+                }
+            }
+        }
+
+        [PacketIndex(7)]
+        public short Field7
+        {
+            get => IsPlayer ? Race : (short)(IsPartner ? 1 : 0);
+            set
+            {
+                if (IsPlayer)
+                {
+                    Race = value;
+                }
+                else
+                {
+                    IsPartner = value == 1;
+                }
             }
         }
 
         [PacketIndex(8)]
-        public short Race { get; set; }
+        public short Field8
+        {
+            get => IsPlayer ? Morph : Race;
+            set
+            {
+                if (IsPlayer)
+                {
+                    Morph = value;
+                }
+                else
+                {
+                    Race = value;
+                }
+            }
+        }
 
         [PacketIndex(9)]
-        public short Morph { get; set; }
+        public short Field9
+        {
+            get => IsPlayer ? HeroLevel : Morph;
+            set
+            {
+                if (IsPlayer)
+                {
+                    HeroLevel = checked((byte)value);
+                }
+                else
+                {
+                    Morph = value;
+                }
+            }
+        }
 
         [PacketIndex(10)]
-        public byte HeroLevel { get; set; }
-        // A player's entry carries two more fields than a pet's or a partner's, 0 on every traced line.
+        public byte Field10
+        {
+            get => IsPlayer ? (byte)0 : HeroLevel;
+            set
+            {
+                if (!IsPlayer)
+                {
+                    HeroLevel = value;
+                }
+            }
+        }
+
         [PacketIndex(11, IsOptional = true)]
-        public int? Unknown2 { get; set; }
+        public int? Field11
+        {
+            get => IsPlayer ? 0 : null;
+            set { }
+        }
+
         [PacketIndex(12, IsOptional = true)]
-        public int? Unknown3 { get; set; }
+        public int? Field12
+        {
+            get => IsPlayer ? 0 : null;
+            set { }
+        }
     }
 }
