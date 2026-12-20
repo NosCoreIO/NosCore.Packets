@@ -1138,6 +1138,13 @@ namespace NosCore.Packets
                 return read;
             }
 
+            if (type == typeof(HundredthsAngle))
+            {
+                read = HundredthsAngle.TryParse(value, out var angle);
+                converted = angle;
+                return read;
+            }
+
             try
             {
                 converted = Convert.ChangeType(value, type, CultureInfo.InvariantCulture);
