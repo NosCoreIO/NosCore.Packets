@@ -17,6 +17,7 @@ namespace NosCore.Packets.Enumerations
         Act4 = 11,
         RadikunBeach = 12,
         Act4Raid = 13,
-        Act4Ship = 14
+        Act4Ship = 14,
+        MoritiusShip = 23
     }
 }
