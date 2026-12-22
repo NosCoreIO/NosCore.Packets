@@ -22,6 +22,7 @@ using NosCore.Packets.ClientPackets.Families;
 using NosCore.Packets.ClientPackets.Npcs;
 using NosCore.Packets.ClientPackets.Relations;
 using NosCore.Packets.ServerPackets.UI;
+using System.Collections.Generic;
 using System.Linq;
 using NosCore.Packets.ServerPackets.Relations;
 using NosCore.Packets.ClientPackets.Bazaar;
@@ -148,6 +149,15 @@ namespace NosCore.Packets.Tests
             var packet = (CBListPacket)Deserializer.Deserialize("c_blist  0 0 0 0 0 0 0 0 0");
             Assert.AreEqual(0, packet.Index);
             Assert.IsNull(packet.ItemVNumFilter);
+        }
+
+        [TestMethod]
+        public void PacketCBListReadsEveryVNumOfANameSearch()
+        {
+            var packet = (CBListPacket)Deserializer.Deserialize("c_blist  0 0 0 0 0 0 0 7 4 1012 2004 5038 13603");
+            Assert.AreEqual(7, packet.Unknown1);
+            Assert.AreEqual(4, packet.Unknown2);
+            CollectionAssert.AreEqual(new List<short> { 1012, 2004, 5038, 13603 }, packet.ItemVNumFilter);
         }
 
         [TestMethod]
