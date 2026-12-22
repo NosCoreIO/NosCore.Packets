@@ -72,6 +72,7 @@
 - [get](../src/NosCore.Packets/ClientPackets/Drops/GetPacket.cs) *InGame*
 
 ### Event
+- [arena](../src/NosCore.Packets/ClientPackets/Event/ArenaPacket.cs) *InGame*
 - [fb](../src/NosCore.Packets/ClientPackets/Event/FbPacket.cs) *InGame*
 - [mkraid](../src/NosCore.Packets/ClientPackets/Event/MkRaidPacket.cs) *InGame*
 - [raidopen](../src/NosCore.Packets/ClientPackets/Event/RaidopenPacket.cs) *InGame*
