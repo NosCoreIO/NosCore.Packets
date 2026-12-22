@@ -92,6 +92,16 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
+        public void TheFriendEntryOfThePlayerMenuAsksWithOne()
+        {
+            var ask = (NosCore.Packets.ClientPackets.Relations.FinsPacket)ClientSide.Deserialize("fins 1 1000002");
+
+            Assert.AreEqual(FinsPacketType.Requested, ask.Type);
+            Assert.AreEqual(1000002, ask.CharacterId);
+            Assert.AreEqual("fins 1 1000002", Serializer.Serialize(ask));
+        }
+
+        [TestMethod]
         public void AWopenLineWithAnEmptyFirstFieldCarriesTheWindowSecond()
         {
             var production = (WopenExtendedPacket)ClientSide.Deserialize("wopen  27 0 0 0");
