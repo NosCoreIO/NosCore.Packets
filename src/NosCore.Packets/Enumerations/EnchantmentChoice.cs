@@ -9,7 +9,7 @@ namespace NosCore.Packets.Enumerations
 {
     public enum EnchantmentChoice : byte
     {
-        Before = 1,
-        After = 2
+        After = 1,
+        Before = 2
     }
 }

@@ -67,7 +67,7 @@ namespace NosCore.Packets.Tests
         [TestMethod]
         public void TheEnchantmentChoiceAndTheLockNameTheFairy()
         {
-            var choice = (PrgbPacket)Deserializer.Deserialize("prgb 0 7 2");
+            var choice = (PrgbPacket)Deserializer.Deserialize("prgb 0 7 1");
             var fixedOption = (PrfixPacket)Deserializer.Deserialize("prfix 7 0");
 
             Assert.AreEqual((PocketType.Equipment, (short)7, EnchantmentChoice.After), (choice.Pocket, choice.Slot, choice.Choice));
@@ -125,7 +125,7 @@ namespace NosCore.Packets.Tests
                 OptionLevel = 3,
                 OptionType = 1,
                 OptionValue = 400,
-                YesPacket = new PrgbPacket { Pocket = PocketType.Equipment, Slot = 7, Choice = EnchantmentChoice.Before },
+                YesPacket = new PrgbPacket { Pocket = PocketType.Equipment, Slot = 7, Choice = EnchantmentChoice.After },
                 Message = (Game18NConstString)2718
             }));
         }
