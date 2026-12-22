@@ -29,7 +29,7 @@ namespace NosCore.Packets.Tests
             CollectionAssert.AreEqual(new[]
             {
                 "/", "0", ":", ";", "bldel", "blins", "btk", "c_close", "eqinfo", "fdel", "fins", "game_start",
-                "hero", "ncif", "npinfo", "pjoin", "pleave", "pulse", "qset", "req_info", "revival", "say", "snap"
+                "hero", "ncif", "npinfo", "pjoin", "pleave", "pulse", "qset", "req_info", "revival", "rxit", "say", "snap"
             }, headers);
         }
 
