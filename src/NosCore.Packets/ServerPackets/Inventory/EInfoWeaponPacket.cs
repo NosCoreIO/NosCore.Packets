@@ -81,8 +81,7 @@ namespace NosCore.Packets.ServerPackets.Inventory
         [PacketIndex(17)]
         public byte ShellOptionCount { get; set; }
 
-        // A non-zero value v adds a "Current Shell Level (v % 10/v / 10)" line. It is 62 or 81 to 88 on most traced
-        // items with options, 0 on others, and negative on a few bound ones, which is not settled.
+        // The highest level the shell can reach times ten plus its level, negative once its last level was dissolved.
         [PacketIndex(18)]
         public short ShellLevel { get; set; }
 
@@ -93,9 +92,8 @@ namespace NosCore.Packets.ServerPackets.Inventory
         [PacketIndex(20, IsOptional = true)]
         public byte? RuneUpgrade { get; set; }
 
-        // 0, or 1 on a few items with runes.
         [PacketIndex(21, IsOptional = true)]
-        public byte? Unknown2 { get; set; }
+        public bool? IsRuneDamaged { get; set; }
 
         [PacketIndex(22, IsOptional = true)]
         public byte? RuneCount { get; set; }

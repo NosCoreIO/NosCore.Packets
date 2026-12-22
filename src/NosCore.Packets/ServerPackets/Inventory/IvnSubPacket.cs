@@ -41,10 +41,10 @@ namespace NosCore.Packets.ServerPackets.Inventory
         public byte? SecondUpgrade { get; set; } = 0;
 
         [PacketIndex(5, IsOptional = true)]
-        public byte? Unknown5 { get; set; } = 0;
+        public byte? RuneLevel { get; set; } = 0;
 
         [PacketIndex(6, IsOptional = true)]
-        public short? Unknown6 { get; set; } = 0;
+        public short? ShellLevel { get; set; } = 0;
 
         // Equipment carries all seven fields, specialist cards and costumes five, and the other pockets four in a
         // one-slot ivn and three in a whole-pocket inv. The fields the pocket does not carry are cleared in place.
@@ -56,8 +56,8 @@ namespace NosCore.Packets.ServerPackets.Inventory
                 return shaped;
             }
 
-            shaped.Unknown5 = null;
-            shaped.Unknown6 = null;
+            shaped.RuneLevel = null;
+            shaped.ShellLevel = null;
             if (type is PocketType.Specialist or PocketType.Costume)
             {
                 return shaped;
