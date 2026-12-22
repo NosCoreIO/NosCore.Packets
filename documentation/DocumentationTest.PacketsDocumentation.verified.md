@@ -113,7 +113,7 @@
 - [escape](../src/NosCore.Packets/ClientPackets/Instance/EscapePacket.cs) *InGame*
 - [git](../src/NosCore.Packets/ClientPackets/Instance/GitPacket.cs) *InGame*
 - [rstart](../src/NosCore.Packets/ClientPackets/Instance/RStartPacket.cs) *InGame*
-- [rxit](../src/NosCore.Packets/ClientPackets/Instance/RxitPacket.cs) *InGame*
+- [rxit](../src/NosCore.Packets/ClientPackets/Instance/RxitPacket.cs) *InGame | WhileDead*
 - [sreq](../src/NosCore.Packets/ClientPackets/Instance/SreqPacket.cs) *InGame*
 - [taw](../src/NosCore.Packets/ClientPackets/Instance/TawPacket.cs) *InGame*
 - [wreq](../src/NosCore.Packets/ClientPackets/Instance/WreqPacket.cs) *InGame*
