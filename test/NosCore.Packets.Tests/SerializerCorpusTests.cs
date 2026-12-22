@@ -35,9 +35,8 @@ namespace NosCore.Packets.Tests
                 sb.AppendLine(line);
             }
 
-            // Pinned explicitly: DocumentationTest points Verify at another directory,
-            // so without this the snapshot resolves to a different path depending on
-            // which test ran first.
+            // Kept beside the test rather than in documentation/, where VerifyConfig
+            // points every other snapshot.
             var settings = new VerifySettings();
             settings.UseDirectory(SnapshotDirectory);
             return Verify(sb.ToString(), settings);

@@ -145,7 +145,6 @@ namespace NosCore.Packets.Tests
                         $"- [{packet.GetCustomAttribute<PacketHeaderAttribute>().NotNull().Identification}](../src/NosCore.Packets/ServerPackets/{packetGroup.Key}/{packet.Name}.cs) *{string.Join(" | ", ListScopes((packet.GetCustomAttributes(typeof(PacketHeaderAttribute))?.FirstOrDefault() as PacketHeaderAttribute)?.Scopes ?? Scope.Unknown))}*");
                 }
             }
-            Verifier.UseProjectRelativeDirectory("../../documentation");
             return Verifier.Verify(builder.ToString(), "md");
         }
 
