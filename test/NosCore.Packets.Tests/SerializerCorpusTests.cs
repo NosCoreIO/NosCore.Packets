@@ -35,8 +35,7 @@ namespace NosCore.Packets.Tests
                 sb.AppendLine(line);
             }
 
-            // Kept beside the test rather than in documentation/, where VerifyConfig
-            // points every other snapshot.
+            // Kept beside the test rather than in documentation/, the default VerifyConfig sets.
             var settings = new VerifySettings();
             settings.UseDirectory(SnapshotDirectory);
             return Verify(sb.ToString(), settings);
