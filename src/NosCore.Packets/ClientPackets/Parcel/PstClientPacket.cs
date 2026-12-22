@@ -30,10 +30,10 @@ namespace NosCore.Packets.ClientPackets.Parcel
         [PacketIndex(5)]
         public string? ReceiverName { get; set; }
 
-        [PacketIndex(6, IsOptional = true)]
+        [PacketIndex(6, IsOptional = true, EscapeSpaces = true, SpaceEscape = "\v")]
         public string? Title { get; set; }
 
-        [PacketIndex(7, IsOptional = true)]
+        [PacketIndex(7, IsOptional = true, EscapeSpaces = true, SpaceEscape = "\v")]
         public string? Text { get; set; }
     }
 }

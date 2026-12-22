@@ -38,7 +38,7 @@ namespace NosCore.Packets.ServerPackets.Parcel
         [PacketIndex(7)]
         public string? SenderName { get; set; }
 
-        [PacketIndex(8)]
+        [PacketIndex(8, EscapeSpaces = true, SpaceEscape = "\v")]
         public string? Title { get; set; }
 
         [PacketIndex(9, IsOptional = true, EscapeSpaces = true, SpaceEscape = "\v")]
