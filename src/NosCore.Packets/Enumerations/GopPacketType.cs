@@ -25,5 +25,7 @@ namespace NosCore.Packets.Enumerations
         MinilandInviteBlocked = 15,
         HatInVisible = 16,
         LockInterface = 17,
+        ToggleCooldown = 18,
+        ToggleHp = 19,
     }
 }
