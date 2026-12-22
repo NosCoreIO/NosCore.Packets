@@ -84,7 +84,7 @@ namespace NosCore.Packets.Tests
                 Options =
                 [
                     new FairyRollOptionSubPacket { Level = 3, Type = 1, Value = 400, Trend = OptionTrend.Higher },
-                    new FairyRollOptionSubPacket { Level = 12, Type = 6, Value = 30, Trend = OptionTrend.Unchanged }
+                    new FairyRollOptionSubPacket { Level = 2, IsLocked = true, Type = 6, Value = 30, Trend = OptionTrend.Unchanged }
                 ]
             }));
             Assert.AreEqual("pa_suc -1", Serializer.Serialize(new PaSucPacket { State = OptionWindowState.Reset }));
@@ -110,7 +110,7 @@ namespace NosCore.Packets.Tests
             Assert.AreEqual("ru_suc 1 3.1.80.0.1 2653 2411 4", Serializer.Serialize(new RuSucPacket
             {
                 IsUpgrade = true,
-                Rune = new EInfoRuneSubPacket { Type = 3, SubType = 1, FirstData = 80, SecondData = 0, Unknown = 1 },
+                Rune = new EInfoRuneSubPacket { Type = 3, SubType = 1, FirstData = 20, SecondData = 0, Level = 1 },
                 Message = (Game18NConstString)2653,
                 ItemVNum = 2411,
                 Level = 4

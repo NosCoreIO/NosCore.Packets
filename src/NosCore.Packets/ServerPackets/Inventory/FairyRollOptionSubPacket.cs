@@ -11,8 +11,20 @@ namespace NosCore.Packets.ServerPackets.Inventory
 {
     public class FairyRollOptionSubPacket : PacketBase
     {
-        [PacketIndex(0)]
         public byte Level { get; set; }
+
+        public bool IsLocked { get; set; }
+
+        [PacketIndex(0)]
+        public byte WireLevel
+        {
+            get => LockedOption.ToWire(Level, IsLocked);
+            set
+            {
+                Level = LockedOption.Level(value);
+                IsLocked = LockedOption.IsLocked(value);
+            }
+        }
 
         [PacketIndex(1)]
         public byte Type { get; set; }

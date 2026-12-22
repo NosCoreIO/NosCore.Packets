@@ -174,8 +174,8 @@ namespace NosCore.Packets.Tests
             Assert.AreEqual(((byte)1, (byte)16, 41, (short)2),
                 (sword.ShellOptions[0].Level, sword.ShellOptions[0].Type, sword.ShellOptions[0].Value, sword.ShellOptions[0].UpgradeBonus));
             Assert.AreEqual(((byte?)20, (byte?)7, 7), (sword.RuneUpgrade, sword.RuneCount, sword.Runes.NotNull().Count));
-            Assert.AreEqual(((byte)106, (byte)1, 16, 7732, (short)4),
-                (sword.Runes[6].Type, sword.Runes[6].SubType, sword.Runes[6].FirstData, sword.Runes[6].SecondData, sword.Runes[6].Unknown));
+            Assert.AreEqual(((byte)106, (byte)1, 4, 1933, (byte)4),
+                (sword.Runes[6].Type, sword.Runes[6].SubType, sword.Runes[6].FirstData, sword.Runes[6].SecondData, sword.Runes[6].Level));
             Assert.AreEqual((short)0, sword.PityGauge);
         }
 
