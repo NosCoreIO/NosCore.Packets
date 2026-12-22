@@ -71,6 +71,8 @@ namespace NosCore.Packets.Enumerations
         // icon; the answer itself is the question's yes packet.
         InstantCombatQuestionOpened = 508,
         RemoveLaurenaMorph = 513,
+        // The yes answer of the Sheep Farm raid's sign-up question.
+        SheepFarmJoin = 514,
         Wedding = 603,
         SearchHiddenTimeSpace = 700,
         MapTeleporter = 710,
