@@ -10,7 +10,7 @@
 - [ncif](../src/NosCore.Packets/ClientPackets/Battle/NcifPacket.cs) *InTrade | InGame | WhileDead*
 - [u_as](../src/NosCore.Packets/ClientPackets/Battle/UseAoeSkillPacket.cs) *InGame*
 - [ob_a](../src/NosCore.Packets/ClientPackets/Battle/UseIconFalconSkillPacket.cs) *InGame*
-- [u_s](../src/NosCore.Packets/ClientPackets/Battle/UseSkillPacket.cs) *InGame* - refused while Vehicled
+- [u_s](../src/NosCore.Packets/ClientPackets/Battle/UseSkillPacket.cs) *InGame*
 
 ### BattlePassGift
 - [bp_msel](../src/NosCore.Packets/ClientPackets/BattlePassGift/BpMselPacket.cs) *InGame*
