@@ -15,8 +15,9 @@ namespace NosCore.Packets.ServerPackets.UI
         [PacketIndex(0)]
         public WindowType Type { get; set; }
 
+        // Negative when a limited scroll opened the window, which then only takes bound gear.
         [PacketIndex(1)]
-        public byte Argument { get; set; }
+        public short Argument { get; set; }
 
         [PacketIndex(2)]
         // The NosBazaar window puts the hours left on the merchant medal here, up to 720.

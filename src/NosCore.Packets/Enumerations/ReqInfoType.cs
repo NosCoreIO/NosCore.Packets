@@ -11,6 +11,10 @@ namespace NosCore.Packets.Enumerations
         PlayerInfo = 1,
         NpcInfo = 5,
         MateInfo = 6,
-        ItemInfo = 12
+        ItemInfo = 12,
+
+        // Gear dropped into its upgrade window; the target is its equipment slot.
+        FairyOptions = 13,
+        ShellOptions = 14
     }
 }

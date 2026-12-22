@@ -36,12 +36,12 @@ namespace NosCore.Packets.ServerPackets.Inventory
         public short Upgrade { get; set; }
 
         [PacketIndex(4)]
-        public byte Unknown { get; set; }
+        public byte SecondUpgrade { get; set; }
 
         [PacketIndex(5)]
-        public byte Unknown1 { get; set; }
+        public byte RuneLevel { get; set; }
 
         [PacketIndex(6)]
-        public byte Unknown2 { get; set; }
+        public byte ShellLevel { get; set; }
     }
 }

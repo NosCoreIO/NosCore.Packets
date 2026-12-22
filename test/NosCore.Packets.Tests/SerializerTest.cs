@@ -1175,7 +1175,7 @@ namespace NosCore.Packets.Tests
                     FairyElement = 0,
                     FairyBooster = false,
                     FairyMorph = 0,
-                    ShowInEffect = false,
+                    HideSummonCircle = false,
                     Morph = 0,
                     WeaponUpgradeRareSubPacket = new UpgradeRareSubPacket(),
                     ArmorUpgradeRareSubPacket = new UpgradeRareSubPacket(),

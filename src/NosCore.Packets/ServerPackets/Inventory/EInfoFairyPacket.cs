@@ -61,10 +61,10 @@ namespace NosCore.Packets.ServerPackets.Inventory
         public long BoundCharacterId { get; set; }
 
         [PacketIndex(11)]
-        public byte Unknown4 { get; set; }
+        public bool IsRestored { get; set; }
 
         [PacketIndex(12)]
-        public byte Unknown5 { get; set; }
+        public bool IsOvercharged { get; set; }
 
         // The line of a fairy without options is one field shorter, all of its last fields 0, so which field it
         // leaves out is not settled.

@@ -394,7 +394,7 @@ namespace NosCore.Packets.Tests
             Assert.AreEqual("ivn 1 5.-9276.1.0", Serializer.Serialize(new IvnPacket
             {
                 Type = PocketType.Main,
-                IvnSubPackets = [new IvnSubPacket { Slot = 5, VNum = 9276, IsLimited = true, RareAmount = 1, UpgradeDesign = 0, SecondUpgrade = null, Unknown5 = null, Unknown6 = null }],
+                IvnSubPackets = [new IvnSubPacket { Slot = 5, VNum = 9276, IsLimited = true, RareAmount = 1, UpgradeDesign = 0, SecondUpgrade = null, RuneLevel = null, ShellLevel = null }],
             }));
         }
 

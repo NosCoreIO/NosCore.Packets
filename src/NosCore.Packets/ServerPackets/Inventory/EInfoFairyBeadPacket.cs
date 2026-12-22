@@ -41,12 +41,12 @@ namespace NosCore.Packets.ServerPackets.Inventory
         [PacketIndex(4, IsOptional = true)]
         public short? ElementRate { get; set; }
 
-        // The held fairy's own Unknown4, Unknown5 and options.
+        // The held fairy's own flags and options.
         [PacketIndex(5, IsOptional = true)]
-        public byte? Unknown { get; set; }
+        public bool? IsRestored { get; set; }
 
         [PacketIndex(6, IsOptional = true)]
-        public byte? Unknown2 { get; set; }
+        public bool? IsOvercharged { get; set; }
 
         [PacketIndex(7, IsOptional = true)]
         public byte? OptionCount { get; set; }

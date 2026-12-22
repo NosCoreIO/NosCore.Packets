@@ -80,7 +80,7 @@ namespace NosCore.Packets.Tests
                     new IvnSubPacket
                     {
                         Slot = slot, VNum = vnum, RareAmount = rareAmount, UpgradeDesign = upgradeDesign,
-                        SecondUpgrade = secondUpgrade, Unknown5 = null, Unknown6 = null,
+                        SecondUpgrade = secondUpgrade, RuneLevel = null, ShellLevel = null,
                     },
                 ],
             }));
@@ -95,8 +95,8 @@ namespace NosCore.Packets.Tests
                     Type = PocketType.Mount,
                     IvnSubPackets =
                     [
-                        new IvnSubPacket { Slot = 0, VNum = 9149, RareAmount = 1, UpgradeDesign = null, SecondUpgrade = null, Unknown5 = null, Unknown6 = null },
-                        new IvnSubPacket { Slot = 1, VNum = 13414, RareAmount = 1, UpgradeDesign = null, SecondUpgrade = null, Unknown5 = null, Unknown6 = null },
+                        new IvnSubPacket { Slot = 0, VNum = 9149, RareAmount = 1, UpgradeDesign = null, SecondUpgrade = null, RuneLevel = null, ShellLevel = null },
+                        new IvnSubPacket { Slot = 1, VNum = 13414, RareAmount = 1, UpgradeDesign = null, SecondUpgrade = null, RuneLevel = null, ShellLevel = null },
                     ],
                 }));
         }
@@ -251,7 +251,7 @@ namespace NosCore.Packets.Tests
                         new() { Slot = 1, VNum = 4283, SecondUpgrade = 0 },
                         new() { Slot = 2, VNum = 4115, IsLimited = true, SecondUpgrade = 0 },
                         new() { Slot = 3, VNum = -1, IsLimited = true, SecondUpgrade = 0 },
-                    }.Select(item => { item.Unknown5 = null; item.Unknown6 = null; return item; }).ToList(),
+                    }.Select(item => { item.RuneLevel = null; item.ShellLevel = null; return item; }).ToList(),
                 }));
         }
 

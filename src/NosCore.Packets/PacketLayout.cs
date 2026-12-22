@@ -155,6 +155,11 @@ namespace NosCore.Packets
                 PresentWhen = new FieldCondition(packetType, presentWhen.Field, presentWhen.Values, PresentWhen);
             }
 
+            foreach (var absentWhen in property.GetCustomAttributes<PacketAbsentWhenAttribute>())
+            {
+                PresentWhen = new FieldCondition(packetType, absentWhen.Field, absentWhen.Values, PresentWhen, negated: true);
+            }
+
             if (Type == typeof(Game18NArguments) && property.GetCustomAttribute<PacketFreeTextWhenAttribute>() is { } freeTextWhen)
             {
                 FreeTextWhen = new FieldCondition(packetType, freeTextWhen.Field, freeTextWhen.Values);
@@ -224,9 +229,11 @@ namespace NosCore.Packets
         private readonly Func<object, object?> _read;
         private readonly object[] _values;
         private readonly FieldCondition? _also;
+        private readonly bool _negated;
 
-        public FieldCondition(Type packetType, string field, object[] values, FieldCondition? also = null)
+        public FieldCondition(Type packetType, string field, object[] values, FieldCondition? also = null, bool negated = false)
         {
+            _negated = negated;
             _values = values;
             _also = also;
             if (packetType.GetProperty(field) is not { } property)
@@ -250,15 +257,7 @@ namespace NosCore.Packets
         public bool Holds(object packet)
         {
             var value = _read(packet);
-            foreach (var expected in _values)
-            {
-                if (Equals(expected, value))
-                {
-                    return _also?.Holds(packet) ?? true;
-                }
-            }
-
-            return false;
+            return Array.IndexOf(_values, value) >= 0 != _negated && (_also?.Holds(packet) ?? true);
         }
     }
 }

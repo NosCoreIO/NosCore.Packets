@@ -39,6 +39,14 @@ namespace NosCore.Packets.Enumerations
         FusionItem = 53,
         ApplyTattoo = 81,
         UpgradeTattoo = 82,
-        UpgradeTattooProtected = 85
+        CarveRune = 83,
+        CarveRunePremiumFortune = 84,
+        UpgradeTattooProtected = 85,
+        CarveRuneFortune = 86,
+        CarveRunePremium = 91,
+        UpgradeFairy = 95,
+        EnchantFairy = 96,
+        UpgradeShell = 104,
+        EngraveShell = 105
     }
 }

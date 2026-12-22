@@ -14,10 +14,10 @@ namespace NosCore.Packets.ServerPackets.Visibility
         public int Amount { get; set; }
 
         [PacketIndex(1)]
-        public bool IsQuestRelative { get; set; }
+        public byte Unknown { get; set; }
 
         [PacketIndex(2)]
-        public byte Unknown { get; set; }
+        public bool IsQuestRelative { get; set; }
 
         [PacketIndex(3)]
         public long Owner { get; set; }

@@ -64,7 +64,7 @@ namespace NosCore.Packets.ServerPackets.Visibility
         public byte FairyMorph { get; set; }
 
         [PacketIndex(13)]
-        public bool ShowInEffect { get; set; }
+        public bool HideSummonCircle { get; set; }
 
         [PacketIndex(14)]
         public int Morph { get; set; }

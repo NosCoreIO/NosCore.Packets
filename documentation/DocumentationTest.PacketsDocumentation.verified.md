@@ -177,6 +177,8 @@
 - [compl](../src/NosCore.Packets/ClientPackets/Player/ComplPacket.cs) *InGame*
 - [eqinfo](../src/NosCore.Packets/ClientPackets/Player/EquipmentInfoPacket.cs) *InTrade | InGame | WhileDead*
 - [npinfo](../src/NosCore.Packets/ClientPackets/Player/NpInfoPacket.cs) *InGame*
+- [prfix](../src/NosCore.Packets/ClientPackets/Player/PrfixPacket.cs) *InGame*
+- [prgb](../src/NosCore.Packets/ClientPackets/Player/PrgbPacket.cs) *InGame*
 - [rsfi](../src/NosCore.Packets/ClientPackets/Player/RsfiPacket.cs) *InGame*
 - [snap](../src/NosCore.Packets/ClientPackets/Player/SnapPacket.cs) *InTrade | InGame | WhileDead*
 - [tchange](../src/NosCore.Packets/ClientPackets/Player/TchangePacket.cs) *InGame*
@@ -410,10 +412,20 @@
 - [gold](../src/NosCore.Packets/ServerPackets/Inventory/GoldPacket.cs) *InGame*
 - [inv](../src/NosCore.Packets/ServerPackets/Inventory/InvPacket.cs) *InGame*
 - [ivn](../src/NosCore.Packets/ServerPackets/Inventory/IvnPacket.cs) *InGame*
+- [pa_compl2](../src/NosCore.Packets/ServerPackets/Inventory/PaCompl2Packet.cs) *InGame*
+- [pa_compl3](../src/NosCore.Packets/ServerPackets/Inventory/PaCompl3Packet.cs) *InGame*
+- [pa_compl](../src/NosCore.Packets/ServerPackets/Inventory/PaComplPacket.cs) *InGame*
+- [pa_fix](../src/NosCore.Packets/ServerPackets/Inventory/PaFixPacket.cs) *InGame*
 - [pairy](../src/NosCore.Packets/ServerPackets/Inventory/PairyPacket.cs) *InGame*
+- [pa_suc](../src/NosCore.Packets/ServerPackets/Inventory/PaSucPacket.cs) *InGame*
 - [pslinfo](../src/NosCore.Packets/ServerPackets/Inventory/PslInfoPacket.cs) *InGame*
+- [ru_msg](../src/NosCore.Packets/ServerPackets/Inventory/RuMsgPacket.cs) *InGame*
+- [ru_suc](../src/NosCore.Packets/ServerPackets/Inventory/RuSucPacket.cs) *InGame*
+- [sc_compl2](../src/NosCore.Packets/ServerPackets/Inventory/ScCompl2Packet.cs) *InGame*
+- [sc_compl](../src/NosCore.Packets/ServerPackets/Inventory/ScComplPacket.cs) *InGame*
 - [get](../src/NosCore.Packets/ServerPackets/Inventory/ServerGetPacket.cs) *InGame*
 - [slinfo](../src/NosCore.Packets/ServerPackets/Inventory/SlInfoPacket.cs) *InGame*
+- [su_suc](../src/NosCore.Packets/ServerPackets/Inventory/SuSucPacket.cs) *InGame*
 
 ### Login
 - [failc](../src/NosCore.Packets/ServerPackets/Login/FailcPacket.cs) *OnLoginScreen*

@@ -39,6 +39,17 @@ namespace NosCore.Packets.Enumerations
 
         // Sent by the protected tattoo upgrade window that wopen 85 opens: the pocket field is always 3
         // and the slot field the tattoo's skill vnum.
-        UpgradeTattooProtected = 85
+        UpgradeTattooProtected = 85,
+
+        // The rune windows. The pocket field carries the action, then come the gear's pocket and slot.
+        CarveRune = 83,
+        CarveRunePremiumFortune = 84,
+        CarveRuneFortune = 86,
+        CarveRunePremium = 91,
+
+        UpgradeFairy = 95,
+        EnchantFairy = 96,
+        UpgradeShell = 104,
+        EngraveShell = 105
     }
 }

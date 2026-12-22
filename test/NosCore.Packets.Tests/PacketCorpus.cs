@@ -87,7 +87,10 @@ namespace NosCore.Packets.Tests
             {
                 if (property.GetCustomAttributes<PacketPresentWhenAttribute>().Any(presentWhen =>
                         type.GetProperty(presentWhen.Field) is { } field
-                        && !presentWhen.Values.Any(expected => Equals(expected, field.GetValue(instance)))))
+                        && !presentWhen.Values.Any(expected => Equals(expected, field.GetValue(instance))))
+                    || property.GetCustomAttributes<PacketAbsentWhenAttribute>().Any(absentWhen =>
+                        type.GetProperty(absentWhen.Field) is { } other
+                        && absentWhen.Values.Any(expected => Equals(expected, other.GetValue(instance)))))
                 {
                     property.SetValue(instance, null);
                 }

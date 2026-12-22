@@ -35,8 +35,8 @@ namespace NosCore.Packets.ServerPackets.Inventory
         [PacketIndex(2)]
         public int Value { get; set; }
 
-        // From -2 to 2, mostly 0. A shell shown in a chat link (sayitemt) has its options without it: "1.11.7".
+        // What the shell upgrade added, negative when a major failure took it. A shell shown in a chat link (sayitemt) has its options without it: "1.11.7".
         [PacketIndex(3, IsOptional = true)]
-        public short? Unknown { get; set; } = 0;
+        public short? UpgradeBonus { get; set; } = 0;
     }
 }
