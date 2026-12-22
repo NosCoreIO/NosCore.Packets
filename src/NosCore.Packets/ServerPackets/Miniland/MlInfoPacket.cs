@@ -36,7 +36,7 @@ namespace NosCore.Packets.ServerPackets.Miniland
         [PacketIndex(7)] 
         public short WelcomeMusicInfo2 { get; set; } = 3800;
 
-        [PacketIndex(8)] 
+        [PacketIndex(8, EscapeSpaces = true)]
         public string MinilandWelcomeMessage { get; set; } = ((short)Game18NConstString.Welcome).ToString();
     }
 }
