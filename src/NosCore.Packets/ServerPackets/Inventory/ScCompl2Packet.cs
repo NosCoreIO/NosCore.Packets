@@ -24,7 +24,7 @@ namespace NosCore.Packets.ServerPackets.Inventory
         public int OptionValue { get; set; }
 
         [PacketIndex(3)]
-        public short UpgradeBonus { get; set; }
+        public short UpgradeCount { get; set; }
 
         [PacketIndex(4)]
         public bool IsArmor { get; set; }

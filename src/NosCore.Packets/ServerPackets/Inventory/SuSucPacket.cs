@@ -29,7 +29,7 @@ namespace NosCore.Packets.ServerPackets.Inventory
         [PacketIndex(4, IsOptional = true)]
         public List<EInfoShellOptionSubPacket>? Options { get; set; }
 
-        // The part of the success rate the shell still has, 100 until major failures lower it.
+        // The part of the success rate the grades that can still rise hold: 100 while every one of them is open.
         [PacketIndex(5, IsOptional = true)]
         public byte? SuccessShare { get; set; }
     }

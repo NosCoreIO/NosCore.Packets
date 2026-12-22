@@ -99,7 +99,7 @@ namespace NosCore.Packets.Tests
                 IsArmor = false,
                 Level = 3,
                 OptionCount = 1,
-                Options = [new EInfoShellOptionSubPacket { Level = 4, Type = 1, Value = 120, UpgradeBonus = 2 }],
+                Options = [new EInfoShellOptionSubPacket { Level = 4, Type = 1, Value = 120, UpgradeCount = 2 }],
                 SuccessShare = 90
             }));
         }

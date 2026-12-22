@@ -213,7 +213,7 @@ namespace NosCore.Packets.Tests
             var shell = (EInfoShellPacket)ClientSide.Deserialize("e_info 9 575 74 7 500 2 1.11.7 2.28.8");
 
             Assert.AreEqual(((byte)1, (byte)11, 7, (short?)null),
-                (shell.ShellOptions.NotNull()[0].Level, shell.ShellOptions[0].Type, shell.ShellOptions[0].Value, shell.ShellOptions[0].UpgradeBonus));
+                (shell.ShellOptions.NotNull()[0].Level, shell.ShellOptions[0].Type, shell.ShellOptions[0].Value, shell.ShellOptions[0].UpgradeCount));
         }
 
         [TestMethod]
