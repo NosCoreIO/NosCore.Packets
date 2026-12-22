@@ -11,7 +11,6 @@ using NosCore.Shared.Enumerations;
 namespace NosCore.Packets.ClientPackets.Battle
 {
     [PacketHeader("u_s", Scope.InGame)]
-    [RefusedWhile(SenderState.Vehicled)]
     public class UseSkillPacket : PacketBase
     {
         [PacketIndex(0)]
