@@ -20,8 +20,14 @@ namespace NosCore.Packets.ServerPackets.Inventory
         [PacketIndex(1)]
         public byte OptionType { get; set; }
 
-        [PacketIndex(2)]
         public int OptionValue { get; set; }
+
+        [PacketIndex(2)]
+        public int WireOptionValue
+        {
+            get => FairyOptionValue.ToWire(OptionType, OptionValue);
+            set => OptionValue = FairyOptionValue.FromWire(OptionType, value);
+        }
 
         [PacketIndex(3)]
         public IPacket? YesPacket { get; set; }

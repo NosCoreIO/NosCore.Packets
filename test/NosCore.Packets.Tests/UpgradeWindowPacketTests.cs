@@ -83,7 +83,7 @@ namespace NosCore.Packets.Tests
                 OptionCount = 2,
                 Options =
                 [
-                    new FairyRollOptionSubPacket { Level = 3, Type = 1, Value = 40, Trend = OptionTrend.Higher },
+                    new FairyRollOptionSubPacket { Level = 3, Type = 1, Value = 400, Trend = OptionTrend.Higher },
                     new FairyRollOptionSubPacket { Level = 12, Type = 6, Value = 30, Trend = OptionTrend.Unchanged }
                 ]
             }));
@@ -124,7 +124,7 @@ namespace NosCore.Packets.Tests
             {
                 OptionLevel = 3,
                 OptionType = 1,
-                OptionValue = 40,
+                OptionValue = 400,
                 YesPacket = new PrgbPacket { Pocket = PocketType.Equipment, Slot = 7, Choice = EnchantmentChoice.Before },
                 Message = (Game18NConstString)2718
             }));
