@@ -18,7 +18,7 @@ namespace NosCore.Packets.ClientPackets.CharacterSelectionScreen
         public byte Slot { get; set; }
 
         [PacketIndex(1)]
-        [StringLength(15, MinimumLength = 3)]
+        [StringLength(14, MinimumLength = 4)]
         public required string Name { get; set; }
     }
 }

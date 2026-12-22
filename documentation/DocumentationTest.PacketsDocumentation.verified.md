@@ -198,6 +198,9 @@
 - [fl](../src/NosCore.Packets/ClientPackets/Relations/FlPacket.cs) *InGame*
 - [reloadfinfo](../src/NosCore.Packets/ClientPackets/Relations/ReloadFinfoPacket.cs) *InTrade | InGame*
 
+### SheepFarm
+- [sh](../src/NosCore.Packets/ClientPackets/SheepFarm/ShPacket.cs) *InGame*
+
 ### Shops
 - [buy](../src/NosCore.Packets/ClientPackets/Shops/BuyPacket.cs) *InGame*
 - [c_close](../src/NosCore.Packets/ClientPackets/Shops/CClosePacket.cs) *OnCharacterScreen | InTrade | InGame | WhileDead*
@@ -553,6 +556,11 @@
 - [finfo](../src/NosCore.Packets/ServerPackets/Relations/FinfoPacket.cs) *InGame*
 - [finfo_sub_packets](../src/NosCore.Packets/ServerPackets/Relations/FinfoSubPackets.cs) *InGame*
 - [finit](../src/NosCore.Packets/ServerPackets/Relations/FinitPacket.cs) *InGame*
+
+### SheepFarm
+- [sh_c](../src/NosCore.Packets/ServerPackets/SheepFarm/ShClosePacket.cs) *InGame*
+- [sh_o](../src/NosCore.Packets/ServerPackets/SheepFarm/ShOpenPacket.cs) *InGame*
+- [srlst](../src/NosCore.Packets/ServerPackets/SheepFarm/SrlstPacket.cs) *InGame*
 
 ### Shop
 - [ishop](../src/NosCore.Packets/ServerPackets/Shop/IshopPacket.cs) *InGame*

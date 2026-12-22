@@ -15,7 +15,7 @@ namespace NosCore.Packets.ClientPackets.CharacterSelectionScreen
     public class CharNewPacket : PacketBase
     {
         [PacketIndex(0)]
-        [StringLength(15, MinimumLength = 3)]
+        [StringLength(14, MinimumLength = 4)]
         public required string Name { get; set; }
 
         [PacketIndex(1)]
