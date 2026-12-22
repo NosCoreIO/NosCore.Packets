@@ -23,6 +23,9 @@ namespace NosCore.Packets.Enumerations
         FreezeTimer = 8,
         TextInput = 10,
         CancelTarget = 11,
+        // Opens the shop menu of the shoptype.dat list named by Value. Its buttons send the n_run an NPC's
+        // shop menu sends, addressed to Argument (a visual type) and EntityId.
+        ShopTypeMenu = 12,
         Unknow4 = 15,
         // A pet that could not pick an item up because the inventory is full.
         MatePickUpRefused = 16,
