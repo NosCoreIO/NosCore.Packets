@@ -43,7 +43,7 @@ namespace NosCore.Packets.Tests
             {
                 typeof(SeparatorProbePacket), typeof(DottedProbePacket),
                 typeof(ScpPacket), typeof(ScnPacket), typeof(InPacket),
-                typeof(PinitPacket), typeof(MlintroPacket), typeof(MlInfoBrPacket),
+                typeof(PinitPacket), typeof(MlintroPacket), typeof(MlInfoBrPacket), typeof(MlinfoPacket),
                 typeof(EInfoNpcMonsterPacket)
             });
 
@@ -117,6 +117,10 @@ namespace NosCore.Packets.Tests
             StringAssert.Contains(
                 Serializer.Serialize(new MlInfoBrPacket { Name = "Bob", MinilandMessage = "hello there" }),
                 "hello^there");
+
+            StringAssert.EndsWith(
+                Serializer.Serialize(new MlinfoPacket { MinilandWelcomeMessage = "Hello friends come in" }),
+                " Hello^friends^come^in");
 
             StringAssert.Contains(
                 Serializer.Serialize(new EInfoNpcMonsterPacket { Name = "Mother Cuby" }),
