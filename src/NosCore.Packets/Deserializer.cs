@@ -28,6 +28,7 @@ namespace NosCore.Packets
             Layout = layout;
             Create = create;
             FirstFieldDefault = firstFieldDefault;
+            KeepsVerticalTabs = layout.Fields.Any(f => f.Index.EscapeSpaces && f.Index.SpaceEscape == "\v");
         }
 
         public int PropertyAmount { get; set; }
@@ -49,6 +50,8 @@ namespace NosCore.Packets
         internal PacketField? FirstField { get; init; }
 
         internal Lazy<object?> FirstFieldDefault { get; }
+
+        internal bool KeepsVerticalTabs { get; }
     }
 
     public static class TypeExtension
@@ -410,17 +413,31 @@ namespace NosCore.Packets
         // A packet's tokens are the runs of non-blank characters, with an empty token for every further blank
         // between two of them or closing the line ("a  b " is "a", "", "b", ""); a blank opening the line is not one.
         // A carriage return is not a blank: it separates two texts that each keep their spaces (rbr's title and
-        // description).
-        private static string[] Tokenize(string content)
+        // description). A vertical tab separates the fields of a login line, but stands for a space in a text the
+        // client writes it into (a note's title and message), so it is no blank in a packet holding such a text.
+        private static string[] Tokenize(string content, bool keepsVerticalTabs = false)
         {
-            var tokens = content.Contains('\r') ? content.Split(BlanksButCarriageReturn) : content.Split((char[]?)null);
+            var blanks = (content.Contains('\r'), keepsVerticalTabs) switch
+            {
+                (true, true) => BlanksButCarriageReturnAndVerticalTab,
+                (true, false) => BlanksButCarriageReturn,
+                (false, true) => BlanksButVerticalTab,
+                _ => null
+            };
+            var tokens = content.Split(blanks);
             return tokens[0].Length == 0 ? tokens[1..] : tokens;
         }
 
-        private static readonly char[] BlanksButCarriageReturn = Enumerable.Range(0, char.MaxValue + 1)
+        private static char[] BlanksBut(params char[] kept) => Enumerable.Range(0, char.MaxValue + 1)
             .Select(code => (char)code)
-            .Where(character => char.IsWhiteSpace(character) && character != '\r')
+            .Where(character => char.IsWhiteSpace(character) && !kept.Contains(character))
             .ToArray();
+
+        private static readonly char[] BlanksButCarriageReturn = BlanksBut('\r');
+
+        private static readonly char[] BlanksButVerticalTab = BlanksBut('\v');
+
+        private static readonly char[] BlanksButCarriageReturnAndVerticalTab = BlanksBut('\r', '\v');
 
         // The tokens a packet read from the given parts would have, had they been joined with spaces and tokenized.
         private static string[] Tokenize(string[] parts) => parts.Length > 0 && parts[0].Length == 0 ? parts[1..] : parts;
@@ -523,7 +540,7 @@ namespace NosCore.Packets
         }
 
         private object DeserializeIPacket(TypeCreator dic, string packetContent, bool includesKeepAliveIdentity, bool hasHeader) =>
-            DeserializeIPacket(dic, Tokenize(packetContent), (hasHeader ? 1 : 0) + (includesKeepAliveIdentity ? 1 : 0), hasHeader);
+            DeserializeIPacket(dic, Tokenize(packetContent, dic.KeepsVerticalTabs), (hasHeader ? 1 : 0) + (includesKeepAliveIdentity ? 1 : 0), hasHeader);
 
         private object DeserializeIPacket(TypeCreator dic, string[] tokens, int start, bool hasHeader)
         {
