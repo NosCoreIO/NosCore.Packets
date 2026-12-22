@@ -769,6 +769,11 @@ namespace NosCore.Packets
                     return fields == "-1" ? null : Read($"{field.Index.EmbeddedHeader} {fields.Replace('^', ' ')}", nested: false);
                 case FieldKind.AnyPacket:
                     var embedded = matches[currentIndex++];
+                    if (embedded == "-1")
+                    {
+                        return null;
+                    }
+
                     if (embedded.StartsWith('#'))
                     {
                         return Read(embedded, nested: true);

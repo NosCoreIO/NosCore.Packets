@@ -9,6 +9,7 @@ using System.Globalization;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using NosCore.Packets.Attributes;
 using NosCore.Packets.Enumerations;
+using NosCore.Packets.ServerPackets.Inventory;
 using NosCore.Packets.ServerPackets.Player;
 
 namespace NosCore.Packets.Tests
@@ -23,14 +24,27 @@ namespace NosCore.Packets.Tests
         private static readonly Serializer Serializer = new(new[]
         {
             typeof(StpPacket), typeof(Stp2Packet), typeof(StatPacket), typeof(JoinedListProbePacket), typeof(SpanProbePacket),
+            typeof(RuMsgPacket),
         });
 
         private static readonly Deserializer Deserializer = new(new[]
         {
             typeof(StpPacket), typeof(Stp2Packet), typeof(StpSubPacket), typeof(StatPacket), typeof(JoinedListProbePacket),
             typeof(JoinedListProbeSubPacket), typeof(CountProbePacket),
-            typeof(SpanProbePacket), typeof(SpanProbeSubPacket),
+            typeof(SpanProbePacket), typeof(SpanProbeSubPacket), typeof(RuMsgPacket),
+            typeof(EInfoRuneSubPacket),
         });
+
+        [TestMethod]
+        public void AQuestionWithNoAnswerPacketReadsBackWithoutOne()
+        {
+            var line = Serializer.Serialize(new RuMsgPacket { Rune = new EInfoRuneSubPacket { Type = 3, SubType = 1, FirstData = 20, Level = 1 } });
+
+            var question = (RuMsgPacket)Deserializer.Deserialize(line);
+
+            Assert.IsNull(question.YesPacket);
+            Assert.AreEqual(line, Serializer.Serialize(question));
+        }
 
         [TestMethod]
         public void AListOfMoreThanAHundredAndTwentySevenItemsReadsWhole()
