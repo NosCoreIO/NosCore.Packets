@@ -48,9 +48,9 @@ namespace NosCore.Packets.Tests
         {
             var packet = (UpgradePacket)Deserializer.Deserialize("up_gr 86 4 0 9 1 0");
 
-            Assert.AreEqual((byte)4, (byte)packet.InventoryType);
-            Assert.AreEqual((short)PocketType.Equipment, packet.Slot);
-            Assert.AreEqual((short)9, packet.RuneGearSlot);
+            Assert.AreEqual(RuneAction.CarveWithFortuneScroll, packet.RuneAction);
+            Assert.AreEqual(PocketType.Equipment, packet.InventoryType);
+            Assert.AreEqual((short)9, packet.Slot);
             Assert.AreEqual((short)0, packet.WindowArgument);
         }
 

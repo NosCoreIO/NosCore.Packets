@@ -15,37 +15,37 @@ namespace NosCore.Packets.ClientPackets.Player
         [PacketIndex(0)]
         public UpgradePacketType UpgradeType { get; set; }
 
-        [PacketIndex(1)]
+        // What the rune windows were asked to do; no other window sends it.
+        [PacketIndex(1, IsOptional = true)]
+        [PacketPresentWhen(nameof(UpgradeType), UpgradePacketType.CarveRune, UpgradePacketType.CarveRunePremiumFortune, UpgradePacketType.CarveRuneFortune, UpgradePacketType.CarveRunePremium)]
+        public RuneAction? RuneAction { get; set; }
+
+        [PacketIndex(2)]
         public PocketType InventoryType { get; set; }
 
         // A tattoo's skill vnum in the tattoo upgrade window, hence wider than a pocket slot.
-        [PacketIndex(2)]
+        [PacketIndex(3)]
         public short Slot { get; set; }
-
-        [PacketIndex(3, IsOptional = true)]
-        [PacketAbsentWhen(nameof(UpgradeType), UpgradePacketType.CarveRune, UpgradePacketType.CarveRunePremiumFortune, UpgradePacketType.CarveRuneFortune, UpgradePacketType.CarveRunePremium,
-            UpgradePacketType.UpgradeFairy, UpgradePacketType.EnchantFairy, UpgradePacketType.UpgradeShell, UpgradePacketType.EngraveShell)]
-        public PocketType? InventoryType2 { get; set; }
 
         [PacketIndex(4, IsOptional = true)]
         [PacketAbsentWhen(nameof(UpgradeType), UpgradePacketType.CarveRune, UpgradePacketType.CarveRunePremiumFortune, UpgradePacketType.CarveRuneFortune, UpgradePacketType.CarveRunePremium,
             UpgradePacketType.UpgradeFairy, UpgradePacketType.EnchantFairy, UpgradePacketType.UpgradeShell, UpgradePacketType.EngraveShell)]
-        public byte? Slot2 { get; set; }
+        public PocketType? InventoryType2 { get; set; }
 
         [PacketIndex(5, IsOptional = true)]
         [PacketAbsentWhen(nameof(UpgradeType), UpgradePacketType.CarveRune, UpgradePacketType.CarveRunePremiumFortune, UpgradePacketType.CarveRuneFortune, UpgradePacketType.CarveRunePremium,
             UpgradePacketType.UpgradeFairy, UpgradePacketType.EnchantFairy, UpgradePacketType.UpgradeShell, UpgradePacketType.EngraveShell)]
-        public PocketType? CellonInventoryType { get; set; }
+        public byte? Slot2 { get; set; }
 
         [PacketIndex(6, IsOptional = true)]
         [PacketAbsentWhen(nameof(UpgradeType), UpgradePacketType.CarveRune, UpgradePacketType.CarveRunePremiumFortune, UpgradePacketType.CarveRuneFortune, UpgradePacketType.CarveRunePremium,
             UpgradePacketType.UpgradeFairy, UpgradePacketType.EnchantFairy, UpgradePacketType.UpgradeShell, UpgradePacketType.EngraveShell)]
-        public byte? CellonSlot { get; set; }
+        public PocketType? CellonInventoryType { get; set; }
 
-        // In a rune window InventoryType is the action and Slot the gear's pocket.
         [PacketIndex(7, IsOptional = true)]
-        [PacketPresentWhen(nameof(UpgradeType), UpgradePacketType.CarveRune, UpgradePacketType.CarveRunePremiumFortune, UpgradePacketType.CarveRuneFortune, UpgradePacketType.CarveRunePremium)]
-        public short? RuneGearSlot { get; set; }
+        [PacketAbsentWhen(nameof(UpgradeType), UpgradePacketType.CarveRune, UpgradePacketType.CarveRunePremiumFortune, UpgradePacketType.CarveRuneFortune, UpgradePacketType.CarveRunePremium,
+            UpgradePacketType.UpgradeFairy, UpgradePacketType.EnchantFairy, UpgradePacketType.UpgradeShell, UpgradePacketType.EngraveShell)]
+        public byte? CellonSlot { get; set; }
 
         // 1 from a rune window, 0 from the fairy enchantment one.
         [PacketIndex(8, IsOptional = true)]
