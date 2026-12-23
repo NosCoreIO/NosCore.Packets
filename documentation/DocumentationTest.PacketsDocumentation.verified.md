@@ -426,6 +426,7 @@
 - [get](../src/NosCore.Packets/ServerPackets/Inventory/ServerGetPacket.cs) *InGame*
 - [slinfo](../src/NosCore.Packets/ServerPackets/Inventory/SlInfoPacket.cs) *InGame*
 - [su_suc](../src/NosCore.Packets/ServerPackets/Inventory/SuSucPacket.cs) *InGame*
+- [zi_suc](../src/NosCore.Packets/ServerPackets/Inventory/ZiSucPacket.cs) *InGame*
 
 ### Login
 - [failc](../src/NosCore.Packets/ServerPackets/Login/FailcPacket.cs) *OnLoginScreen*
@@ -583,6 +584,7 @@
 - [pflag](../src/NosCore.Packets/ServerPackets/Shop/PflagPacket.cs) *InGame*
 - [pidx](../src/NosCore.Packets/ServerPackets/Shop/PidxPacket.cs) *InGame*
 - [pidx_sub_packet](../src/NosCore.Packets/ServerPackets/Shop/PidxSubPacket.cs) *InGame*
+- [shop_cont](../src/NosCore.Packets/ServerPackets/Shop/ShopContPacket.cs) *InGame*
 - [shop_end](../src/NosCore.Packets/ServerPackets/Shop/ShopEndPacket.cs) *InGame*
 - [shop](../src/NosCore.Packets/ServerPackets/Shop/ShopPacket.cs) *InGame*
 - [s_memoi2](../src/NosCore.Packets/ServerPackets/Shop/SMemoi2Packet.cs) *InGame*

@@ -34,12 +34,16 @@ namespace NosCore.Packets.ClientPackets.Player
 
         [PacketIndex(5, IsOptional = true)]
         [PacketAbsentWhen(nameof(UpgradeType), UpgradePacketType.CarveRune, UpgradePacketType.CarveRunePremiumFortune, UpgradePacketType.CarveRuneFortune, UpgradePacketType.CarveRunePremium,
-            UpgradePacketType.UpgradeFairy, UpgradePacketType.EnchantFairy, UpgradePacketType.UpgradeShell, UpgradePacketType.EngraveShell, UpgradePacketType.CellonItem)]
+            UpgradePacketType.UpgradeFairy, UpgradePacketType.EnchantFairy, UpgradePacketType.UpgradeShell, UpgradePacketType.EngraveShell, UpgradePacketType.CellonItem,
+            UpgradePacketType.UpgradeItem, UpgradePacketType.UpgradeItemProtected, UpgradePacketType.UpgradeItemGoldScroll, UpgradePacketType.RarifyItem, UpgradePacketType.RarifyItemProtected,
+            UpgradePacketType.UpgradeSpNoProtection, UpgradePacketType.UpgradeSpProtected, UpgradePacketType.UpgradeSpProtected2, UpgradePacketType.UpgradeSpChiken, UpgradePacketType.UpgradeSpPyjama, UpgradePacketType.UpgradeSpPirate)]
         public PocketType? InventoryType2 { get; set; }
 
         [PacketIndex(6, IsOptional = true)]
         [PacketAbsentWhen(nameof(UpgradeType), UpgradePacketType.CarveRune, UpgradePacketType.CarveRunePremiumFortune, UpgradePacketType.CarveRuneFortune, UpgradePacketType.CarveRunePremium,
-            UpgradePacketType.UpgradeFairy, UpgradePacketType.EnchantFairy, UpgradePacketType.UpgradeShell, UpgradePacketType.EngraveShell, UpgradePacketType.CellonItem)]
+            UpgradePacketType.UpgradeFairy, UpgradePacketType.EnchantFairy, UpgradePacketType.UpgradeShell, UpgradePacketType.EngraveShell, UpgradePacketType.CellonItem,
+            UpgradePacketType.UpgradeItem, UpgradePacketType.UpgradeItemProtected, UpgradePacketType.UpgradeItemGoldScroll, UpgradePacketType.RarifyItem, UpgradePacketType.RarifyItemProtected,
+            UpgradePacketType.UpgradeSpNoProtection, UpgradePacketType.UpgradeSpProtected, UpgradePacketType.UpgradeSpProtected2, UpgradePacketType.UpgradeSpChiken, UpgradePacketType.UpgradeSpPyjama, UpgradePacketType.UpgradeSpPirate)]
         public byte? Slot2 { get; set; }
 
         [PacketIndex(7, IsOptional = true)]
@@ -47,13 +51,11 @@ namespace NosCore.Packets.ClientPackets.Player
         public byte? CellonBox { get; set; }
 
         [PacketIndex(8, IsOptional = true)]
-        [PacketAbsentWhen(nameof(UpgradeType), UpgradePacketType.CarveRune, UpgradePacketType.CarveRunePremiumFortune, UpgradePacketType.CarveRuneFortune, UpgradePacketType.CarveRunePremium,
-            UpgradePacketType.UpgradeFairy, UpgradePacketType.EnchantFairy, UpgradePacketType.UpgradeShell, UpgradePacketType.EngraveShell)]
+        [PacketPresentWhen(nameof(UpgradeType), UpgradePacketType.CellonItem)]
         public PocketType? CellonInventoryType { get; set; }
 
         [PacketIndex(9, IsOptional = true)]
-        [PacketAbsentWhen(nameof(UpgradeType), UpgradePacketType.CarveRune, UpgradePacketType.CarveRunePremiumFortune, UpgradePacketType.CarveRuneFortune, UpgradePacketType.CarveRunePremium,
-            UpgradePacketType.UpgradeFairy, UpgradePacketType.EnchantFairy, UpgradePacketType.UpgradeShell, UpgradePacketType.EngraveShell)]
+        [PacketPresentWhen(nameof(UpgradeType), UpgradePacketType.CellonItem)]
         public byte? CellonSlot { get; set; }
 
         // How many cellons the stack holds, not how many are used.
@@ -67,14 +69,33 @@ namespace NosCore.Packets.ClientPackets.Player
             UpgradePacketType.EnchantFairy)]
         public byte? Unknown { get; set; }
 
-        // The first argument of the wopen that opened the window, sent back.
+        // How many of the item the window took; always 1 for gear and cards.
         [PacketIndex(12, IsOptional = true)]
+        [PacketPresentWhen(nameof(UpgradeType), UpgradePacketType.UpgradeItem, UpgradePacketType.UpgradeItemProtected, UpgradePacketType.UpgradeItemGoldScroll,
+            UpgradePacketType.UpgradeSpNoProtection, UpgradePacketType.UpgradeSpProtected, UpgradePacketType.UpgradeSpProtected2, UpgradePacketType.UpgradeSpChiken, UpgradePacketType.UpgradeSpPyjama, UpgradePacketType.UpgradeSpPirate)]
+        public short? Amount { get; set; }
+
+        // The first argument of the wopen that opened the window, sent back.
+        [PacketIndex(13, IsOptional = true)]
         [PacketPresentWhen(nameof(UpgradeType), UpgradePacketType.CarveRune, UpgradePacketType.CarveRunePremiumFortune, UpgradePacketType.CarveRuneFortune, UpgradePacketType.CarveRunePremium,
-            UpgradePacketType.UpgradeFairy, UpgradePacketType.EnchantFairy, UpgradePacketType.UpgradeShell, UpgradePacketType.EngraveShell)]
+            UpgradePacketType.UpgradeFairy, UpgradePacketType.EnchantFairy, UpgradePacketType.UpgradeShell, UpgradePacketType.EngraveShell,
+            UpgradePacketType.UpgradeItem, UpgradePacketType.UpgradeItemProtected, UpgradePacketType.UpgradeItemGoldScroll, UpgradePacketType.RarifyItem, UpgradePacketType.RarifyItemProtected,
+            UpgradePacketType.UpgradeSpNoProtection, UpgradePacketType.UpgradeSpProtected, UpgradePacketType.UpgradeSpProtected2)]
         public short? WindowArgument { get; set; }
 
+        // Set by the "Max. Upgrade" button. The client tries again on each shop_cont.
+        [PacketIndex(14, IsOptional = true)]
+        [PacketPresentWhen(nameof(UpgradeType), UpgradePacketType.UpgradeItem, UpgradePacketType.UpgradeItemProtected, UpgradePacketType.UpgradeItemGoldScroll,
+            UpgradePacketType.UpgradeSpNoProtection, UpgradePacketType.UpgradeSpProtected, UpgradePacketType.UpgradeSpProtected2)]
+        public bool? RepeatUntilSuccess { get; set; }
+
+        // The rarity automatic bets stop at; 0 for a single bet.
+        [PacketIndex(15, IsOptional = true)]
+        [PacketPresentWhen(nameof(UpgradeType), UpgradePacketType.RarifyItem, UpgradePacketType.RarifyItemProtected)]
+        public byte? TargetRarity { get; set; }
+
         // The option the enchantment leaves alone, from 1; 0 for none.
-        [PacketIndex(13, IsOptional = true)]
+        [PacketIndex(16, IsOptional = true)]
         [PacketPresentWhen(nameof(UpgradeType), UpgradePacketType.EnchantFairy)]
         public byte? KeptOption { get; set; }
     }
