@@ -19,7 +19,7 @@ namespace NosCore.Packets.Tests
         [TestMethod]
         public void ASpeakerMessageShowingAnItemNamesItsPocketAndSlot()
         {
-            var packet = (GuriPacket)Deserializer.Deserialize("guri 10 3 4 999 2 7 WTS {%s} cheap");
+            var packet = (GuriPacket)Deserializer.Deserialize("guri 4 3 0 999 2 7 WTS {%s} cheap");
 
             Assert.AreEqual(PocketType.Etc, packet.LinkedItemPocket);
             Assert.AreEqual((short)7, packet.LinkedItemSlot);
@@ -29,7 +29,7 @@ namespace NosCore.Packets.Tests
         [TestMethod]
         public void APlainSpeakerMessageIsAllText()
         {
-            var packet = (GuriPacket)Deserializer.Deserialize("guri 10 3 4 0 2 7 hello");
+            var packet = (GuriPacket)Deserializer.Deserialize("guri 4 3 0 0 2 7 hello");
 
             Assert.IsNull(packet.LinkedItemPocket);
             Assert.IsNull(packet.LinkedItemSlot);
@@ -39,7 +39,7 @@ namespace NosCore.Packets.Tests
         [TestMethod]
         public void AnotherTextInputOn999KeepsItsValue()
         {
-            var packet = (GuriPacket)Deserializer.Deserialize("guri 10 2 4 999 Rex");
+            var packet = (GuriPacket)Deserializer.Deserialize("guri 4 2 4 999 Rex");
 
             Assert.IsNull(packet.LinkedItemPocket);
             Assert.AreEqual("Rex", packet.Value);
@@ -55,8 +55,8 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
-        [DataRow("guri 10 3 4 999 2 7 WTS {%s} cheap")]
-        [DataRow("guri 10 3 4 0 hello world")]
+        [DataRow("guri 4 3 0 999 2 7 WTS {%s} cheap")]
+        [DataRow("guri 4 3 0 0 hello world")]
         [DataRow("guri 4 1 0 999 Rex")]
         [DataRow("guri 10 2 4 999")]
         public void ATextInputReadsBackAsWritten(string line)
