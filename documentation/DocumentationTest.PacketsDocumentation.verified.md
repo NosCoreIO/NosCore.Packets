@@ -350,6 +350,7 @@
 - [raid_member_stat_sub_packet](../src/NosCore.Packets/ServerPackets/Event/RaidMemberStatSubPacket.cs) *InGame*
 - [raid](../src/NosCore.Packets/ServerPackets/Event/RaidPacket.cs) *InGame*
 - [rboss](../src/NosCore.Packets/ServerPackets/Event/RbossPacket.cs) *InGame*
+- [rbr2](../src/NosCore.Packets/ServerPackets/Event/Rbr2Packet.cs) *InGame*
 - [rbr](../src/NosCore.Packets/ServerPackets/Event/RbrPacket.cs) *InGame*
 - [rdlstf](../src/NosCore.Packets/ServerPackets/Event/RdlstfPacket.cs) *InGame*
 - [rdlst](../src/NosCore.Packets/ServerPackets/Event/RdlstPacket.cs) *InGame*

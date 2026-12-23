@@ -27,13 +27,13 @@ namespace NosCore.Packets.ClientPackets.UI
 
         // A speaker message that shows an item names the item's pocket and slot before its text.
         [PacketIndex(4, IsOptional = true)]
-        [PacketPresentWhen(nameof(Type), GuriPacketType.TextInput)]
+        [PacketPresentWhen(nameof(Type), GuriPacketType.TextInputReply)]
         [PacketPresentWhen(nameof(Argument), 3)]
         [PacketPresentWhen(nameof(Data), 999L)]
         public PocketType? LinkedItemPocket { get; set; }
 
         [PacketIndex(5, IsOptional = true)]
-        [PacketPresentWhen(nameof(Type), GuriPacketType.TextInput)]
+        [PacketPresentWhen(nameof(Type), GuriPacketType.TextInputReply)]
         [PacketPresentWhen(nameof(Argument), 3)]
         [PacketPresentWhen(nameof(Data), 999L)]
         public short? LinkedItemSlot { get; set; }
