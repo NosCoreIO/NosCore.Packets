@@ -14,9 +14,9 @@ namespace NosCore.Packets.Enumerations
         Miss = 1,
         OutOfRange = 2,
         CriticalAttack = 3,
-        MissAoe = 4,
+        RangedMiss = 4,
         AttackedInAoe = 5,
         AttackedInAoeCrit = 6,
-        ReflectionAoeMiss = 7
+        MeleeMissAoe = 7
     }
 }

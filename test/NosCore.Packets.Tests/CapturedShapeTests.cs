@@ -279,6 +279,19 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
+        public void AFusedCostumeNamesTheItemItLooksLike()
+        {
+            Assert.AreEqual("e_info 2 189 0 0 0 20 0 0 0 0 2400 -1 2 -1 628", Serializer.Serialize(new EInfoCostumePacket
+            {
+                ItemVNum = 189, LevelMinimum = 20, Price = 2400, TradeRestriction = TradeRestriction.NotTradable, AppearanceVNum = 628
+            }));
+            Assert.AreEqual("e_info 3 972 20 0 0 0 0 0 0 0 0 2400 -1 2 -1 988", Serializer.Serialize(new EInfoCostumeHatPacket
+            {
+                ItemVNum = 972, LevelMinimum = 20, Price = 2400, TradeRestriction = TradeRestriction.NotTradable, AppearanceVNum = 988
+            }));
+        }
+
+        [TestMethod]
         public void ASpecialistCardInfoLineReadsBackWithItsTrailingFields()
         {
             const string line = "slinfo 0 8890 56 99 75 15 0 2 0 0 0 0 0 2 8 18 12 10 0 5991794 1963.1964.1965.1966.1967.1968.1969.1970.1971.1972 23892160 0 77 0 73 0 20 0 85 0 33 24 14 28 100 42 42 30 28 7 10 4 7 2 13587 5591 0";
