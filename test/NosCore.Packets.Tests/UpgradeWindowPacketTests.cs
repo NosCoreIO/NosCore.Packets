@@ -65,6 +65,16 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
+        public void ACellonNamesTheJewelThenTheStackItComesFrom()
+        {
+            var packet = (UpgradePacket)Deserializer.Deserialize("up_gr 3 0 0 4 1 1 7 29");
+
+            Assert.AreEqual((PocketType.Equipment, (short)4), (packet.InventoryType, packet.Slot));
+            Assert.AreEqual((PocketType.Main, (byte)7, (short)29), (packet.CellonInventoryType, packet.CellonSlot, packet.CellonAmount));
+            Assert.AreEqual("up_gr 3 0 0 4 1 1 7 29", Serializer.Serialize(packet));
+        }
+
+        [TestMethod]
         public void TheEnchantmentChoiceAndTheLockNameTheFairy()
         {
             var choice = (PrgbPacket)Deserializer.Deserialize("prgb 0 7 1");
