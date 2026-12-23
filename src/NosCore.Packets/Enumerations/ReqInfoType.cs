@@ -15,6 +15,7 @@ namespace NosCore.Packets.Enumerations
 
         // Gear dropped into its upgrade window; the target is its equipment slot.
         FairyOptions = 13,
-        ShellOptions = 14
+        ShellOptions = 14,
+        BetOptions = 15
     }
 }

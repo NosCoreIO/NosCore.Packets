@@ -35,5 +35,10 @@ namespace NosCore.Packets.Enumerations
         WinRaid = 25,
         FlowerQuest = 26,
         DefeatEnemies = 27, // First objective column: 9999 any time-space, 9998 Act 4
+        ClearSpireFloors = 28,
+        CatchBiggestFish = 29,
+        DefendCity = 30,
+        TamePets = 31, // Star rating, then count
+        TrainPet = 32, // Star rating, then training level
     }
 }

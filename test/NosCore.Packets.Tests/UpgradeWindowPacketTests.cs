@@ -8,6 +8,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using NosCore.Packets.ClientPackets.Player;
 using NosCore.Packets.Enumerations;
 using NosCore.Packets.ServerPackets.Inventory;
+using NosCore.Packets.ServerPackets.Shop;
 
 namespace NosCore.Packets.Tests
 {
@@ -17,7 +18,8 @@ namespace NosCore.Packets.Tests
         private static readonly Deserializer Deserializer = new(new[] { typeof(UpgradePacket), typeof(PrgbPacket), typeof(PrfixPacket) });
         private static readonly Serializer Serializer = new(new[]
         {
-            typeof(PaSucPacket), typeof(PaFixPacket), typeof(PaCompl2Packet), typeof(SuSucPacket), typeof(RuSucPacket), typeof(PrgbPacket), typeof(UpgradePacket)
+            typeof(PaSucPacket), typeof(PaFixPacket), typeof(PaCompl2Packet), typeof(SuSucPacket), typeof(RuSucPacket), typeof(PrgbPacket), typeof(UpgradePacket),
+            typeof(ZiSucPacket), typeof(ShopContPacket)
         });
 
         [TestMethod]
@@ -52,6 +54,61 @@ namespace NosCore.Packets.Tests
             Assert.AreEqual(PocketType.Equipment, packet.InventoryType);
             Assert.AreEqual((short)9, packet.Slot);
             Assert.AreEqual((short)0, packet.WindowArgument);
+        }
+
+        [TestMethod]
+        [DataRow("up_gr 20 0 7 1 5 1", UpgradePacketType.UpgradeItemProtected, 5, true)]
+        [DataRow("up_gr 43 0 7 1 0 0", UpgradePacketType.UpgradeItemGoldScroll, 0, false)]
+        [DataRow("up_gr 25 0 7 1 0 1", UpgradePacketType.UpgradeSpProtected, 0, true)]
+        public void AnUpgradeSaysWhetherItRepeats(string line, UpgradePacketType type, int argument, bool repeats)
+        {
+            var packet = (UpgradePacket)Deserializer.Deserialize(line);
+
+            Assert.AreEqual((type, PocketType.Equipment, (short)7), (packet.UpgradeType, packet.InventoryType, packet.Slot));
+            Assert.AreEqual(((short?)1, (short?)argument, (bool?)repeats), (packet.Amount, packet.WindowArgument, packet.RepeatUntilSuccess));
+            Assert.IsNull(packet.InventoryType2);
+            Assert.AreEqual(line, Serializer.Serialize(packet));
+        }
+
+        [TestMethod]
+        public void AnEventCardUpgradeNamesOnlyTheCard()
+        {
+            var packet = (UpgradePacket)Deserializer.Deserialize("up_gr 35 0 1 1");
+
+            Assert.AreEqual(((short)1, (short?)1), (packet.Slot, packet.Amount));
+            Assert.IsNull(packet.RepeatUntilSuccess);
+        }
+
+        [TestMethod]
+        public void ABetNamesTheRarityItStopsAt()
+        {
+            var packet = (UpgradePacket)Deserializer.Deserialize("up_gr 21 0 6 5 7");
+
+            Assert.AreEqual((PocketType.Equipment, (short)6), (packet.InventoryType, packet.Slot));
+            Assert.AreEqual(((short?)5, (byte?)7), (packet.WindowArgument, packet.TargetRarity));
+            Assert.IsNull(packet.Slot2);
+            Assert.AreEqual("up_gr 21 0 6 5 7", Serializer.Serialize(packet));
+        }
+
+        [TestMethod]
+        public void TheBetWindowShowsTheOptions()
+        {
+            Assert.AreEqual("zi_suc 1 0 7 2 1.1.82.0 2.11.14.0", Serializer.Serialize(new ZiSucPacket
+            {
+                State = OptionWindowState.Current, IsArmor = false, Level = 7, OptionCount = 2,
+                Options =
+                [
+                    new EInfoShellOptionSubPacket { Level = 1, Type = 1, Value = 82 },
+                    new EInfoShellOptionSubPacket { Level = 2, Type = 11, Value = 14 }
+                ]
+            }));
+            Assert.AreEqual("zi_suc -3", Serializer.Serialize(new ZiSucPacket { State = OptionWindowState.Unchanged }));
+        }
+
+        [TestMethod]
+        public void AFailedCardUpgradeCanGoOn()
+        {
+            Assert.AreEqual("shop_cont 2", Serializer.Serialize(new ShopContPacket { Type = ShopContType.SpecialistUpgrade }));
         }
 
         [TestMethod]

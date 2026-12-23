@@ -68,7 +68,8 @@ namespace NosCore.Packets.ServerPackets.Inventory
         [PacketIndex(13)]
         public int? RemainingHours { get; set; }
 
+        // The costume whose look a fusion gave this one, 0 when it was never fused.
         [PacketIndex(14)]
-        public byte Unknown { get; set; }
+        public short AppearanceVNum { get; set; }
     }
 }
