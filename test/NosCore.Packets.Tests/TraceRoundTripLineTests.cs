@@ -226,6 +226,14 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
+        public void AnRcScalcLineCarriesATaxAboveAShort()
+        {
+            var calc = (RCScalcPacket)ClientSide.Deserialize("rc_scalc 1 1000000 1 1 50000 1000000 1429");
+
+            Assert.AreEqual(50000L, calc.Taxes);
+        }
+
+        [TestMethod]
         public void AnEffSLineReadsItsTarget()
         {
             var eff = (EffSPacket)ClientSide.Deserialize("eff_s 3 2895 256 0");

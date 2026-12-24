@@ -9,7 +9,7 @@ using NosCore.Packets.Enumerations;
 
 namespace NosCore.Packets.ClientPackets.Families
 {
-    [PacketHeader("gjoin", Scope.InGame)]
+    [PacketHeader("gjoin", Scope.InGame | Scope.InTrade)]
     public class JoinFamilyPacket : PacketBase
     {
         [PacketIndex(0)]

@@ -10,7 +10,7 @@ using NosCore.Shared.Enumerations;
 
 namespace NosCore.Packets.ClientPackets.Miniland
 {
-    [PacketHeader("mjoin", Scope.InGame)]
+    [PacketHeader("mjoin", Scope.InGame | Scope.InTrade)]
     public class MJoinPacket : PacketBase
     {
         [PacketIndex(0)]

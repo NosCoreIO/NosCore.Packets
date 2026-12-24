@@ -2,7 +2,7 @@
 ## ClientPackets :
 
 ### Bank
-- [gbox](../src/NosCore.Packets/ClientPackets/Bank/GboxPacket.cs) *InGame*
+- [gbox](../src/NosCore.Packets/ClientPackets/Bank/GboxPacket.cs) *InTrade | InGame*
 
 ### Battle
 - [mtlist](../src/NosCore.Packets/ClientPackets/Battle/MultiTargetListPacket.cs) *InGame*
@@ -98,7 +98,7 @@
 - [fws](../src/NosCore.Packets/ClientPackets/Families/FwsPacket.cs) *InGame*
 - [gidx](../src/NosCore.Packets/ClientPackets/Families/GidxPacket.cs) *InTrade | InGame*
 - [glist](../src/NosCore.Packets/ClientPackets/Families/GListPacket.cs) *InTrade | InGame*
-- [gjoin](../src/NosCore.Packets/ClientPackets/Families/JoinFamilyPacket.cs) *InGame*
+- [gjoin](../src/NosCore.Packets/ClientPackets/Families/JoinFamilyPacket.cs) *InTrade | InGame*
 - [today_cts](../src/NosCore.Packets/ClientPackets/Families/TodayPacket.cs) *InGame*
 
 ### Groups
@@ -148,7 +148,7 @@
 ### Miniland
 - [addobj](../src/NosCore.Packets/ClientPackets/Miniland/AddobjPacket.cs) *InGame*
 - [mg](../src/NosCore.Packets/ClientPackets/Miniland/MinigamePacket.cs) *InGame*
-- [mjoin](../src/NosCore.Packets/ClientPackets/Miniland/MJoinPacket.cs) *InGame*
+- [mjoin](../src/NosCore.Packets/ClientPackets/Miniland/MJoinPacket.cs) *InTrade | InGame*
 - [mledit](../src/NosCore.Packets/ClientPackets/Miniland/MLEditPacket.cs) *InGame*
 - [rmvobj](../src/NosCore.Packets/ClientPackets/Miniland/RmvobjPacket.cs) *InGame*
 - [useobj](../src/NosCore.Packets/ClientPackets/Miniland/UseObjPacket.cs) *InGame*
