@@ -500,6 +500,14 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
+        public void DeserializeTheNrunOfTheBigfootQuest()
+        {
+            var packet = (NrunPacket)Deserializer.Deserialize("n_run 346 0 2 2001");
+            Assert.IsTrue(packet.IsValid);
+            Assert.AreEqual(NrunRunnerType.GetQuestTheSearchForBigfoot, packet.Runner);
+        }
+
+        [TestMethod]
         public void DeserializeNrunCarryingAQuestId()
         {
             var packet = (NrunPacket)Deserializer.Deserialize("n_run 347 6807 2 2001");
