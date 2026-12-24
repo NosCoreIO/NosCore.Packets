@@ -23,5 +23,8 @@ namespace NosCore.Packets.ClientPackets.Commands
     {
         [PacketIndex(0)]
         public required string CharacterName { get; set; }
+
+        [PacketIndex(1, IsOptional = true)]
+        public string? ReplacedCharacterName { get; set; }
     }
 }
