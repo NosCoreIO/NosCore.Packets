@@ -544,12 +544,25 @@ namespace NosCore.Packets
 
         private object DeserializeIPacket(TypeCreator dic, string[] tokens, int start, bool hasHeader)
         {
-            var matches = tokens;
-            var position = start;
             if (!hasHeader)
             {
-                return DeserializeFields(dic, ref matches, ref position, hasHeader, inLine: false, lastInLine: true);
+                var parts = tokens;
+                var first = start;
+                return DeserializeFields(dic, ref parts, ref first, hasHeader, inLine: false, lastInLine: true);
             }
+
+            // The client sends one of its talk lines with a second blank after the header ("n_run  346 0 ..."). A number
+            // or a named value is never blank, so the blank is not a field when the packet opens with one of those.
+            if (dic.FirstField is { IsScalar: true, AcceptsNull: false })
+            {
+                while (start < tokens.Length - 1 && tokens[start].Length == 0)
+                {
+                    start++;
+                }
+            }
+
+            var matches = tokens;
+            var position = start;
 
             object read;
             try
