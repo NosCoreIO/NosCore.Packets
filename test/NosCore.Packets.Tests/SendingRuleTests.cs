@@ -8,8 +8,14 @@ using System.Linq;
 using System.Reflection;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using NosCore.Packets.Attributes;
+using NosCore.Packets.ClientPackets.Bank;
 using NosCore.Packets.ClientPackets.Event;
+using NosCore.Packets.ClientPackets.Families;
+using NosCore.Packets.ClientPackets.Groups;
+using NosCore.Packets.ClientPackets.Miniland;
+using NosCore.Packets.ClientPackets.Relations;
 using NosCore.Packets.Enumerations;
+using NosCore.Packets.ServerPackets.Groups;
 
 namespace NosCore.Packets.Tests
 {
@@ -31,6 +37,19 @@ namespace NosCore.Packets.Tests
                 "/", "0", ":", ";", "bldel", "blins", "btk", "c_close", "eqinfo", "fdel", "fins", "game_start",
                 "hero", "ncif", "npinfo", "pjoin", "pleave", "pulse", "qset", "req_info", "revival", "rxit", "say", "snap"
             }, headers);
+        }
+
+        [TestMethod]
+        [DataRow(typeof(FinsPacket))]
+        [DataRow(typeof(PjoinPacket))]
+        [DataRow(typeof(PleavePacket))]
+        [DataRow(typeof(JoinFamilyPacket))]
+        [DataRow(typeof(MJoinPacket))]
+        [DataRow(typeof(GboxPacket))]
+        public void APacketTheServerAnswersWhileTradingIsAccepted(System.Type packet)
+        {
+            var header = packet.GetCustomAttribute<PacketHeaderAttribute>().NotNull();
+            Assert.IsTrue(header.Scopes.HasFlag(Scope.InTrade));
         }
 
         [TestMethod]

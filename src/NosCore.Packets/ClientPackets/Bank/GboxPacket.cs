@@ -10,7 +10,7 @@ using NosCore.Packets.Enumerations;
 
 namespace NosCore.Packets.ClientPackets.Bank
 {
-    [PacketHeader("gbox", Scope.InGame)]
+    [PacketHeader("gbox", Scope.InGame | Scope.InTrade)]
     public class GboxPacket : PacketBase
     {
         [PacketIndex(0)]
