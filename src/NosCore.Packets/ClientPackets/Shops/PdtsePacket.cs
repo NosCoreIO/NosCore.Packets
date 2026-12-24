@@ -27,5 +27,9 @@ namespace NosCore.Packets.ClientPackets.Shops
 
         [PacketIndex(4)]
         public byte Option { get; set; }
+
+        // Asked only when the bag holds limited copies of the materials: the product is then limited too.
+        [PacketIndex(5, IsOptional = true)]
+        public bool? UseLimitedMaterials { get; set; }
     }
 }

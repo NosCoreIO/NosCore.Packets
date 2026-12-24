@@ -91,6 +91,15 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
+        [DataRow("pdtse 0 1012 0 7 0", null)]
+        [DataRow("pdtse 0 1012 0 7 0 0", false)]
+        [DataRow("pdtse 0 1012 -1 -1 0 1", true)]
+        public void AProductionRequestTellsWhichMaterialsToUse(string line, bool? limited)
+        {
+            Assert.AreEqual(limited, ((PdtsePacket)Deserializer.Deserialize(line)).UseLimitedMaterials);
+        }
+
+        [TestMethod]
         public void TheTitleWindowTellsVisibilityFromEffect()
         {
             Assert.AreEqual(TitEqPacketType.ToggleVisibility, ((TitEqPacket)Deserializer.Deserialize("tit_eq 1 9300")).Mode);

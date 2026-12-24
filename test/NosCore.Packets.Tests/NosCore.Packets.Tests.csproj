@@ -28,6 +28,10 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<None Update="ClientLines.txt" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
+
+	<ItemGroup>
 		<PackageReference Include="NosCore.Analyzers" Version="2.9.0">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>

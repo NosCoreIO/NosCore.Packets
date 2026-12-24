@@ -19,6 +19,8 @@ namespace NosCore.Packets.ClientPackets.Commands
     [PacketHeaderAlias("$Пригласить-группа", Flag = nameof(RegionType.RU))]
     [PacketHeaderAlias("$GrupDaveti", Flag = nameof(RegionType.TR))]
     [PacketHeaderAlias("$Skupina", Flag = nameof(RegionType.CS))]
+    // The buddy window's party button, whatever the language.
+    [PacketHeaderAlias("$pinv")]
     public class GroupInvitePacket : PacketBase
     {
         [PacketIndex(0)]

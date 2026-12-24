@@ -12,6 +12,11 @@ namespace NosCore.Packets.Enumerations
         Main = 1,
         Etc = 2,
         Miniland = 3,
+
+        // The client names these two only when it asks to sort them.
+        Warehouse = 4,
+        PartnerBackpack = 5,
+
         Specialist = 6,
         Costume = 7,
         Mount = 9,

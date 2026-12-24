@@ -1,0 +1,421 @@
+$Accompany Tester
+$Adding Tester
+$bl Tester
+$fl Tester	read by a NosCore class
+$Invite Tester
+$Party Tester
+$Partylocation
+$pinv Tester
+%Familydeputy Tester
+%Familydismiss Tester
+%Familyhead Tester
+%Familyinvite Tester
+%Familykeeper Appoint Tester
+%Familyleave
+%Familyshout hello there
+%Gender 1
+%Notice hello there
+%Title Tester 2
+%Today hello there
+/Tester hello there
+0
+:hello there
+;hello there
+addobj 7 12 14
+arena 0 1
+b_i 1 5
+b_req 1 900002	NosCore#5401
+bldel 900002
+blins 900002
+bp_close
+bp_msel 1
+bp_open
+bp_psel 0 1
+bp_psel 1 1
+bp_psel 2
+bsc 1
+btk 900002 hello there
+buy 2 900003 5 3
+buy 1 900002 5 3
+buy 2 900003 240
+buy 2 900003 5 1
+c_blist  0 0 0 0 0 0 0 1 0 0 1240 1241
+c_blist  0 0 0 0 0 0 0 1 0 0
+c_buy 77 1240 5 1000
+c_close 0
+c_mod 0 1 77 1240 5 1000
+c_reg 0 1 5 0 0 1 0 5 1000 50 0
+c_scalc 77 1240 5 5 1000
+c_skill
+c_slist 0 0
+Char_DEL 1 Tester
+Char_NEW Tester 1 0 1 5
+Char_NEW_JOB Tester 1 0 1 5 0
+Char_REN 1 Tester
+chrgobj 7	NosCore#5401
+compl 1 900002
+csp 900001 hello there
+csp_e
+DAC Tester 1 12345	the last number is the client build
+deposit 1 5 3 1 0
+deposit 1 5 3 1
+deposit 1 5 3 1 1
+dir 2 1 900001
+eqinfo 7 99 12
+eqinfo 7 1 12
+eqinfo 0 5
+eqinfo 1 5
+eqinfo 2 5
+eqinfo 3 5	NosCore#6358
+eqinfo 5 3 2 900003
+eqinfo 6 3 2 900003
+eqinfo 8 5
+eqinfo 9 5
+eqinfo 10 5
+eqinfo 11 5
+eqinfo 12 5
+escape
+exc_list 0 0
+exc_list 1000 0 1 5 3 0 6 1
+f_deposit 1 5 3 1 0
+f_deposit 1 5 3 1
+f_repos 5 3 6 1
+f_repos 5 3 6
+f_stash_end
+f_stash_end 1	the number repeats what the server sent
+f_withdraw 5 3 1
+f_withdraw 5 3
+fauth 2 4 1
+fauth 3 1 1
+fauth 2 0 1
+fauth 2 3 0
+fauth 3 0 0
+fb 1 900002	NosCore#6358
+fb 3 900002	NosCore#6358
+fb 4 1	NosCore#6358
+fb 2 1
+fb 7
+fb 6 1	NosCore#6358
+fb 6 2	NosCore#6358
+fdel 900002
+fhis_cts
+fins 1 900002
+fishopen
+fmg 1 900002
+fopt 0 1	NosCore#5401
+frank_cts 0
+frank_cts 2
+frank_cts 3
+frank_cts 4
+frank_cts 6
+frank_cts 7
+frank_cts 8
+frank_cts 9
+frank_cts 10
+fslog_cts
+fws 5
+game_start
+gbox  
+gbox 1 5 0
+gbox 2 5 0
+get 1 900001 900004
+get 2 900003 900004
+git 5
+gjoin 1 900002
+glist 0 0
+glist 0 2
+glmk MyFamily
+glrm
+gomob 5	NosCore#5401
+gop 19 0
+gop 19 1
+gop 6 1
+gop 8 1
+guri 1005 12 40 77	three random numbers sent when the client starts
+guri 2 -3
+guri 2
+guri 6
+guri 3 7
+guri 204 1 5
+guri 301 1240 5 1240 3
+guri 300 1240 5 1240 3
+guri 199 1 900002
+guri 199 2 900002
+guri 299 Tester	NosCore#6358
+guri 41
+guri 42
+guri 486  1 5 1500	the mall is out of scope
+guri 1 1 12 40 77	meaning unknown
+guri 1 0 12 40 77	meaning unknown
+guri 10 1 900001 0 973
+guri 10 1 900001 973 -1
+guri 203 0
+guri 1502 900002
+guri 1503 900002	NosCore#3934
+guri 205 1 5
+guri 208 0 1 1 5
+guri 209 0 1 1 5
+guri 4 1 0 0 hello there
+guri 4 2 0 0 hello there
+guri 4 3 0 0 hello there
+guri 4 3 0 999 1 5 hello there
+guri 4 3 0 0 
+guri 4 4 0 0 hello
+guri 5 1 0 0 3
+guri 5 1 5122 100 3
+guri 5 1 5122 -1 3
+guri 201
+guri 202
+hero hello there
+hero 
+isort 4
+isort 0
+isort 1
+isort 2
+isort 3
+isort 5
+isort 6
+isort 7
+isort 9
+isort 10
+lbs 0
+m_shop 1
+m_shop 2
+m_shop 0 1 5 2 100 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 My shop
+mall 15 5	the mall is out of scope
+mall 0
+mall 50
+mall 10 1286	the mall is out of scope
+mall 12 Tester 1286	the mall is out of scope
+mapch 5	NosCore#5401
+mg 1 7 3125
+mg 2 7 3125
+mg 3 7 3125 1500 1500
+mg 4 7 3125 3 1
+mg 4 7 3125 3
+mg 5 7 3125
+mg 6 7 3125 5
+mg 7 7 3125
+mg 8 7 3125 2
+mg 9 7 3125 50
+mjoin 1 900002
+mkraid 0 25
+mkrby 1	NosCore#5401
+mktcl 1	NosCore#5401
+mledit 2 1
+mledit 1 hello world text
+mledit 2 5
+mtlist 2 3 900004 3 900005 
+mve 0 5 6 1
+mve2 0 5 6 1
+mvi 1 5 3 6
+mviex 10 5 3 6
+mviitor 5 3 6
+mvirtoi 5 3 6
+n_run 4 2 1 900002
+n_run 4 3 1 900002
+n_run 4 4 1 900002
+n_run 4 7 1 900002
+n_run 2 0 2 900003
+n_run 12 0 2 900003
+n_run 14 18 2 900003
+n_run 12 107 2 900003 5
+n_run 12 104 2 900003 5 6	meaning of the last number unknown
+n_run 14 155 2 900003 5
+n_run 0 0	sent by the client when nothing is chosen
+n_run 18
+n_run  346 0 2 900003
+n_run 1000 608   2 900003	the dialog that sends it is not offered by any NPC
+n_run 6015 0 2 900003
+ncif 3 900004
+NoS0575 1468578 Tester 0123456789ABCDEF c437f3f4-06cb-405d-b3c8-73e5c7772c80 006548C6 000.9.3.3125 0 458E0876581FA9A6EFE00A28AA8E75F2
+NoS0576 abc 	the Steam login
+NoS0577 abc 
+npc_req 2 900003
+npc_req 1 900002
+npinfo 0
+npinfo 1
+ob_a
+onobj Tester 7	NosCore#5401
+pairy 0 2
+pairy 0 3
+pbreak	only sent by a member at position 0, and parties are numbered from higher
+pcl 4 77
+pcl 2 77
+pcl 5 77
+pdtclose
+pdtopen 120	NosCore#5401
+pdtse 1 2014
+pdtse 0 2014
+pdtse 1 2014 1 2014
+pdtse 0 2014 0 5 0
+pdtse 0 2014 -1 -1 0
+pdtse 0 2014 0 5
+pdtse 2 2014
+pdtse 0 2014 5
+pdtse 0 2014 0 5 0 0
+pdtse 0 2014 0 5 0 1
+pdtse 0 2014 -1 -1 0 1
+pjoin 5
+pjoin 0 900002
+pjoin 1 900002
+pleave
+popen 900001	NosCore#5401
+preq
+preq 1
+prfix 25 0
+prgb 1 5 1 3	NosCore#5401
+prgb 1 5 2 3	NosCore#5401
+ps_op 0 1
+ps_op 0 1 1
+psl 0
+pst 1 2 1 900002 1 Tester title body text
+pst 2 1 77
+pst 3 1 77
+pst 1 2 0 0 0 Tester title body text
+ptctl 1 1 900003 20 30 900003 12
+ptctl 1 2 900003 20 30 900005 21 31 900003 12
+pulse 60 0	the client's own check value
+put 1 5 3
+qset 0 0 1 1 5
+qset 1 0 1 0 6
+qset 3 0 1
+qt 1 2021
+qt 0 2021
+qt 2 4	NosCore#6358
+qt 3 4
+qt 4 4
+raidopen
+ranksk 0	NosCore#5401
+ranksk 1	NosCore#5401
+rd 1 900002
+rd 3 900002
+rd 4 1
+rd 2 1
+reinvite 1
+remove 5 0
+remove 5 1
+repos 5 3 6 1
+repos 5 3 6
+req_exc 1 900002
+req_exc 3
+req_exc 4
+req_exc 1
+req_info 12 25
+req_info 13 25
+req_info 14 25
+req_info 15 25
+req_info 1 0
+req_info 1 900002
+req_info 5 25
+req_info 6 2 900002
+rest 1 1 900001
+rest 1 2 900002
+rest 2 1 900001 2 900002
+revival 0
+rfidx 900002	NosCore#5401
+rl
+rl 1
+rl 2
+rl 1 Tester
+rmvobj 7
+rsel
+rstart 1
+ru_info 0 Tester	NosCore#5401
+rxit 1
+s_carrier 5 2 3
+say hello there
+say 
+say_p 900003 hello there
+sb_msel 1	NosCore#5401
+sc_p_cts
+script 1 30
+script 3 30
+script 0 30 2
+script 1 1 20
+script 4 1 20
+select 1
+sell 2 900003 1 5 3
+sell 2 900003 1 5 3 0
+sell 2 900003 240
+seltn 2 1	NosCore#5401
+seltn -1 2	NosCore#5401
+sflev 1	NosCore#5401
+sh 3 900004
+shopclose
+shopping 11 0 2 900003
+shopping 0 0 2 900003
+skyrl	NosCore#5401
+skyrl 1	NosCore#5401
+skyrl 2	NosCore#5401
+skyrl 4	NosCore#5401
+skyrl 0 2	NosCore#5401
+sl 0
+sl 10 1 2 900003 5 0 0 0
+sl 1
+snap
+sortopen
+sp_msel 1	NosCore#5401
+sppt 0 5	NosCore#5401
+sppt 1 5 6	NosCore#5401
+sreq 1	NosCore#5401
+sreqf 1	NosCore#5401
+stash_end
+suctl 1 1 900003 3 900004
+suctl 0 1 900003 3 900004
+ta_call 1
+taw Tester
+taw_d
+tchange 1 5 6
+tchange 2 6
+tit_eq 1 9300
+tit_eq 2 9300
+tjoin 1	NosCore#5401
+tlist 1	NosCore#5401
+today_cts
+toria 2 900003	NosCore#5401
+toris 1520	NosCore#5401
+toris 2 900003	NosCore#5401
+treq 20 30
+treq 20 30 1
+treq 20 30 1 1
+u_as 3 20 30
+u_i 1 900001 1 5 3
+u_i 1 900001 1 5 0 0
+u_i 1 900001 1 5 0 0 
+u_i 1 900001 1 5 0 1 0 6
+u_i 1 900001 10 2
+u_i 2 900003 1 2
+u_pet 900003 3 900004 1 20 30
+u_pet 900003 3 900004 1
+u_ps 900003 3 900004 1 20 30
+u_ps 900003 3 900004 1
+u_s 3 1 900001
+u_s 3 1 900001 2014 5 3 10	NosCore#6358
+u_s 3 1 900001 2014 5 3	NosCore#6358
+u_s 3 3 900004
+u_s 3 3 900004 20 30
+u_ts 3 20 30	NosCore#5401
+up_gr 0 0 5
+up_gr 3 0 0 0 1 1 6 10
+up_gr 8 0 5 0 6
+up_gr 9 1 5 1 0 0
+up_gr 41 1 5
+up_gr 53 1 5
+useobj a 7
+useobj Tester 7
+useobjse Tester 7 900001 0	NosCore#5401
+useobjse Tester 7 900001 1	NosCore#5401
+walk 20 30 1 12
+wear 5 0
+wear 5 1
+wear_pc 5 1
+withdraw 5 3 1
+withdraw 5 3
+wreq
+wreq 1
+wreq 1 900002
+wrest 0	NosCore#5401
+xres XtrapNotUse	the anti-cheat
+zzim 1 77	the mall is out of scope
+zzim 2 77	the mall is out of scope
