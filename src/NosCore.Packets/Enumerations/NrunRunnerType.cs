@@ -186,6 +186,7 @@ namespace NosCore.Packets.Enumerations
         EnterCelestialSpireChallengeMiddleLevels = 343,
         EnterCelestialSpireChallengeUpperLevels = 344,
         GetQuestTheCursed13 = 345,
+        GetQuestTheSearchForBigfoot = 346,
         GetQuestTheMerlingsCurse = 347, //Type = quest id
         GetQuestTheTalkingMouse = 348, //Type = quest id
         GetQuestACuriousRabbit = 349, //Type = quest id
