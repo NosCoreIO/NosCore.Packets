@@ -18,8 +18,9 @@ namespace NosCore.Packets.ClientPackets.Shops
         [PacketIndex(1)]
         public short VNum { get; set; }
 
+        // The piece of equipment put in the window, -1 -1 when the recipe takes none.
         [PacketIndex(2)]
-        public byte? Unknown { get; set; }
+        public PocketType? EquipmentPocket { get; set; }
 
         [PacketIndex(3)]
         public short? EquipmentSlot { get; set; }

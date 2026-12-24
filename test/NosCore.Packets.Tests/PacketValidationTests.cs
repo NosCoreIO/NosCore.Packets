@@ -80,6 +80,17 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
+        public void AProductionRequestNamesThePieceOfEquipmentPutInTheWindow()
+        {
+            var sword = (PdtsePacket)Deserializer.Deserialize("pdtse 0 1012 0 7 0 0");
+            Assert.AreEqual((PocketType.Equipment, (short)7), (sword.EquipmentPocket, sword.EquipmentSlot));
+
+            var none = (PdtsePacket)Deserializer.Deserialize("pdtse 0 1012 -1 -1 0 0");
+            Assert.IsTrue(none.IsValid);
+            Assert.AreEqual(((PocketType?)null, (short?)null), (none.EquipmentPocket, none.EquipmentSlot));
+        }
+
+        [TestMethod]
         public void TheTitleWindowTellsVisibilityFromEffect()
         {
             Assert.AreEqual(TitEqPacketType.ToggleVisibility, ((TitEqPacket)Deserializer.Deserialize("tit_eq 1 9300")).Mode);

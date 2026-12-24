@@ -46,6 +46,7 @@ namespace NosCore.Packets.Enumerations
         CarveRunePremium = 91,
         UpgradeFairy = 95,
         EnchantFairy = 96,
+        ProduceShellPowder = 99,
         UpgradeShell = 104,
         EngraveShell = 105
     }
