@@ -4,6 +4,8 @@
 // |_|\__|\__/ |___/ \__/\__/|_|_\___|
 // -----------------------------------
 
+using System;
+
 namespace NosCore.Packets.Enumerations
 {
     public enum FamilyLogType : byte
@@ -19,7 +21,14 @@ namespace NosCore.Packets.Enumerations
         AuthorityChanged = 9,
         FamilyManaged = 10,
         UserManaged = 11,
+        MissionCompleted = 12,
+
+        [Obsolete("The history has no warehouse line, see FamilyWarehouseLogType.")]
         WarehouseAdded = 12,
-        WarehouseRemoved = 13
+
+        [Obsolete("The history has no warehouse line, see FamilyWarehouseLogType.")]
+        WarehouseRemoved = 13,
+
+        ChampionLevelUp = 14
     }
 }
