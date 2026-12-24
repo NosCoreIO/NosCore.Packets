@@ -7,6 +7,7 @@
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using NosCore.Packets.ClientPackets.Commands;
+using NosCore.Packets.Enumerations;
 
 namespace NosCore.Packets.Tests
 {
@@ -60,6 +61,40 @@ namespace NosCore.Packets.Tests
             Assert.IsInstanceOfType(Deserializer.Deserialize(packet), expected);
         }
     
+
+        [TestMethod]
+        [DataRow("%Familykeeper Appointment Buddy", FamilyKeeperAction.Appointment)]
+        [DataRow("%Familykeeper dismiss Buddy", FamilyKeeperAction.Dismiss)]
+        [DataRow("%Gardiendefamille Nomination Buddy", FamilyKeeperAction.Appointment)]
+        [DataRow("%Gardiendefamille Ecarter Buddy", FamilyKeeperAction.Dismiss)]
+        [DataRow("%Familienverwalter Ernennung Buddy", FamilyKeeperAction.Appointment)]
+        [DataRow("%Familienverwalter Ablehnen Buddy", FamilyKeeperAction.Dismiss)]
+        [DataRow("%Guardiano nomina Buddy", FamilyKeeperAction.Appointment)]
+        [DataRow("%Guardiano rifiuta Buddy", FamilyKeeperAction.Dismiss)]
+        [DataRow("%Aileyöneticisi Atama Buddy", FamilyKeeperAction.Appointment)]
+        [DataRow("%Aileyöneticisi Reddet Buddy", FamilyKeeperAction.Dismiss)]
+        public void TheKeeperCommandCarriesTheActionAndTheMember(string line, FamilyKeeperAction action)
+        {
+            var packet = (FamilyKeeperPacket)Deserializer.Deserialize(line);
+            Assert.AreEqual(action, packet.Action);
+            Assert.AreEqual("Buddy", packet.CharacterName);
+        }
+
+        [TestMethod]
+        public void AKeeperCommandWithoutAnActionNamesNone()
+        {
+            var packet = (FamilyKeeperPacket)Deserializer.Deserialize("%Familykeeper Buddy");
+            Assert.IsNull(packet.Action);
+            Assert.IsNull(packet.CharacterName);
+        }
+
+        [TestMethod]
+        public void TheDeputyCommandCarriesTheMemberItReplaces()
+        {
+            var packet = (FamilyDeputyPacket)Deserializer.Deserialize("%Familydeputy Buddy Other");
+            Assert.AreEqual("Buddy", packet.CharacterName);
+            Assert.AreEqual("Other", packet.ReplacedCharacterName);
+        }
 
         [TestMethod]
         public void TheFamilyNoticeKeepsEveryWord()

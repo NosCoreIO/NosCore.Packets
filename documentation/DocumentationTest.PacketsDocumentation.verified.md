@@ -41,7 +41,6 @@
 - [:](../src/NosCore.Packets/ClientPackets/Chat/FamilyChatPacket.cs) *InTrade | InGame | WhileDead*
 - [;](../src/NosCore.Packets/ClientPackets/Chat/GroupTalkPacket.cs) *InTrade | InGame | WhileDead*
 - [hero](../src/NosCore.Packets/ClientPackets/Chat/HeroPacket.cs) *InTrade | InGame | WhileDead*
-- [!](../src/NosCore.Packets/ClientPackets/Chat/TimeSpaceTalkPacket.cs) *InGame*
 - [/](../src/NosCore.Packets/ClientPackets/Chat/WhisperPacket.cs) *InTrade | InGame | WhileDead*
 
 ### ClientPackets

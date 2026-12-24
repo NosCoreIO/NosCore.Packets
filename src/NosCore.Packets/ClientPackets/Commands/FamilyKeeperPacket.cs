@@ -7,6 +7,8 @@
 using NosCore.Packets.Attributes;
 using NosCore.Packets.Enumerations;
 using NosCore.Shared.Enumerations;
+using System;
+using System.Collections.Generic;
 
 namespace NosCore.Packets.ClientPackets.Commands
 {
@@ -21,7 +23,32 @@ namespace NosCore.Packets.ClientPackets.Commands
     [PacketHeaderAlias("%Familykeeper", Flag = nameof(RegionType.CS))]
     public class FamilyKeeperPacket : PacketBase
     {
+        // The word each client language gives for the two actions, in its command list and in its family guide.
+        private static readonly Dictionary<string, FamilyKeeperAction> Actions = new(StringComparer.OrdinalIgnoreCase)
+        {
+            ["Appointment"] = FamilyKeeperAction.Appointment,
+            ["Nomination"] = FamilyKeeperAction.Appointment,
+            ["Ernennung"] = FamilyKeeperAction.Appointment,
+            ["Nomina"] = FamilyKeeperAction.Appointment,
+            ["Nombramiento"] = FamilyKeeperAction.Appointment,
+            ["Atama"] = FamilyKeeperAction.Appointment,
+            ["Jmenování"] = FamilyKeeperAction.Appointment,
+            ["Dismiss"] = FamilyKeeperAction.Dismiss,
+            ["Ecarter"] = FamilyKeeperAction.Dismiss,
+            ["Ablehnen"] = FamilyKeeperAction.Dismiss,
+            ["Caccia"] = FamilyKeeperAction.Dismiss,
+            ["Rifiuta"] = FamilyKeeperAction.Dismiss,
+            ["Rechazar"] = FamilyKeeperAction.Dismiss,
+            ["Reddet"] = FamilyKeeperAction.Dismiss,
+            ["Zamítnout"] = FamilyKeeperAction.Dismiss,
+        };
+
         [PacketIndex(0)]
-        public required string CharacterName { get; set; }
+        public required string ActionWord { get; set; }
+
+        [PacketIndex(1, IsOptional = true)]
+        public string? CharacterName { get; set; }
+
+        public FamilyKeeperAction? Action => Actions.TryGetValue(ActionWord, out var action) ? action : null;
     }
 }
