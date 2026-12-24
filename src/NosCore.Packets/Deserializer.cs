@@ -28,7 +28,7 @@ namespace NosCore.Packets
             Layout = layout;
             Create = create;
             FirstFieldDefault = firstFieldDefault;
-            KeepsVerticalTabs = layout.Fields.Any(f => f.Index.EscapeSpaces && f.Index.SpaceEscape == "\v");
+            KeepsVerticalTabs = layout.HoldsVerticalTabs();
         }
 
         public int PropertyAmount { get; set; }

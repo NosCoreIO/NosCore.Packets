@@ -16,16 +16,16 @@ namespace NosCore.Packets.ServerPackets.Families
         [PacketIndex(0)]
         public FamilyLogType Type { get; set; }
 
-        [PacketIndex(1, IsOptional = true)]
+        [PacketIndex(1, IsOptional = true, EscapeSpaces = true, SpaceEscape = "\v")]
         public string? FirstArgument { get; set; }
 
-        [PacketIndex(2, IsOptional = true)]
+        [PacketIndex(2, IsOptional = true, EscapeSpaces = true, SpaceEscape = "\v")]
         public string? SecondArgument { get; set; }
 
-        [PacketIndex(3, IsOptional = true)]
+        [PacketIndex(3, IsOptional = true, EscapeSpaces = true, SpaceEscape = "\v")]
         public string? ThirdArgument { get; set; }
 
-        [PacketIndex(4, IsOptional = true)]
+        [PacketIndex(4, IsOptional = true, EscapeSpaces = true, SpaceEscape = "\v")]
         public string? FourthArgument { get; set; }
 
         [PacketIndex(5)]

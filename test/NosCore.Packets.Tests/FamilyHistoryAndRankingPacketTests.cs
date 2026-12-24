@@ -23,6 +23,8 @@ namespace NosCore.Packets.Tests
             typeof(GhisSubPacket),
             typeof(FhisStcPacket),
             typeof(TodayStcPacket),
+            typeof(GmsgPacket),
+            typeof(GmsgSubPacket),
             typeof(FslogStcPacket),
             typeof(FslogStcSubPacket),
         });
@@ -75,6 +77,51 @@ namespace NosCore.Packets.Tests
             });
 
             Assert.AreEqual("ghis 0 11|Newbie|Head|2 5|4|0", packet);
+        }
+
+        [TestMethod]
+        public void TheSpacesOfAQuoteOfTheDayAreVerticalTabs()
+        {
+            Assert.AreEqual("gmsg 1|Hello\vmy\vfamily 2|", Serializer.Serialize(new GmsgPacket
+            {
+                Entries = new List<GmsgSubPacket?>
+                {
+                    new() { CharacterId = 1, Message = "Hello my family" },
+                    new() { CharacterId = 2, Message = string.Empty }
+                }
+            }));
+            Assert.AreEqual("ghis 0 1|Bud|Hello\vmy\vfamily|3", Serializer.Serialize(new GhisPacket
+            {
+                Entries = new List<GhisSubPacket?>
+                {
+                    new() { Type = FamilyLogType.DailyMessage, FirstArgument = "Bud", SecondArgument = "Hello my family", HoursAgo = 3 }
+                }
+            }));
+        }
+
+        [TestMethod]
+        public void AQuoteOfTheDayReadsBackWithItsSpaces()
+        {
+            var deserializer = new Deserializer(new[] { typeof(GmsgPacket), typeof(GmsgSubPacket), typeof(GhisPacket), typeof(GhisSubPacket) });
+
+            var quotes = (GmsgPacket)deserializer.Deserialize("gmsg 1| 2|Hello\vmy\vfamily 3|");
+            Assert.AreEqual("Hello my family", quotes.Entries?[1]?.Message);
+
+            var history = (GhisPacket)deserializer.Deserialize("ghis 0 1|Bud|Hello\vmy\vfamily|3");
+            Assert.AreEqual("Hello my family", history.Entries?[0]?.SecondArgument);
+        }
+
+        [TestMethod]
+        public void ACompletedMissionAndAChampionLevelAreHistoryLines()
+        {
+            Assert.AreEqual("ghis 0 12|9005|1 14|Bud|10|4", Serializer.Serialize(new GhisPacket
+            {
+                Entries = new List<GhisSubPacket?>
+                {
+                    new() { Type = FamilyLogType.MissionCompleted, FirstArgument = "9005", HoursAgo = 1 },
+                    new() { Type = FamilyLogType.ChampionLevelUp, FirstArgument = "Bud", SecondArgument = "10", HoursAgo = 4 }
+                }
+            }));
         }
 
         [TestMethod]
