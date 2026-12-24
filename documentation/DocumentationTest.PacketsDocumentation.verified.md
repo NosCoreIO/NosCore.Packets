@@ -123,7 +123,10 @@
 - [isort](../src/NosCore.Packets/ClientPackets/Inventory/ISortPacket.cs) *InGame*
 - [mve2](../src/NosCore.Packets/ClientPackets/Inventory/Mve2Packet.cs) *InGame*
 - [mve](../src/NosCore.Packets/ClientPackets/Inventory/MvePacket.cs) *InGame*
+- [mviex](../src/NosCore.Packets/ClientPackets/Inventory/MviexPacket.cs) *InGame*
+- [mviitor](../src/NosCore.Packets/ClientPackets/Inventory/MviitorPacket.cs) *InGame*
 - [mvi](../src/NosCore.Packets/ClientPackets/Inventory/MviPacket.cs) *InGame*
+- [mvirtoi](../src/NosCore.Packets/ClientPackets/Inventory/MvirtoiPacket.cs) *InGame*
 - [pdti](../src/NosCore.Packets/ClientPackets/Inventory/PdtiPacket.cs) *InGame*
 - [put](../src/NosCore.Packets/ClientPackets/Inventory/PutPacket.cs) *InGame*
 - [remove](../src/NosCore.Packets/ClientPackets/Inventory/RemovePacket.cs) *InGame*

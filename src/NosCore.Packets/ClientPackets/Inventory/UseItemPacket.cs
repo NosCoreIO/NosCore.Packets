@@ -20,7 +20,7 @@ namespace NosCore.Packets.ClientPackets.Inventory
         [PacketIndex(1)]
         public long VisualId { get; set; }
 
-        [Range(0, 9)]
+        [Range(0, 10)]
         [PacketIndex(2)]
         public PocketType Type { get; set; }
 

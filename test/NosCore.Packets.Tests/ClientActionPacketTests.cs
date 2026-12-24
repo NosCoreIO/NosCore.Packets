@@ -18,7 +18,8 @@ namespace NosCore.Packets.Tests
     {
         private static readonly Deserializer Deserializer = new(new[]
         {
-            typeof(FbPacket), typeof(ClientBubbleEndPacket), typeof(WearPcPacket), typeof(RlPacket), typeof(RdPacket)
+            typeof(FbPacket), typeof(ClientBubbleEndPacket), typeof(WearPcPacket), typeof(RlPacket), typeof(RdPacket),
+            typeof(MviexPacket), typeof(MviitorPacket), typeof(MvirtoiPacket), typeof(UseItemPacket)
         });
 
         private static readonly Serializer Serializer = new(new[] { typeof(RlPacket) });
@@ -53,6 +54,37 @@ namespace NosCore.Packets.Tests
 
             Assert.AreEqual((byte)3, packet.InventorySlot);
             Assert.AreEqual((byte)2, packet.PartnerSlot);
+        }
+
+        [TestMethod]
+        public void AMoveInsideTheRaidInventoryIsRead()
+        {
+            var packet = (MviexPacket)Deserializer.Deserialize("mviex 10 0 1 12");
+
+            Assert.IsTrue(packet.IsValid);
+            Assert.AreEqual(PocketType.Raid, packet.InventoryType);
+            Assert.AreEqual((short)0, packet.Slot);
+            Assert.AreEqual((short)1, packet.Amount);
+            Assert.AreEqual((short)12, packet.DestinationSlot);
+        }
+
+        [TestMethod]
+        public void PartOfAStackMovedIntoOrOutOfTheRaidInventoryIsRead()
+        {
+            var into = (MviitorPacket)Deserializer.Deserialize("mviitor 3 5 12");
+            var outOf = (MvirtoiPacket)Deserializer.Deserialize("mvirtoi 12 5 3");
+
+            Assert.AreEqual(((short)3, (short)5, (short)12), (into.Slot, into.Amount, into.DestinationSlot));
+            Assert.AreEqual(((short)12, (short)5, (short)3), (outOf.Slot, outOf.Amount, outOf.DestinationSlot));
+        }
+
+        [TestMethod]
+        public void AnItemUsedFromTheRaidInventoryIsValid()
+        {
+            var packet = (UseItemPacket)Deserializer.Deserialize("u_i 1 1 10 2 0 0");
+
+            Assert.IsTrue(packet.IsValid);
+            Assert.AreEqual(PocketType.Raid, packet.Type);
         }
 
         [TestMethod]
