@@ -13,6 +13,7 @@ using NosCore.Packets.ClientPackets.Event;
 using NosCore.Packets.ClientPackets.Families;
 using NosCore.Packets.ClientPackets.Groups;
 using NosCore.Packets.ClientPackets.Miniland;
+using NosCore.Packets.ClientPackets.Quest;
 using NosCore.Packets.ClientPackets.Relations;
 using NosCore.Packets.Enumerations;
 using NosCore.Packets.ServerPackets.Groups;
@@ -35,7 +36,7 @@ namespace NosCore.Packets.Tests
             CollectionAssert.AreEqual(new[]
             {
                 "/", "0", ":", ";", "bldel", "blins", "btk", "c_close", "eqinfo", "fdel", "fins", "game_start",
-                "hero", "ncif", "npinfo", "pjoin", "pleave", "pulse", "qset", "req_info", "revival", "rxit", "say", "snap"
+                "hero", "ncif", "npinfo", "pjoin", "pleave", "pulse", "qset", "req_info", "revival", "rxit", "say", "script", "snap"
             }, headers);
         }
 
@@ -46,6 +47,7 @@ namespace NosCore.Packets.Tests
         [DataRow(typeof(JoinFamilyPacket))]
         [DataRow(typeof(MJoinPacket))]
         [DataRow(typeof(GboxPacket))]
+        [DataRow(typeof(ScriptClientPacket))]
         public void APacketTheServerAnswersWhileTradingIsAccepted(System.Type packet)
         {
             var header = packet.GetCustomAttribute<PacketHeaderAttribute>().NotNull();

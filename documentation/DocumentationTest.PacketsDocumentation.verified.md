@@ -190,7 +190,7 @@
 
 ### Quest
 - [qt](../src/NosCore.Packets/ClientPackets/Quest/QtPacket.cs) *InGame*
-- [script](../src/NosCore.Packets/ClientPackets/Quest/ScriptClientPacket.cs) *InGame*
+- [script](../src/NosCore.Packets/ClientPackets/Quest/ScriptClientPacket.cs) *InTrade | InGame | WhileDead*
 
 ### Quicklist
 - [qset](../src/NosCore.Packets/ClientPackets/Quicklist/QsetPacket.cs) *InTrade | InGame | WhileDead*

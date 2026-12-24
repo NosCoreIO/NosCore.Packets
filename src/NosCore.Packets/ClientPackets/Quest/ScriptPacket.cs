@@ -9,7 +9,7 @@ using NosCore.Packets.Enumerations;
 
 namespace NosCore.Packets.ClientPackets.Quest
 {
-    [PacketHeader("script", Scope.InGame)]
+    [PacketHeader("script", Scope.InGame | Scope.InTrade | Scope.WhileDead)]
     public class ScriptClientPacket : PacketBase
     {
         [PacketIndex(0)]
