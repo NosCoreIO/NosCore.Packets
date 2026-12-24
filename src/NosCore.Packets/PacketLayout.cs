@@ -84,6 +84,14 @@ namespace NosCore.Packets
         // The optional fields that a line may leave out ahead of the last one.
         public string[] LeftOutCandidates { get; }
 
+        // Whether a text of the packet, or of a sub-packet in it, writes its spaces as vertical tabs.
+        public bool HoldsVerticalTabs() => HoldsVerticalTabs(new HashSet<PacketLayout>());
+
+        private bool HoldsVerticalTabs(HashSet<PacketLayout> visited) => visited.Add(this) && Fields.Any(field =>
+            field.Index is { EscapeSpaces: true, SpaceEscape: "\v" }
+            || (field.Kind == FieldKind.SubPacket && field.Layout.HoldsVerticalTabs(visited))
+            || (field.Kind == FieldKind.List && typeof(IPacket).IsAssignableFrom(field.ElementType) && field.ElementLayout.HoldsVerticalTabs(visited)));
+
         // A sub-packet written as one token joins its fields with the list's separator, or with the
         // separator a field names for itself (gexp's "id|experience").
         public bool IsJoined(string token, string listSeparator)

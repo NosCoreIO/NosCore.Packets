@@ -100,6 +100,18 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
+        public void AQuoteOfTheDayReadsBackWithItsSpaces()
+        {
+            var deserializer = new Deserializer(new[] { typeof(GmsgPacket), typeof(GmsgSubPacket), typeof(GhisPacket), typeof(GhisSubPacket) });
+
+            var quotes = (GmsgPacket)deserializer.Deserialize("gmsg 1| 2|Hello\vmy\vfamily 3|");
+            Assert.AreEqual("Hello my family", quotes.Entries?[1]?.Message);
+
+            var history = (GhisPacket)deserializer.Deserialize("ghis 0 1|Bud|Hello\vmy\vfamily|3");
+            Assert.AreEqual("Hello my family", history.Entries?[0]?.SecondArgument);
+        }
+
+        [TestMethod]
         public void ACompletedMissionAndAChampionLevelAreHistoryLines()
         {
             Assert.AreEqual("ghis 0 12|9005|1 14|Bud|10|4", Serializer.Serialize(new GhisPacket
