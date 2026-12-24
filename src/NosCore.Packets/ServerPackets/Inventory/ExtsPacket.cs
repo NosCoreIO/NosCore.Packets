@@ -25,6 +25,6 @@ namespace NosCore.Packets.ServerPackets.Inventory
         public byte EtcExtension { get; set; }
 
         [PacketIndex(4)]
-        public byte Unknown { get; set; }
+        public byte RaidExtension { get; set; }
     }
 }

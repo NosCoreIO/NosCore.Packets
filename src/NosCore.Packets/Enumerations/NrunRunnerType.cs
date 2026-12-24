@@ -180,7 +180,7 @@ namespace NosCore.Packets.Enumerations
         GetQuestAmoraValentinesDay = 337,
         SkyTower = 338,
         GetQuestASpecialEnergy = 339, //Type = quest id
-        GetThirdMartialArtistQuest = 340, //Used to obtain the Martial Artist SP3, type = quest id = 6332
+        GetAct72Quest = 340,
         EnterCelestialSpireUppermostLevel = 341,
         EnterCelestialSpireChallengeLowerLevels = 342,
         EnterCelestialSpireChallengeMiddleLevels = 343,
