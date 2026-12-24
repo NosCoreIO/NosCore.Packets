@@ -10,7 +10,7 @@ using NosCore.Packets.Enumerations;
 
 namespace NosCore.Packets.ServerPackets.Groups
 {
-    [PacketHeader("pjoin", Scope.InGame | Scope.WhileDead)]
+    [PacketHeader("pjoin", Scope.InGame | Scope.InTrade | Scope.WhileDead)]
     public class PjoinPacket : PacketBase
     {
         [PacketIndex(0)]

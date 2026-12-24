@@ -60,6 +60,7 @@ namespace NosCore.Packets.Tests
         [DataRow("qr 8 914 1")]
         [DataRow("qr 7 1257 1 0 0 0 0 0 0 0 0 0 3249")]
         [DataRow("rc_scalc 1 80998 10 10 0 809980 1429")]
+        [DataRow("rc_scalc 1 2000000 1 1 100000 2000000 1429")]
         [DataRow("cl 1000001 2 0")]
         [DataRow("e_info 10 2105 85 1 0 50 0 581 769 518 4 80 0 331 529 306 529 309 80 60 60 70 31811 12818 -1 PetA 0 0")]
         [DataRow("e_info 4 347 1 0 0 0 120 0")]

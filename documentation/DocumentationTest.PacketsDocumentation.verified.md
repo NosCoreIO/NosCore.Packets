@@ -387,7 +387,7 @@
 - [ftpt](../src/NosCore.Packets/ServerPackets/Groups/FtptPacket.cs) *InGame*
 - [pinit](../src/NosCore.Packets/ServerPackets/Groups/PinitPacket.cs) *InGame*
 - [pinit_sub_packet](../src/NosCore.Packets/ServerPackets/Groups/PinitSubPacket.cs) *InGame*
-- [pjoin](../src/NosCore.Packets/ServerPackets/Groups/PjoinPacket.cs) *InGame | WhileDead*
+- [pjoin](../src/NosCore.Packets/ServerPackets/Groups/PjoinPacket.cs) *InTrade | InGame | WhileDead*
 
 ### Inventory
 - [e_info](../src/NosCore.Packets/ServerPackets/Inventory/EInfoAccessoryPacket.cs) *InGame*
