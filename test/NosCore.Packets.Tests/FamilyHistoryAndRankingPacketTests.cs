@@ -54,7 +54,7 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
-        [DataRow(FamilyRankingType.Experience, FamilyRankingTab.Current)]
+        [DataRow(FamilyRankingType.CurrentExperience, FamilyRankingTab.Current)]
         [DataRow(FamilyRankingType.CurrentDemons, FamilyRankingTab.Current)]
         [DataRow(FamilyRankingType.LastMonthAngels, FamilyRankingTab.Monthly)]
         [DataRow(FamilyRankingType.DailyReputation, FamilyRankingTab.More)]
@@ -147,7 +147,7 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
-        [DataRow("frank_cts 0", FamilyRankingType.Experience)]
+        [DataRow("frank_cts 0", FamilyRankingType.CurrentExperience)]
         [DataRow("frank_cts 3", FamilyRankingType.CurrentDemons)]
         [DataRow("frank_cts 2", FamilyRankingType.CurrentAngels)]
         [DataRow("frank_cts 4", FamilyRankingType.LastMonthExperience)]

@@ -15,8 +15,9 @@ namespace NosCore.Packets.ServerPackets.Families
         [PacketIndex(0)]
         public long CharacterId { get; set; }
 
+        // Year, month, day and hour as yyMMddHH.
         [PacketIndex(1)]
-        public long FamilyId { get; set; }
+        public int JoinedAt { get; set; }
 
         [PacketIndex(2)]
         public string? Name { get; set; }
@@ -38,5 +39,9 @@ namespace NosCore.Packets.ServerPackets.Families
 
         [PacketIndex(8)]
         public byte HeroLevel { get; set; }
+
+        // Written after the name of an offline member; -1 writes nothing.
+        [PacketIndex(9)]
+        public int HoursOffline { get; set; }
     }
 }

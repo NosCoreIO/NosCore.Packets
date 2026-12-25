@@ -8,9 +8,8 @@ namespace NosCore.Packets.Enumerations
 {
     public enum FamilyRankingType : byte
     {
-        // Current Rankings tab.
-        Experience = 0,
-        MonthlyExperience = 1,
+        // Current Rankings tab: the running month.
+        CurrentExperience = 0,
         CurrentAngels = 2,
         CurrentDemons = 3,
 
