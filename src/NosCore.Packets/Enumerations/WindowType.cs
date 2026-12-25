@@ -27,6 +27,7 @@ namespace NosCore.Packets.Enumerations
         UpgradeSpChiken = 35, // Scroll Chiken - event
         ListFamilySkills = 37,
         UpgradeSpPyjama = 38, // Scroll Pyjama - Event
+        UpgradeSpJajamaru = 39,
         PerfectSp = 41,
         UpgradeSpPirate = 42, // Scroll Pirate - Event
 
@@ -48,6 +49,8 @@ namespace NosCore.Packets.Enumerations
         EnchantFairy = 96,
         ProduceShellPowder = 99,
         UpgradeShell = 104,
-        EngraveShell = 105
+        EngraveShell = 105,
+        PerfectSpDivine = 106,
+        SumResistanceBlessed = 107
     }
 }

@@ -398,10 +398,13 @@ u_s 3 3 900004 20 30
 u_ts 3 20 30	NosCore#5401
 up_gr 0 0 5
 up_gr 3 0 0 0 1 1 6 10
-up_gr 8 0 5 0 6
+up_gr 8 0 5 0 6 0
 up_gr 9 1 5 1 0 0
-up_gr 41 1 5
+up_gr 39 0 5 1
+up_gr 41 0 5 1 0
 up_gr 53 1 5
+up_gr 106 0 5 1 9
+up_gr 107 0 5 0 6 12
 useobj a 7
 useobj Tester 7
 useobjse Tester 7 900001 0	NosCore#5401
