@@ -8,6 +8,7 @@ namespace NosCore.Packets.Enumerations
 {
     public enum QuestType : short
     {
+        None = 0, // A place in the quest window that offers a quest without naming it
         Hunt = 1,
         SpecialCollect = 2,
         CollectInRaid = 3,

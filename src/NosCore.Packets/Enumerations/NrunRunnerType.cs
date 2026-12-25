@@ -8,6 +8,7 @@ namespace NosCore.Packets.Enumerations
 {
     public enum NrunRunnerType : short
     {
+        CountdownEnded = 0, // Sent with nothing else when the clock of a room runs out.
         ChangeClass = 1,
         UpgradeItem = 2,
         GetXCompanion = 3, // The type is the VNum of the companion, used for the 3 first companions (via TS dialog).
