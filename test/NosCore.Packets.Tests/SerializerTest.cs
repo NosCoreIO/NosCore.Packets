@@ -158,7 +158,7 @@ namespace NosCore.Packets.Tests
         [TestMethod]
         public void AnEscapedFieldIsReadBackWithItsSpaces()
         {
-            var line = Serializer.Serialize(new EInfoNpcMonsterPacket { Unknown = -1, Name = "Fire Cannoneer" });
+            var line = Serializer.Serialize(new EInfoNpcMonsterPacket { Name = "Fire Cannoneer" });
 
             var packet = (EInfoNpcMonsterPacket)new Deserializer(new[] { typeof(EInfoNpcMonsterPacket) }).Deserialize(line);
 
@@ -170,7 +170,6 @@ namespace NosCore.Packets.Tests
         {
             var testPacket = new EInfoNpcMonsterPacket
             {
-                Unknown = -1,
                 Name = "Fire Cannoneer"
             };
 
