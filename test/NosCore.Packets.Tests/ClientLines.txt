@@ -222,7 +222,7 @@ n_run 14 18 2 900003
 n_run 12 107 2 900003 5
 n_run 12 104 2 900003 5 6	meaning of the last number unknown
 n_run 14 155 2 900003 5
-n_run 0 0	sent by the client when nothing is chosen
+n_run 0 0
 n_run 18
 n_run  346 0 2 900003
 n_run 1000 608   2 900003	the dialog that sends it is not offered by any NPC
@@ -282,7 +282,7 @@ qset 1 0 1 0 6
 qset 3 0 1
 qt 1 2021
 qt 0 2021
-qt 2 4	NosCore#6358
+qt 2 4
 qt 3 4
 qt 4 4
 raidopen

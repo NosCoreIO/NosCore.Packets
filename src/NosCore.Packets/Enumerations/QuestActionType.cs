@@ -10,6 +10,7 @@ namespace NosCore.Packets.Enumerations
     {
         Dialog = 0,
         Achieve = 1,
+        Start = 2,
         GiveUp = 3,
         Validate = 4
     }
