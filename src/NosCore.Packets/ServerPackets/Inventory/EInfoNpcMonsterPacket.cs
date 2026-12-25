@@ -88,15 +88,15 @@ namespace NosCore.Packets.ServerPackets.Inventory
         public int MaxMp { get; set; }
 
         [PacketIndex(24)]
-        public int Unknown { get; set; } = -1;
+        public short Morph { get; set; } = -1;
 
         [PacketIndex(25, EscapeSpaces = true)]
         public string? Name { get; set; }
 
         [PacketIndex(26, IsOptional = true)]
-        public int? Unknown2 { get; set; }
+        public Game18NConstString? SpecialistName { get; set; }
 
         [PacketIndex(27, IsOptional = true)]
-        public int? Unknown3 { get; set; }
+        public int? Unknown { get; set; }
     }
 }

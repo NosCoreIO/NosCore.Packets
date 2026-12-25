@@ -246,7 +246,7 @@ namespace NosCore.Packets.Tests
         {
             var info = (EInfoNpcMonsterPacket)ClientSide.Deserialize("e_info 10 1613 97 3 1 70 4 896 994 978 10 210 7 988 1136 1030 1136 931 94 108 111 92 53223 9170 3240 @ 2842 0");
 
-            Assert.AreEqual(("@", (int?)2842, (int?)0), (info.Name, info.Unknown2, info.Unknown3));
+            Assert.AreEqual(((short)3240, "@", (Game18NConstString?)2842), (info.Morph, info.Name, info.SpecialistName));
         }
     }
 }

@@ -9,25 +9,26 @@ using NosCore.Packets.Enumerations;
 
 namespace NosCore.Packets.ServerPackets.Player
 {
+    // The record box of the character window.
     [PacketHeader("scr", Scope.InGame)]
     public class ScrPacket : PacketBase
     {
         [PacketIndex(0)]
-        public int Unknow1 { get; set; }
+        public int Kills { get; set; }
 
         [PacketIndex(1)]
-        public int Unknow2 { get; set; }
+        public int Deaths { get; set; }
 
         [PacketIndex(2)]
-        public int Unknow3 { get; set; }
+        public int Compliments { get; set; }
 
         [PacketIndex(3)]
-        public int Unknow4 { get; set; }
+        public int MonthlyCombatPoints { get; set; }
 
         [PacketIndex(4)]
-        public int Unknow5 { get; set; }
+        public int CombatPointsLeft { get; set; }
 
         [PacketIndex(5)]
-        public int Unknow6 { get; set; }
+        public int Unknow { get; set; }
     }
 }

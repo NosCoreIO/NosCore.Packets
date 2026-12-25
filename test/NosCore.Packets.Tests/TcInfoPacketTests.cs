@@ -5,6 +5,7 @@
 // -----------------------------------
 
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NosCore.Packets.Enumerations;
 using NosCore.Packets.Interfaces;
 using NosCore.Packets.ServerPackets.Player;
 
@@ -56,6 +57,21 @@ namespace NosCore.Packets.Tests
             var wire = Serializer.Serialize(new TcInfoPacket { Name = "Tester", Biography = "Hi" });
 
             Assert.AreEqual("tc_info 0 Tester 0 0 0 0 -1 - 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 Hi", wire);
+        }
+
+        [TestMethod]
+        public void TheFamilyRankFollowsTheFamilyId()
+        {
+            var line = Serializer.Serialize(new TcInfoPacket
+            {
+                Name = "Tester", FamilyId = 7, FamilyRank = Game18NConstString.Familyhead, FamilyName = "Fam",
+                CombatPointsLeft = 20, MonthlyCombatPoints = 30, MasterPoints = 145, MasterEntries = 6
+            });
+            var card = (TcInfoPacket)new Deserializer(new[] { typeof(TcInfoPacket) }).Deserialize(line);
+
+            Assert.AreEqual("tc_info 0 Tester 0 0 0 0 7.915 Fam 0 0 0 0 0 0 0 0 0 0 0 0 0 0 20 30 0 0 0 0 0 145 6 0 0 0 0 0 0 0 833", line);
+            Assert.AreEqual((7L, Game18NConstString.Familyhead, "Fam", 145L, 6L),
+                (card.FamilyId, card.FamilyRank, card.FamilyName, card.MasterPoints, card.MasterEntries));
         }
     }
 }
