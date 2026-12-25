@@ -21,7 +21,7 @@ namespace NosCore.Packets.ServerPackets.Inventory
         [PacketIndex(1)]
         public UpgradeRareSubPacket? ArmorUpgradeRareSubPacket { get; set; }
 
-        private readonly EquipmentSubPacket?[] _slots = new EquipmentSubPacket?[(int)EquipmentType.WingSkin + 1];
+        private readonly EquipmentSubPacket?[] _slots = new EquipmentSubPacket?[(int)EquipmentType.MiniPet + 1];
 
         // The line holds only the worn slots, each naming its own type, so a reader places them by that type.
         [PacketIndex(2, IsOptional = true)]
@@ -142,6 +142,12 @@ namespace NosCore.Packets.ServerPackets.Inventory
         {
             get => _slots[(int)EquipmentType.WingSkin];
             set => _slots[(int)EquipmentType.WingSkin] = value;
+        }
+
+        public EquipmentSubPacket? MiniPet
+        {
+            get => _slots[(int)EquipmentType.MiniPet];
+            set => _slots[(int)EquipmentType.MiniPet] = value;
         }
     }
 }

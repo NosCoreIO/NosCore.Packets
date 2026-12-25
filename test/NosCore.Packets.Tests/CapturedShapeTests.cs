@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using NosCore.Packets.Enumerations;
+using NosCore.Packets.ServerPackets.Bazaar;
 using NosCore.Packets.ServerPackets.Entities;
 using NosCore.Packets.ServerPackets.Inventory;
 using NosCore.Packets.ServerPackets.Parcel;
@@ -150,6 +151,26 @@ namespace NosCore.Packets.Tests
             Assert.AreEqual((short)3, packet.Hat.Upgrade);
             Assert.AreEqual((short)901, packet.Sp.NotNull().VNum);
             Assert.AreEqual(line, Serializer.Serialize(packet));
+        }
+
+        [TestMethod]
+        public void AWornMiniPetHasTheSlotAfterTheWings()
+        {
+            const string line = "equip 0 0 16.4434.0.0.0.0.0 17.8595.0.0.0.0.0";
+            var deserializer = new Deserializer(new[] { typeof(EquipPacket), typeof(UpgradeRareSubPacket), typeof(EquipmentSubPacket) });
+
+            var packet = (EquipPacket)deserializer.Deserialize(line);
+
+            Assert.AreEqual((short)8595, packet.MiniPet.NotNull().VNum);
+            Assert.AreEqual(line, Serializer.Serialize(packet));
+        }
+
+        [TestMethod]
+        public void AListingThatIsGoneIsAnsweredWithAPriceOfZero()
+        {
+            var packet = new RCScalcPacket { Price = 0 };
+
+            Assert.IsTrue(packet.IsValid);
         }
 
         [TestMethod]
