@@ -36,8 +36,8 @@ namespace NosCore.Packets.Tests
         [TestMethod]
         public void TheCharacterListStartCarriesTheCreationMode()
         {
-            Assert.AreEqual("clist_start 1", Serializer.Serialize(new ClistStartPacket { Mode = CharacterCreationMode.AllClasses }));
-            Assert.AreEqual((CharacterCreationMode)2, ((ClistStartPacket)Deserializer.Deserialize("clist_start 2")).Mode);
+            Assert.AreEqual("clist_start 1", Serializer.Serialize(new ClistStartPacket { Mode = CharacterCreationMode.AllClassesAtLevel80 }));
+            Assert.AreEqual(CharacterCreationMode.AllClassesAtLevel81, ((ClistStartPacket)Deserializer.Deserialize("clist_start 2")).Mode);
         }
 
         [TestMethod]
