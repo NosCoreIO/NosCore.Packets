@@ -17,7 +17,7 @@ namespace NosCore.Packets.ServerPackets.Bazaar
         [PacketIndex(0)]
         public VisualType Type { get; set; }
         [PacketIndex(1)]
-        [Range(1, long.MaxValue)]
+        [Range(0, long.MaxValue)]
         public long Price { get; set; }
         [PacketIndex(2)]
         public short RemainingAmount { get; set; }
