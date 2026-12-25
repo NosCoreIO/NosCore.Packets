@@ -36,14 +36,16 @@ namespace NosCore.Packets.ClientPackets.Player
         [PacketAbsentWhen(nameof(UpgradeType), UpgradePacketType.CarveRune, UpgradePacketType.CarveRunePremiumFortune, UpgradePacketType.CarveRuneFortune, UpgradePacketType.CarveRunePremium,
             UpgradePacketType.UpgradeFairy, UpgradePacketType.EnchantFairy, UpgradePacketType.UpgradeShell, UpgradePacketType.EngraveShell, UpgradePacketType.CellonItem,
             UpgradePacketType.UpgradeItem, UpgradePacketType.UpgradeItemProtected, UpgradePacketType.UpgradeItemGoldScroll, UpgradePacketType.RarifyItem, UpgradePacketType.RarifyItemProtected,
-            UpgradePacketType.UpgradeSpNoProtection, UpgradePacketType.UpgradeSpProtected, UpgradePacketType.UpgradeSpProtected2, UpgradePacketType.UpgradeSpChiken, UpgradePacketType.UpgradeSpPyjama, UpgradePacketType.UpgradeSpPirate)]
+            UpgradePacketType.UpgradeSpNoProtection, UpgradePacketType.UpgradeSpProtected, UpgradePacketType.UpgradeSpProtected2, UpgradePacketType.UpgradeSpChiken, UpgradePacketType.UpgradeSpPyjama, UpgradePacketType.UpgradeSpJajamaru, UpgradePacketType.UpgradeSpPirate,
+            UpgradePacketType.PerfectSp, UpgradePacketType.PerfectSpDivine)]
         public PocketType? InventoryType2 { get; set; }
 
         [PacketIndex(6, IsOptional = true)]
         [PacketAbsentWhen(nameof(UpgradeType), UpgradePacketType.CarveRune, UpgradePacketType.CarveRunePremiumFortune, UpgradePacketType.CarveRuneFortune, UpgradePacketType.CarveRunePremium,
             UpgradePacketType.UpgradeFairy, UpgradePacketType.EnchantFairy, UpgradePacketType.UpgradeShell, UpgradePacketType.EngraveShell, UpgradePacketType.CellonItem,
             UpgradePacketType.UpgradeItem, UpgradePacketType.UpgradeItemProtected, UpgradePacketType.UpgradeItemGoldScroll, UpgradePacketType.RarifyItem, UpgradePacketType.RarifyItemProtected,
-            UpgradePacketType.UpgradeSpNoProtection, UpgradePacketType.UpgradeSpProtected, UpgradePacketType.UpgradeSpProtected2, UpgradePacketType.UpgradeSpChiken, UpgradePacketType.UpgradeSpPyjama, UpgradePacketType.UpgradeSpPirate)]
+            UpgradePacketType.UpgradeSpNoProtection, UpgradePacketType.UpgradeSpProtected, UpgradePacketType.UpgradeSpProtected2, UpgradePacketType.UpgradeSpChiken, UpgradePacketType.UpgradeSpPyjama, UpgradePacketType.UpgradeSpJajamaru, UpgradePacketType.UpgradeSpPirate,
+            UpgradePacketType.PerfectSp, UpgradePacketType.PerfectSpDivine)]
         public byte? Slot2 { get; set; }
 
         [PacketIndex(7, IsOptional = true)]
@@ -72,7 +74,8 @@ namespace NosCore.Packets.ClientPackets.Player
         // How many of the item the window took; always 1 for gear and cards.
         [PacketIndex(12, IsOptional = true)]
         [PacketPresentWhen(nameof(UpgradeType), UpgradePacketType.UpgradeItem, UpgradePacketType.UpgradeItemProtected, UpgradePacketType.UpgradeItemGoldScroll,
-            UpgradePacketType.UpgradeSpNoProtection, UpgradePacketType.UpgradeSpProtected, UpgradePacketType.UpgradeSpProtected2, UpgradePacketType.UpgradeSpChiken, UpgradePacketType.UpgradeSpPyjama, UpgradePacketType.UpgradeSpPirate)]
+            UpgradePacketType.UpgradeSpNoProtection, UpgradePacketType.UpgradeSpProtected, UpgradePacketType.UpgradeSpProtected2, UpgradePacketType.UpgradeSpChiken, UpgradePacketType.UpgradeSpPyjama, UpgradePacketType.UpgradeSpJajamaru, UpgradePacketType.UpgradeSpPirate,
+            UpgradePacketType.PerfectSp, UpgradePacketType.PerfectSpDivine)]
         public short? Amount { get; set; }
 
         // The first argument of the wopen that opened the window, sent back.
@@ -80,7 +83,8 @@ namespace NosCore.Packets.ClientPackets.Player
         [PacketPresentWhen(nameof(UpgradeType), UpgradePacketType.CarveRune, UpgradePacketType.CarveRunePremiumFortune, UpgradePacketType.CarveRuneFortune, UpgradePacketType.CarveRunePremium,
             UpgradePacketType.UpgradeFairy, UpgradePacketType.EnchantFairy, UpgradePacketType.UpgradeShell, UpgradePacketType.EngraveShell,
             UpgradePacketType.UpgradeItem, UpgradePacketType.UpgradeItemProtected, UpgradePacketType.UpgradeItemGoldScroll, UpgradePacketType.RarifyItem, UpgradePacketType.RarifyItemProtected,
-            UpgradePacketType.UpgradeSpNoProtection, UpgradePacketType.UpgradeSpProtected, UpgradePacketType.UpgradeSpProtected2)]
+            UpgradePacketType.UpgradeSpNoProtection, UpgradePacketType.UpgradeSpProtected, UpgradePacketType.UpgradeSpProtected2,
+            UpgradePacketType.PerfectSp, UpgradePacketType.PerfectSpDivine, UpgradePacketType.SumResistance, UpgradePacketType.SumResistanceBlessed)]
         public short? WindowArgument { get; set; }
 
         // Set by the "Max. Upgrade" button. The client tries again on each shop_cont.

@@ -20,6 +20,7 @@ namespace NosCore.Packets.Enumerations
         UpgradeSpProtected2 = 26, // Scroll Blue or red - Need to verify
         UpgradeSpChiken = 35, // Scroll Chiken - event
         UpgradeSpPyjama = 38, // Scroll Pyjama - Event
+        UpgradeSpJajamaru = 39,
         PerfectSp = 41,
         UpgradeSpPirate = 42, // Scroll Pirate - Event
 
@@ -50,6 +51,8 @@ namespace NosCore.Packets.Enumerations
         UpgradeFairy = 95,
         EnchantFairy = 96,
         UpgradeShell = 104,
-        EngraveShell = 105
+        EngraveShell = 105,
+        PerfectSpDivine = 106,
+        SumResistanceBlessed = 107
     }
 }

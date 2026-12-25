@@ -26,6 +26,8 @@ namespace NosCore.Packets.Tests
         [DataRow("up_gr 95 0 12 -1", UpgradePacketType.UpgradeFairy, -1)]
         [DataRow("up_gr 104 0 12 121", UpgradePacketType.UpgradeShell, 121)]
         [DataRow("up_gr 105 0 12 0", UpgradePacketType.EngraveShell, 0)]
+        [DataRow("up_gr 41 0 12 1 0", UpgradePacketType.PerfectSp, 0)]
+        [DataRow("up_gr 106 0 12 1 9", UpgradePacketType.PerfectSpDivine, 9)]
         public void AnUpgradeSendsBackTheArgumentOfItsWindow(string line, UpgradePacketType type, int argument)
         {
             var packet = (UpgradePacket)Deserializer.Deserialize(line);
@@ -34,6 +36,16 @@ namespace NosCore.Packets.Tests
             Assert.AreEqual((short)argument, packet.WindowArgument);
             Assert.IsNull(packet.InventoryType2);
             Assert.AreEqual(line, Serializer.Serialize(packet));
+        }
+
+        [TestMethod]
+        [DataRow("up_gr 8 0 12 0 13 0", UpgradePacketType.SumResistance, 0)]
+        [DataRow("up_gr 107 0 12 0 13 9", UpgradePacketType.SumResistanceBlessed, 9)]
+        public void ACombinationNamesBothItemsBeforeTheArgument(string line, UpgradePacketType type, int argument)
+        {
+            var packet = (UpgradePacket)Deserializer.Deserialize(line);
+
+            Assert.AreEqual((type, (short)12, (byte?)13, (short?)argument), (packet.UpgradeType, packet.Slot, packet.Slot2, packet.WindowArgument));
         }
 
         [TestMethod]
