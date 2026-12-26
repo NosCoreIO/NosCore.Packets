@@ -18,6 +18,8 @@ namespace NosCore.Packets.Tests
         {
             typeof(FmiPacket),
             typeof(FmiSubPacket),
+            typeof(FmpPacket),
+            typeof(FmpSubPacket),
         });
 
         [TestMethod]
@@ -34,6 +36,21 @@ namespace NosCore.Packets.Tests
             });
 
             Assert.AreEqual("fmi 1|9018|1|20261113|0 1|9037|2|7|0 0|9004|2|3|12", packet);
+        }
+
+        [TestMethod]
+        public void EachRewardJoinsItsItemAndItsStateWithAPipe()
+        {
+            var packet = Serializer.Serialize(new FmpPacket
+            {
+                Entries = new List<FmpSubPacket?>
+                {
+                    new() { ItemVNum = 9695, Value = (short)FamilyRewardState.Active },
+                    new() { ItemVNum = 9675, Value = (short)FamilyRewardState.UsedToday }
+                }
+            });
+
+            Assert.AreEqual("fmp 9695|0 9675|2", packet);
         }
     }
 }
