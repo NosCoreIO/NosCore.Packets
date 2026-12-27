@@ -48,6 +48,9 @@ namespace NosCore.Packets.Enumerations
         CarveRuneFortune = 86,
         CarveRunePremium = 91,
 
+        // Sent by the window of the Dragon Card Protection Scroll.
+        UpgradeSpDragonProtected = 90,
+
         UpgradeFairy = 95,
         EnchantFairy = 96,
         UpgradeShell = 104,
