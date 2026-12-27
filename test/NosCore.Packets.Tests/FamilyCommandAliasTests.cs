@@ -30,6 +30,15 @@ namespace NosCore.Packets.Tests
         });
 
         [TestMethod]
+        public void AKeeperCommandWithoutItsWordNamesNoAction()
+        {
+            var command = (FamilyKeeperPacket)Deserializer.Deserialize("%Familykeeper");
+
+            Assert.IsNull(command.Action);
+            Assert.IsFalse(command.IsValid);
+        }
+
+        [TestMethod]
         [DataRow("%Têtedefamille Buddy", typeof(FamilyHeadPacket))]
         [DataRow("%Capofamiglia Buddy", typeof(FamilyHeadPacket))]
         [DataRow("%Szef Buddy", typeof(FamilyHeadPacket))]
