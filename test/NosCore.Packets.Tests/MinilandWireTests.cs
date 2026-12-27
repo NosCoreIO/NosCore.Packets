@@ -44,5 +44,20 @@ namespace NosCore.Packets.Tests
                 MlobjSubPacket = new MlobjSubPacket { MapX = 18, MapY = 19, Width = 2, Height = 2, DurabilityPoint = 500 }
             }));
         }
+
+        [TestMethod]
+        public void MlobjEndsWithTheSwitchAndWhetherTheObjectIsInUse()
+        {
+            Assert.AreEqual("mlobj 1 0 31 3 4 2 0 100 1 0", Serializer.Serialize(new MlobjPacket
+            {
+                InUse = true,
+                MlobjSubPacket = new MlobjSubPacket { MapX = 31, MapY = 3, Width = 4, Height = 2, IsSwitchedOn = true }
+            }));
+            Assert.AreEqual("mlobj 1 0 31 3 4 2 0 100 0 1", Serializer.Serialize(new MlobjPacket
+            {
+                InUse = true,
+                MlobjSubPacket = new MlobjSubPacket { MapX = 31, MapY = 3, Width = 4, Height = 2, IsInUse = true }
+            }));
+        }
     }
 }

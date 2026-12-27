@@ -30,9 +30,10 @@ namespace NosCore.Packets.ServerPackets.Miniland
         public byte Unknown { get; set; } = 100;
 
         [PacketIndex(6)]
-        public bool Unknown2 { get; set; }
+        public bool IsSwitchedOn { get; set; }
 
+        // 1 on a mall object that has been placed, 0 on a warehouse without that flag.
         [PacketIndex(7)]
-        public bool IsWarehouse { get; set; }
+        public bool IsInUse { get; set; }
     }
 }
