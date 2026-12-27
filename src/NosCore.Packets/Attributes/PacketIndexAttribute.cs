@@ -26,6 +26,9 @@ namespace NosCore.Packets.Attributes
 
         public bool IsOptional { get; set; }
 
+        // A numeric field shared with an enum still accepts its member names on input.
+        public Type? EnumNames { get; set; }
+
         public string? SpecialSeparator { get; set; }
 
         public bool RemoveHeader { get; set; }

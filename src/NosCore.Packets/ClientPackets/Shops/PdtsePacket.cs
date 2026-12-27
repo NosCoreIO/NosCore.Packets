@@ -23,20 +23,26 @@ namespace NosCore.Packets.ClientPackets.Shops
         public short VNum { get; set; }
 
         // A cooking request ends at the marker. Its delay reply names the station where gear names a button.
-        [PacketIndex(2)]
+        [PacketIndex(2, EnumNames = typeof(PocketType))]
         public short? PocketOrMarker { get; set; }
 
         [PacketIndex(3, IsOptional = true)]
         [PacketAbsentWhen(nameof(PocketOrMarker), CookingMarker)]
         public short Slot { get; set; } = -1;
 
-        [PacketIndex(4, IsOptional = true)]
+        [PacketIndex(4, IsOptional = true, EnumNames = typeof(PdtseOption))]
         [PacketAbsentWhen(nameof(PocketOrMarker), CookingMarker)]
         public long OptionOrStationId { get; set; }
 
-        // Asked only when the bag holds limited copies of the materials: the product is then limited too.
+        // A nullable Boolean would read a trailing -1 as absent and any other non-1 token as false.
         [PacketIndex(5, IsOptional = true)]
-        public bool? UseLimitedMaterials { get; set; }
+        public string? MaterialFlag { get; set; }
+
+        public bool? UseLimitedMaterials
+        {
+            get => MaterialFlag switch { "0" => false, "1" => true, _ => null };
+            set => MaterialFlag = value switch { false => "0", true => "1", null => null };
+        }
 
         public bool StartsCooking => Type == PdtsePacketType.Produce && PocketOrMarker == CookingMarker;
 
@@ -71,12 +77,17 @@ namespace NosCore.Packets.ClientPackets.Shops
         {
             if (StartsCooking)
             {
-                if (Slot != -1 || OptionOrStationId != 0 || UseLimitedMaterials != null)
+                if (Slot != -1 || OptionOrStationId != 0 || MaterialFlag != null)
                 {
                     yield return new ValidationResult("A cooking request ends at the list marker.");
                 }
 
                 yield break;
+            }
+
+            if (MaterialFlag is not (null or "-1" or "0" or "1"))
+            {
+                yield return new ValidationResult("Invalid production material choice.");
             }
 
             if (PocketOrMarker is < 0 or > byte.MaxValue)

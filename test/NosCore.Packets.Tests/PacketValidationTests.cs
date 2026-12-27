@@ -104,7 +104,13 @@ namespace NosCore.Packets.Tests
         [TestMethod]
         [DataRow("pdtse 1 2288 -200")]
         [DataRow("pdtse 0 2288 -200 1")]
+        [DataRow("pdtse 0 2288 -200 -1")]
+        [DataRow("pdtse 0 2288 -200 -1 1")]
+        [DataRow("pdtse 0 2288 -200  1")]
         [DataRow("pdtse 0 2288 0 0 1234567")]
+        [DataRow("pdtse 0 2288 0 0 1234567 invalid")]
+        [DataRow("pdtse 0 2288 0 0 1234567 2")]
+        [DataRow("pdtse 0 2288 0 0 1234567 0 1")]
         [DataRow("pdtse 0 2288 0 0 1234567 1")]
         [DataRow("pdtse 0 2288 0 1 1234567 0")]
         [DataRow("pdtse 0 2288 1 0 1234567 0")]
@@ -112,6 +118,16 @@ namespace NosCore.Packets.Tests
         public void OnlyTheCookingShapesAcceptTheMarkerOrStationId(string line)
         {
             Assert.IsFalse(Deserializer.Deserialize(line).IsValid, line);
+        }
+
+        [TestMethod]
+        public void EquipmentStillAcceptsPocketAndButtonNames()
+        {
+            var request = (PdtsePacket)Deserializer.Deserialize("pdtse 0 4449 Equipment 5 KeepOptions 0");
+            Assert.IsTrue(request.IsValid);
+            Assert.AreEqual(PocketType.Equipment, request.EquipmentPocket);
+            Assert.AreEqual(PdtseOption.KeepOptions, request.Option);
+            Assert.IsNull(request.CookingStationId);
         }
 
         [TestMethod]
