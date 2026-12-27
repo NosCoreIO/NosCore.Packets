@@ -239,17 +239,17 @@ namespace NosCore.Packets.Generator
                     continue;
                 }
 
-                var values = string.Join(" or ", attribute.ConstructorArguments[1].Values.Select(Constant));
+                var values = string.Join(" or ", attribute.ConstructorArguments[1].Values.Select(Literal));
                 conditions.Add($"{Access(type, decider)} is {(negated ? "not " : "")}({values})");
             }
 
             return conditions.Count == 0 ? null : string.Join(" && ", conditions);
         }
 
-        private static string Constant(TypedConstant constant) =>
-            constant.IsNull || constant.Type is null || constant.Value is null ? "null"
-            : constant.Type.SpecialType is SpecialType.System_Boolean or SpecialType.System_String ? constant.ToCSharpString()
-            : $"({Symbols.Name(constant.Type)})({SymbolDisplay.FormatPrimitive(constant.Value, false, false)})";
+        private static string Literal(TypedConstant value) =>
+            value.IsNull || value.Type is null || value.Value is null ? "null"
+            : value.Type.SpecialType is SpecialType.System_Boolean or SpecialType.System_String ? value.ToCSharpString()
+            : $"({Symbols.Name(value.Type)})({SymbolDisplay.FormatPrimitive(value.Value, false, false)})";
 
         private static bool IsPacketList(ITypeSymbol type) =>
             Symbols.IsCollection(type) && Symbols.ElementType(type) is { } element && Symbols.IsPacket(element);
