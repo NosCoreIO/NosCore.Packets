@@ -114,6 +114,19 @@ namespace NosCore.Packets.Generator
             return null;
         }
 
+        public static IPropertySymbol? PropertyNamed(ITypeSymbol type, string name)
+        {
+            for (var current = type; current != null; current = current.BaseType)
+            {
+                if (current.GetMembers(name).OfType<IPropertySymbol>().FirstOrDefault() is { } property)
+                {
+                    return property;
+                }
+            }
+
+            return null;
+        }
+
         // The public properties carrying a PacketIndex, in index order: the type's own first, then its base classes',
         // with an override or a hiding property taking the place of the one it replaces.
         public static List<IndexedProperty> IndexedProperties(ITypeSymbol type)

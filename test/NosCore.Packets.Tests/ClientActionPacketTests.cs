@@ -116,6 +116,19 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
+        public void AFieldThatDoesNotBelongToTheRequestIsNotWritten()
+        {
+            Assert.AreEqual("rd 6 Tester", Serializer.Serialize(new RdPacket
+            {
+                Type = RdPacketType.ShowListedTeam, CharacterId = 42, Parameter = 1, LeaderName = "Tester"
+            }));
+            Assert.AreEqual("rd 3 42 1", Serializer.Serialize(new RdPacket
+            {
+                Type = RdPacketType.Kick, CharacterId = 42, Parameter = 1, LeaderName = "Tester"
+            }));
+        }
+
+        [TestMethod]
         public void TheBareRaidCallAnswerIsRead()
         {
             var packet = (RlPacket)Deserializer.Deserialize("rl");

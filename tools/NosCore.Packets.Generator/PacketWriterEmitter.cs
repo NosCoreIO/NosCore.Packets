@@ -198,6 +198,11 @@ namespace NosCore.Packets.Generator
 
                 var written = Property(field.Name, field.Index, field.Type, Access(type, field.Property), maxIndex, ownSeparator,
                     escapeSeparator, isFromList);
+                if (field.Index.IsOptional && Condition(type, field.Property) is { } condition)
+                {
+                    written = $"{condition} ? {written} : null";
+                }
+
                 body.AppendLine();
                 body.AppendLine($"    // {field.Index.Index}: {field.Name}");
                 body.AppendLine($"    field = {written};");
@@ -218,6 +223,33 @@ namespace NosCore.Packets.Generator
             _methods.Append(body);
             return method;
         }
+
+        // Whether the values of the other fields put this one on the line; null when nothing decides it.
+        private static string? Condition(ITypeSymbol type, IPropertySymbol property)
+        {
+            var conditions = new List<string>();
+            foreach (var attribute in property.GetAttributes())
+            {
+                var negated = attribute.AttributeClass?.Name == "PacketAbsentWhenAttribute";
+                if ((!negated && attribute.AttributeClass?.Name != "PacketPresentWhenAttribute")
+                    || attribute.ConstructorArguments.Length != 2
+                    || attribute.ConstructorArguments[0].Value is not string name
+                    || Symbols.PropertyNamed(type, name) is not { } decider)
+                {
+                    continue;
+                }
+
+                var values = string.Join(" or ", attribute.ConstructorArguments[1].Values.Select(Constant));
+                conditions.Add($"{Access(type, decider)} is {(negated ? "not " : "")}({values})");
+            }
+
+            return conditions.Count == 0 ? null : string.Join(" && ", conditions);
+        }
+
+        private static string Constant(TypedConstant constant) =>
+            constant.IsNull || constant.Type is null || constant.Value is null ? "null"
+            : constant.Type.SpecialType is SpecialType.System_Boolean or SpecialType.System_String ? constant.ToCSharpString()
+            : $"({Symbols.Name(constant.Type)})({SymbolDisplay.FormatPrimitive(constant.Value, false, false)})";
 
         private static bool IsPacketList(ITypeSymbol type) =>
             Symbols.IsCollection(type) && Symbols.ElementType(type) is { } element && Symbols.IsPacket(element);

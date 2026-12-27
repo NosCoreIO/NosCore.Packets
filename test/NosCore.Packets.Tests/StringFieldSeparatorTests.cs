@@ -90,9 +90,9 @@ namespace NosCore.Packets.Tests
 
             var inp = Serializer.Serialize(new InPacket
             {
-                VisualType = VisualType.Npc, Name = "Joyeux Mouton", VNum = "333", VisualId = 1
+                VisualType = VisualType.Player, Name = "Joyeux Mouton", VNum = "333", VisualId = 1
             });
-            Assert.AreEqual("in 2 Joyeux^Mouton 333 1 0 0", inp);
+            Assert.AreEqual("in 1 Joyeux^Mouton 333 1 0 0", inp);
         }
 
         [TestMethod]
