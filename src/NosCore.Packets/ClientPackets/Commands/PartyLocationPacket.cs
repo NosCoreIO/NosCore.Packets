@@ -19,6 +19,10 @@ namespace NosCore.Packets.ClientPackets.Commands
     [PacketHeaderAlias("$Место-группы", Flag = nameof(RegionType.RU))]
     [PacketHeaderAlias("$Grup", Flag = nameof(RegionType.TR))]
     [PacketHeaderAlias("$Pozice", Flag = nameof(RegionType.CS))]
+    [PacketHeaderAlias("$Posizione gruppo", Flag = nameof(RegionType.IT))]
+    [PacketHeaderAlias("$Posición Grupo", Flag = nameof(RegionType.ES))]
+    [PacketHeaderAlias("$Grup Konumu", Flag = nameof(RegionType.TR))]
+    [PacketHeaderAlias("$Pozice skupiny", Flag = nameof(RegionType.CS))]
     public class PartyLocationPacket : PacketBase
     {
         // The command is usually typed on its own, without a name.

@@ -19,6 +19,11 @@ namespace NosCore.Packets.ClientPackets.Commands
     [PacketHeaderAlias("%Выгнать", Flag = nameof(RegionType.RU))]
     [PacketHeaderAlias("%Ailedenatılma", Flag = nameof(RegionType.TR))]
     [PacketHeaderAlias("%Familydismiss", Flag = nameof(RegionType.CS))]
+    [PacketHeaderAlias("%Dismiss", Flag = nameof(RegionType.EN))]
+    [PacketHeaderAlias("%Allontana dalla famiglia", Flag = nameof(RegionType.IT))]
+    [PacketHeaderAlias("%Expulsión Familia", Flag = nameof(RegionType.ES))]
+    [PacketHeaderAlias("%Aileden Çıkarma", Flag = nameof(RegionType.TR))]
+    [PacketHeaderAlias("%Vyhození", Flag = nameof(RegionType.CS))]
     public class FamilyDismissPacket : PacketBase
     {
         [PacketIndex(0)]

@@ -112,6 +112,9 @@ namespace NosCore.Packets
         private volatile Dictionary<Type, TypeCreator>? _creatorsByType;
         private readonly Dictionary<string, TypeCreator> _nestedDeserializerDictionary = new Dictionary<string, TypeCreator>();
 
+        // The headers of several words under their first word, the longest first, with what each one stands for.
+        private readonly Dictionary<string, List<(string Phrase, string Replacement)>> _phrases = new(StringComparer.OrdinalIgnoreCase);
+
         // The nested types read the packets another packet carries, such as the answer of a dialog, where their
         // header is also held by one of the types read as whole lines.
         public Deserializer(IEnumerable<Type> types, IEnumerable<Type> nestedTypes) : this(types)
@@ -166,8 +169,13 @@ namespace NosCore.Packets
 
             var creator = CreateTypeCreator(type);
             _packetDeserializerDictionary.Add(header ?? type.Name, creator);
-            var aliases = type.GetCustomAttributes<PacketHeaderAliasAttribute>().Select(s => s.Identification);
-            foreach (var alias in aliases)
+            var aliases = type.GetCustomAttributes<PacketHeaderAliasAttribute>().ToList();
+            foreach (var phrase in aliases.Where(alias => alias.Identification.Contains(' ')))
+            {
+                RegisterPhrase(phrase, header ?? type.Name);
+            }
+
+            foreach (var alias in aliases.Select(s => s.Identification).Where(alias => !alias.Contains(' ')))
             {
                 if (_packetDeserializerDictionary.ContainsKey(alias) &&
                     _packetDeserializerDictionary[alias].PacketType == creator.PacketType)
@@ -176,6 +184,38 @@ namespace NosCore.Packets
                 }
                 _packetDeserializerDictionary.Add(alias, creator);
             }
+        }
+
+        private void RegisterPhrase(PacketHeaderAliasAttribute alias, string header)
+        {
+            var firstWord = alias.Identification[..alias.Identification.IndexOf(' ')];
+            if (!_phrases.TryGetValue(firstWord, out var phrases))
+            {
+                _phrases.Add(firstWord, phrases = new List<(string Phrase, string Replacement)>());
+            }
+
+            phrases.Add((alias.Identification, alias.FirstField == null ? header : $"{header} {alias.FirstField}"));
+            phrases.Sort((left, right) => right.Phrase.Length.CompareTo(left.Phrase.Length));
+        }
+
+        private string? WithOneWordHeader(string line, string firstWord, int start)
+        {
+            if (!_phrases.TryGetValue(firstWord, out var phrases))
+            {
+                return null;
+            }
+
+            foreach (var (phrase, replacement) in phrases)
+            {
+                var end = start + phrase.Length;
+                if (string.Compare(line, start, phrase, 0, phrase.Length, StringComparison.OrdinalIgnoreCase) == 0
+                    && (end == line.Length || line[end] == ' '))
+                {
+                    return string.Concat(line.AsSpan(0, start), replacement, line.AsSpan(end));
+                }
+            }
+
+            return null;
         }
 
         private static TypeCreator CreateTypeCreator(Type type)
@@ -286,6 +326,11 @@ namespace NosCore.Packets
                 var first = NextField(packetstring, ref position) ?? throw new InvalidOperationException("A line holds no header.");
                 var includesKeepAliveIdentity = ushort.TryParse(first, NumberStyles.Integer, CultureInfo.InvariantCulture, out var keepalive);
                 var header = includesKeepAliveIdentity ? NextField(packetstring, ref position) ?? throw new InvalidOperationException("A line holds a keep-alive number and no header.") : first;
+                if (WithOneWordHeader(packetContent, header, includesKeepAliveIdentity ? first.Length + 1 : 0) is { } line)
+                {
+                    return Read(line, nested);
+                }
+
                 // A packet another one carried without its '#' comes back with '^' after its header ("guri^9999").
                 var isCaretJoined = position > 0 && packetContent[position - 1] == '^';
                 var firstToken = NextField(packetstring, ref position);
