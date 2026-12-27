@@ -424,6 +424,7 @@
 - [pairy](../src/NosCore.Packets/ServerPackets/Inventory/PairyPacket.cs) *InGame*
 - [pa_suc](../src/NosCore.Packets/ServerPackets/Inventory/PaSucPacket.cs) *InGame*
 - [pslinfo](../src/NosCore.Packets/ServerPackets/Inventory/PslInfoPacket.cs) *InGame*
+- [r_info](../src/NosCore.Packets/ServerPackets/Inventory/RInfoPacket.cs) *InGame*
 - [ru_msg](../src/NosCore.Packets/ServerPackets/Inventory/RuMsgPacket.cs) *InGame*
 - [ru_suc](../src/NosCore.Packets/ServerPackets/Inventory/RuSucPacket.cs) *InGame*
 - [sc_compl2](../src/NosCore.Packets/ServerPackets/Inventory/ScCompl2Packet.cs) *InGame*
