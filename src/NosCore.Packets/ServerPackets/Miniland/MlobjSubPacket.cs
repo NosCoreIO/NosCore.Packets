@@ -30,9 +30,10 @@ namespace NosCore.Packets.ServerPackets.Miniland
         public byte Unknown { get; set; } = 100;
 
         [PacketIndex(6)]
-        public bool Unknown2 { get; set; }
+        public bool IsSwitchedOn { get; set; }
 
+        // Draws "In use" or "Not used" in the tooltip.
         [PacketIndex(7)]
-        public bool IsWarehouse { get; set; }
+        public bool IsInUse { get; set; }
     }
 }

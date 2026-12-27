@@ -493,12 +493,12 @@ namespace NosCore.Packets.Tests
                 MltobjSubPacket = new List<MltobjSubPacket?>
                 {
                     new() { VNum = 3117, Slot = 0, MapX = 8, MapY = 8 },
-                    new() { VNum = 3101, Slot = 3, MapX = 12, MapY = 5 },
+                    new() { VNum = 3101, IsLimited = true, Slot = 3, MapX = 12, MapY = 5 },
                 }
             };
 
             var packet = Serializer.Serialize(testPacket);
-            Assert.AreEqual("mltobj 3117.0.8.8 3101.3.12.5", packet);
+            Assert.AreEqual("mltobj 3117.0.8.8 -3101.3.12.5", packet);
         }
 
         [TestMethod]

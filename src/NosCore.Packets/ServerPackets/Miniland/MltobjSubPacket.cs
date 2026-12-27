@@ -5,13 +5,26 @@
 // -----------------------------------
 
 using NosCore.Packets.Attributes;
+using NosCore.Packets.Enumerations;
 
 namespace NosCore.Packets.ServerPackets.Miniland
 {
     public class MltobjSubPacket : PacketBase
     {
-        [PacketIndex(0)]
         public short VNum { get; set; }
+
+        public bool IsLimited { get; set; }
+
+        [PacketIndex(0)]
+        public short WireVNum
+        {
+            get => LimitedItem.ToWire(VNum, IsLimited);
+            set
+            {
+                VNum = LimitedItem.VNum(value);
+                IsLimited = LimitedItem.IsLimited(value);
+            }
+        }
 
         // The object's slot in the miniland pocket, as in mlobjlst.
         [PacketIndex(1)]
