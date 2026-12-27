@@ -19,7 +19,7 @@ namespace NosCore.Packets.Tests
         private static readonly Serializer Serializer = new(new[]
         {
             typeof(PaSucPacket), typeof(PaFixPacket), typeof(PaCompl2Packet), typeof(SuSucPacket), typeof(RuSucPacket), typeof(PrgbPacket), typeof(UpgradePacket),
-            typeof(ZiSucPacket), typeof(ShopContPacket)
+            typeof(ZiSucPacket), typeof(ShopContPacket), typeof(RInfoPacket)
         });
 
         [TestMethod]
@@ -36,6 +36,15 @@ namespace NosCore.Packets.Tests
             Assert.AreEqual((short)argument, packet.WindowArgument);
             Assert.IsNull(packet.InventoryType2);
             Assert.AreEqual(line, Serializer.Serialize(packet));
+        }
+
+        [TestMethod]
+        [DataRow(PerfumeAnswer.Refused, null, "r_info 0 1")]
+        [DataRow(PerfumeAnswer.Accepted, null, "r_info 0 2")]
+        [DataRow(PerfumeAnswer.Accepted, 45, "r_info 0 2 45")]
+        public void ThePerfumeWindowIsAnsweredWithTheItemsLevelWhenItDiffers(PerfumeAnswer answer, int? level, string line)
+        {
+            Assert.AreEqual(line, Serializer.Serialize(new RInfoPacket { Answer = answer, ItemLevel = (byte?)level }));
         }
 
         [TestMethod]
