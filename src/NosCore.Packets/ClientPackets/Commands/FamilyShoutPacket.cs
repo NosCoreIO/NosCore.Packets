@@ -19,6 +19,13 @@ namespace NosCore.Packets.ClientPackets.Commands
     [PacketHeaderAlias("%Объявление", Flag = nameof(RegionType.RU))]
     [PacketHeaderAlias("%Aileçağrısı", Flag = nameof(RegionType.TR))]
     [PacketHeaderAlias("%Familyshout", Flag = nameof(RegionType.CS))]
+    [PacketHeaderAlias("%Chiamata famiglia", Flag = nameof(RegionType.IT))]
+    [PacketHeaderAlias("%Chiamata della Famiglia", Flag = nameof(RegionType.IT))]
+    [PacketHeaderAlias("%Rodzinna wiadka", Flag = nameof(RegionType.PL))]
+    [PacketHeaderAlias("%Llamada Familia", Flag = nameof(RegionType.ES))]
+    [PacketHeaderAlias("%Aile Çağrısı", Flag = nameof(RegionType.TR))]
+    [PacketHeaderAlias("%Rodinná zpráva", Flag = nameof(RegionType.CS))]
+    [PacketHeaderAlias("%Volání rodiny", Flag = nameof(RegionType.CS))]
     public class FamilyShoutPacket : PacketBase
     {
         [PacketIndex(0)]

@@ -19,6 +19,13 @@ namespace NosCore.Packets.ClientPackets.Commands
     [PacketHeaderAlias("%Представитель", Flag = nameof(RegionType.RU))]
     [PacketHeaderAlias("%Ailetemsilcisi", Flag = nameof(RegionType.TR))]
     [PacketHeaderAlias("%Familydeputy", Flag = nameof(RegionType.CS))]
+    [PacketHeaderAlias("%Family Deputy", Flag = nameof(RegionType.EN))]
+    [PacketHeaderAlias("%Vicecapo della Famiglia", Flag = nameof(RegionType.IT))]
+    [PacketHeaderAlias("%Representante Familia", Flag = nameof(RegionType.ES))]
+    [PacketHeaderAlias("%Representante de familia", Flag = nameof(RegionType.ES))]
+    [PacketHeaderAlias("%Reprezentant rodziny", Flag = nameof(RegionType.PL))]
+    [PacketHeaderAlias("%Aile Temsilcisi", Flag = nameof(RegionType.TR))]
+    [PacketHeaderAlias("%Zástupce rodiny", Flag = nameof(RegionType.CS))]
     public class FamilyDeputyPacket : PacketBase
     {
         [PacketIndex(0)]

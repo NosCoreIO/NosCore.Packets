@@ -18,7 +18,7 @@ namespace NosCore.Packets.ClientPackets.Commands
     [PacketHeaderAlias("$Dodaj", Flag = nameof(RegionType.PL))]
     [PacketHeaderAlias("$Добавить", Flag = nameof(RegionType.RU))]
     [PacketHeaderAlias("$Ekle", Flag = nameof(RegionType.TR))]
-    [PacketHeaderAlias("$Pøidat", Flag = nameof(RegionType.CS))]
+    [PacketHeaderAlias("$Přidat", Flag = nameof(RegionType.CS))]
     public class FriendInvitePacket : PacketBase
     {
         [PacketIndex(0)]

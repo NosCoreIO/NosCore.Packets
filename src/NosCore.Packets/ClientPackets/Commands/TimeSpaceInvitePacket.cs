@@ -17,8 +17,9 @@ namespace NosCore.Packets.ClientPackets.Commands
     [PacketHeaderAlias("$Acompañar", Flag = nameof(RegionType.ES))]
     [PacketHeaderAlias("$Accompany", Flag = nameof(RegionType.PL))]
     [PacketHeaderAlias("$Сопровождать", Flag = nameof(RegionType.RU))]
-    [PacketHeaderAlias("$Eþlik", Flag = nameof(RegionType.TR))]
+    [PacketHeaderAlias("$Eşlik", Flag = nameof(RegionType.TR))]
     [PacketHeaderAlias("$Doprovázet", Flag = nameof(RegionType.CS))]
+    [PacketHeaderAlias("$Eşlik et", Flag = nameof(RegionType.TR))]
     public class TimeSpaceInvitePacket : PacketBase
     {
         [PacketIndex(0)]

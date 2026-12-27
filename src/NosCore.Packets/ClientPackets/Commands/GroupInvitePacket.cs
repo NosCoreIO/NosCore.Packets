@@ -21,6 +21,12 @@ namespace NosCore.Packets.ClientPackets.Commands
     [PacketHeaderAlias("$Skupina", Flag = nameof(RegionType.CS))]
     // The buddy window's party button, whatever the language.
     [PacketHeaderAlias("$pinv")]
+    [PacketHeaderAlias("$Party Invite", Flag = nameof(RegionType.EN))]
+    [PacketHeaderAlias("$Invitation de groupe", Flag = nameof(RegionType.FR))]
+    [PacketHeaderAlias("$Invita nel gruppo", Flag = nameof(RegionType.IT))]
+    [PacketHeaderAlias("$Invitación Grupo", Flag = nameof(RegionType.ES))]
+    [PacketHeaderAlias("$Grup Daveti", Flag = nameof(RegionType.TR))]
+    [PacketHeaderAlias("$Skupina pozvání", Flag = nameof(RegionType.CS))]
     public class GroupInvitePacket : PacketBase
     {
         [PacketIndex(0)]

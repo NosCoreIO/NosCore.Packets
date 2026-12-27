@@ -21,6 +21,17 @@ namespace NosCore.Packets.ClientPackets.Commands
     [PacketHeaderAlias("%Управляющий-назначить", Flag = nameof(RegionType.RU))]
     [PacketHeaderAlias("%Aileyöneticisi", Flag = nameof(RegionType.TR))]
     [PacketHeaderAlias("%Familykeeper", Flag = nameof(RegionType.CS))]
+    [PacketHeaderAlias("%Family Keeper", Flag = nameof(RegionType.EN))]
+    [PacketHeaderAlias("%Assistantdefamille Ecarter", Flag = nameof(RegionType.FR), FirstField = "Dismiss")]
+    [PacketHeaderAlias("%Guardiano della Famiglia", Flag = nameof(RegionType.IT))]
+    [PacketHeaderAlias("%administrador", Flag = nameof(RegionType.ES))]
+    [PacketHeaderAlias("%Nombrar Gestor Familia", Flag = nameof(RegionType.ES), FirstField = "Appointment")]
+    [PacketHeaderAlias("%Rechazar Gestor Familia", Flag = nameof(RegionType.ES), FirstField = "Dismiss")]
+    [PacketHeaderAlias("%Aile Babası", Flag = nameof(RegionType.TR))]
+    [PacketHeaderAlias("%Správce rodiny", Flag = nameof(RegionType.CS), FirstField = "Appointment")]
+    [PacketHeaderAlias("%Správce rodiny Jmenování", Flag = nameof(RegionType.CS), FirstField = "Appointment")]
+    [PacketHeaderAlias("%Správce rodiny Zamítnout", Flag = nameof(RegionType.CS), FirstField = "Dismiss")]
+    [PacketHeaderAlias("%Propustit správce", Flag = nameof(RegionType.CS), FirstField = "Dismiss")]
     public class FamilyKeeperPacket : PacketBase
     {
         // The word each client language gives for the two actions, in its command list and in its family guide.
@@ -39,6 +50,7 @@ namespace NosCore.Packets.ClientPackets.Commands
             ["Caccia"] = FamilyKeeperAction.Dismiss,
             ["Rifiuta"] = FamilyKeeperAction.Dismiss,
             ["Rechazar"] = FamilyKeeperAction.Dismiss,
+            ["Reddi"] = FamilyKeeperAction.Dismiss,
             ["Reddet"] = FamilyKeeperAction.Dismiss,
             ["Zamítnout"] = FamilyKeeperAction.Dismiss,
         };

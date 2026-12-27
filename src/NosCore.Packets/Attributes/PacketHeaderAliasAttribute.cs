@@ -16,7 +16,15 @@ namespace NosCore.Packets.Attributes
             Identification = identification;
         }
 
+        /// <summary>
+        ///     the header as the client writes it, which may be several words
+        /// </summary>
         public string Identification { get; set; }
+
+        /// <summary>
+        ///     the first field of the packet, for a header whose words already say it
+        /// </summary>
+        public string? FirstField { get; set; }
 
         /// <summary>
         ///     anything that can be used to filter alias

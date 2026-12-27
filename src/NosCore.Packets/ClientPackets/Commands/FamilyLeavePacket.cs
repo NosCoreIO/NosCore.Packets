@@ -19,6 +19,13 @@ namespace NosCore.Packets.ClientPackets.Commands
     [PacketHeaderAlias("%Покинуть", Flag = nameof(RegionType.RU))]
     [PacketHeaderAlias("%Ailedençıkış", Flag = nameof(RegionType.TR))]
     [PacketHeaderAlias("%Familyleave", Flag = nameof(RegionType.CS))]
+    [PacketHeaderAlias("%Leave", Flag = nameof(RegionType.EN))]
+    [PacketHeaderAlias("%Leavefamily", Flag = nameof(RegionType.EN))]
+    [PacketHeaderAlias("%Uscita dalla famiglia", Flag = nameof(RegionType.IT))]
+    [PacketHeaderAlias("%Salida Familia", Flag = nameof(RegionType.ES))]
+    [PacketHeaderAlias("%Aileden Çıkma", Flag = nameof(RegionType.TR))]
+    [PacketHeaderAlias("%Opustit", Flag = nameof(RegionType.CS))]
+    [PacketHeaderAlias("%Vystoupit z rodiny", Flag = nameof(RegionType.CS))]
     public class FamilyLeavePacket : PacketBase
     {
     }
