@@ -14,7 +14,9 @@ namespace NosCore.Packets.ClientPackets.Shops
     [PacketHeader("pdtse", Scope.InGame)]
     public class PdtsePacket : PacketBase, IValidatableObject
     {
-        public const short CookingMarker = -200;
+        private const short CookingMarkerValue = -200;
+
+        public static short CookingMarker => CookingMarkerValue;
 
         [PacketIndex(0)]
         public PdtsePacketType Type { get; set; }
@@ -27,11 +29,11 @@ namespace NosCore.Packets.ClientPackets.Shops
         public short? PocketOrMarker { get; set; }
 
         [PacketIndex(3, IsOptional = true)]
-        [PacketAbsentWhen(nameof(PocketOrMarker), CookingMarker)]
+        [PacketAbsentWhen(nameof(PocketOrMarker), CookingMarkerValue)]
         public short Slot { get; set; } = -1;
 
         [PacketIndex(4, IsOptional = true, EnumNames = typeof(PdtseOption))]
-        [PacketAbsentWhen(nameof(PocketOrMarker), CookingMarker)]
+        [PacketAbsentWhen(nameof(PocketOrMarker), CookingMarkerValue)]
         public long OptionOrStationId { get; set; }
 
         // A nullable Boolean would read a trailing -1 as absent and any other non-1 token as false.
@@ -41,7 +43,7 @@ namespace NosCore.Packets.ClientPackets.Shops
         public bool? UseLimitedMaterials
         {
             get => MaterialFlag switch { "0" => false, "1" => true, _ => null };
-            set => MaterialFlag = value switch { false => "0", true => "1", null => null };
+            set => MaterialFlag = value switch { true => "1", false => "0", _ => null };
         }
 
         public bool StartsCooking => Type == PdtsePacketType.Produce && PocketOrMarker == CookingMarker;
