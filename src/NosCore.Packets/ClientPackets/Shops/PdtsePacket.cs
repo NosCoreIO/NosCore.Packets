@@ -6,6 +6,7 @@
 
 using NosCore.Packets.Attributes;
 using NosCore.Packets.Enumerations;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
@@ -50,7 +51,8 @@ namespace NosCore.Packets.ClientPackets.Shops
 
         public PocketType? EquipmentPocket
         {
-            get => PocketOrMarker is >= 0 and <= byte.MaxValue ? (PocketType)PocketOrMarker.Value : null;
+            get => PocketOrMarker is >= 0 and <= byte.MaxValue && Enum.IsDefined((PocketType)PocketOrMarker.Value)
+                ? (PocketType)PocketOrMarker.Value : null;
             set => PocketOrMarker = (short?)value;
         }
 
@@ -92,7 +94,7 @@ namespace NosCore.Packets.ClientPackets.Shops
                 yield return new ValidationResult("Invalid production material choice.");
             }
 
-            if (PocketOrMarker is < 0 or > byte.MaxValue)
+            if (PocketOrMarker != null && EquipmentPocket == null)
             {
                 yield return new ValidationResult("Invalid production pocket.");
             }

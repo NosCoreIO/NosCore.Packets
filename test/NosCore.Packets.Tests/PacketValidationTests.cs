@@ -139,6 +139,16 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
+        [DataRow(83)]
+        [DataRow(256)]
+        public void EquipmentRejectsAnUndefinedPocket(int pocket)
+        {
+            var request = (PdtsePacket)Deserializer.Deserialize($"pdtse 0 4449 {pocket} 5 1 0");
+            Assert.IsFalse(request.IsValid);
+            Assert.IsNull(request.EquipmentPocket);
+        }
+
+        [TestMethod]
         public void EquipmentStillAcceptsPocketAndButtonNames()
         {
             var request = (PdtsePacket)Deserializer.Deserialize("pdtse 0 4449 Equipment 5 KeepOptions 0");
