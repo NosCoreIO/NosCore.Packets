@@ -201,6 +201,7 @@
 - [fdel](../src/NosCore.Packets/ClientPackets/Relations/FdelPacket.cs) *InTrade | InGame | WhileDead*
 - [fins](../src/NosCore.Packets/ClientPackets/Relations/FinsPacket.cs) *InTrade | InGame | WhileDead*
 - [fl](../src/NosCore.Packets/ClientPackets/Relations/FlPacket.cs) *InGame*
+- [fopt](../src/NosCore.Packets/ClientPackets/Relations/FoptPacket.cs) *InTrade | InGame | WhileDead*
 - [reloadfinfo](../src/NosCore.Packets/ClientPackets/Relations/ReloadFinfoPacket.cs) *InTrade | InGame*
 
 ### SheepFarm
