@@ -22,7 +22,7 @@ namespace NosCore.Packets.Tests
             typeof(MviexPacket), typeof(MviitorPacket), typeof(MvirtoiPacket), typeof(UseItemPacket)
         });
 
-        private static readonly Serializer Serializer = new(new[] { typeof(RlPacket) });
+        private static readonly Serializer Serializer = new(new[] { typeof(RdPacket), typeof(RlPacket) });
 
         [TestMethod]
         public void LeavingTheTeamWindowIsRead()
@@ -103,6 +103,29 @@ namespace NosCore.Packets.Tests
 
             Assert.AreEqual(RdPacketType.Kick, packet.Type);
             Assert.AreEqual(42L, packet.CharacterId);
+        }
+
+        [TestMethod]
+        public void PickingATeamOnTheRaidBoardNamesItsLeader()
+        {
+            var packet = (RdPacket)Deserializer.Deserialize("rd 6 Tester");
+
+            Assert.AreEqual(RdPacketType.ShowListedTeam, packet.Type);
+            Assert.AreEqual("Tester", packet.LeaderName);
+            Assert.AreEqual("rd 6 Tester", Serializer.Serialize(packet));
+        }
+
+        [TestMethod]
+        public void AFieldThatDoesNotBelongToTheRequestIsNotWritten()
+        {
+            Assert.AreEqual("rd 6 Tester", Serializer.Serialize(new RdPacket
+            {
+                Type = RdPacketType.ShowListedTeam, CharacterId = 42, Parameter = 1, LeaderName = "Tester"
+            }));
+            Assert.AreEqual("rd 3 42 1", Serializer.Serialize(new RdPacket
+            {
+                Type = RdPacketType.Kick, CharacterId = 42, Parameter = 1, LeaderName = "Tester"
+            }));
         }
 
         [TestMethod]
