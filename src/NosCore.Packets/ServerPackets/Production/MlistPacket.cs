@@ -19,7 +19,12 @@ namespace NosCore.Packets.ServerPackets.Production
         [PacketListIndex(1, ListSeparator = " ")]
         public List<short> ItemVNums { get; set; } = new();
 
-        [PacketIndex(2)]
+        // Set when the window makes champion gear out of another piece: "Keep options" and "Random options" then replace
+        // its "Produce" button.
+        [PacketIndex(2, IsOptional = true)]
+        public MlistButtons? Buttons { get; set; }
+
+        [PacketIndex(3)]
         public short EndOfList { get; set; } = -100;
     }
 }

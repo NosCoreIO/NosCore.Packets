@@ -1617,6 +1617,18 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
+        public void AWindowThatKeepsOrRollsOptionsSaysSoBeforeTheEndOfItsList()
+        {
+            var packet = new MlistPacket
+            {
+                ItemVNums = new List<short> { 4449, 4452 },
+                Buttons = MlistButtons.KeepOrRandomOptions
+            };
+
+            Assert.AreEqual("m_list 2 4449 4452 999 -100", Serializer.Serialize(packet));
+        }
+
+        [TestMethod]
         public void SerializeMlistMaterialsPacketMatchesTrace()
         {
             var packet = new MlistMaterialsPacket
