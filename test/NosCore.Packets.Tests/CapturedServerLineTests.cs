@@ -163,6 +163,15 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
+        public void ASpecialistsLevelUpKeepsTheQuickbarPage()
+        {
+            var ski = (SkiPacket)Deserializer.Deserialize("ski 1 901 901 901 902");
+
+            Assert.IsTrue(ski.KeepsQuickbarPage);
+            Assert.AreEqual("ski 1 901 901 901 902", Serializer.Serialize(ski));
+        }
+
+        [TestMethod]
         public void AQuicklistSlotStartsWithItsType()
         {
             var slot = (QSlotPacket)Deserializer.Deserialize("qslot 1 1.1.0 1.1.1 1.1.2 1.1.3 1.1.4 1.1.5 1.1.10 1.1.9 1.1.8 1.1.7 1.1.6 7.-1.-1 7.-1.-1 7.-1.-1 1.3.1 7.-1.-1 7.-1.-1 7.-1.-1 7.-1.-1 0.1.5 7.-1.-1 7.-1.-1 7.-1.-1 7.-1.-1 7.-1.-1 7.-1.-1 7.-1.-1 7.-1.-1 7.-1.-1 0.1.-1");
