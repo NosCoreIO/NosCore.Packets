@@ -1199,8 +1199,8 @@ namespace NosCore.Packets
                 return converted;
             }
 
-            return field.Index.EnumNames is { IsEnum: true } names && Enum.TryParse(names, value, out var member)
-                ? Convert.ChangeType(member, type, CultureInfo.InvariantCulture)
+            return field.Index.EnumNames is { IsEnum: true } names && Enum.IsDefined(names, value)
+                ? Convert.ChangeType(Enum.Parse(names, value), type, CultureInfo.InvariantCulture)
                 : new Unreadable(field);
         }
 

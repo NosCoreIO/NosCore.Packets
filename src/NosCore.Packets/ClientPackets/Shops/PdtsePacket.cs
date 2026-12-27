@@ -29,11 +29,11 @@ namespace NosCore.Packets.ClientPackets.Shops
         [PacketIndex(2, EnumNames = typeof(PocketType))]
         public short? PocketOrMarker { get; set; }
 
-        [PacketIndex(3, IsOptional = true)]
+        [PacketIndex(3)]
         [PacketAbsentWhen(nameof(PocketOrMarker), CookingMarkerValue)]
         public short Slot { get; set; } = -1;
 
-        [PacketIndex(4, IsOptional = true, EnumNames = typeof(PdtseOption))]
+        [PacketIndex(4, EnumNames = typeof(PdtseOption))]
         [PacketAbsentWhen(nameof(PocketOrMarker), CookingMarkerValue)]
         public long OptionOrStationId { get; set; }
 

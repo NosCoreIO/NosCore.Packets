@@ -149,6 +149,12 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
+        public void AButtonNameCannotReplaceTheEquipmentSlot()
+        {
+            Assert.ThrowsExactly<ArgumentException>(() => Deserializer.Deserialize("pdtse 0 4449 0 KeepOptions 0"));
+        }
+
+        [TestMethod]
         public void EquipmentStillAcceptsPocketAndButtonNames()
         {
             var request = (PdtsePacket)Deserializer.Deserialize("pdtse 0 4449 Equipment 5 KeepOptions 0");
@@ -156,6 +162,16 @@ namespace NosCore.Packets.Tests
             Assert.AreEqual(PocketType.Equipment, request.EquipmentPocket);
             Assert.AreEqual(PdtseOption.KeepOptions, request.Option);
             Assert.IsNull(request.CookingStationId);
+        }
+
+        [TestMethod]
+        public void CombinedButtonNamesCannotStandInForAStationId()
+        {
+            Assert.ThrowsExactly<ArgumentException>(() => Deserializer.Deserialize("pdtse 0 2288 0 0 KeepOptions,RandomOptions 0"));
+
+            var request = (PdtsePacket)Deserializer.Deserialize("pdtse 0 2288 0 0 3 0");
+            Assert.IsTrue(request.IsValid);
+            Assert.AreEqual(3L, request.CookingStationId);
         }
 
         [TestMethod]
