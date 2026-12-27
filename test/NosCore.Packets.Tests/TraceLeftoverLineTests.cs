@@ -235,6 +235,7 @@ namespace NosCore.Packets.Tests
 
             Assert.AreEqual((ElementType.Fire, (short)80, 11641L, 2000L, 7709L, 1000001L),
                 (fairy.Element, fairy.ElementRate, fairy.Experience, fairy.Price, fairy.ExperienceLeft, fairy.BoundCharacterId));
+            Assert.AreEqual((TradeRestriction.NotTradable, FairyGrowth.MonstersToNextLevel), (fairy.TradeRestriction, fairy.Growth));
             Assert.AreEqual(((byte?)7, 7), (fairy.OptionCount, fairy.Options.NotNull().Count));
             Assert.AreEqual(((byte)5, (byte)16, 11), (fairy.Options[0].Level, fairy.Options[0].Type, fairy.Options[0].Value));
         }

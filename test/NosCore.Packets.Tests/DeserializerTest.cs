@@ -255,6 +255,16 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
+        [DataRow("123 :gg^^ wp", "gg^^ wp")]
+        [DataRow("123 :gg^wp", "gg^wp")]
+        [DataRow("123 :^^ hi", "^^ hi")]
+        [DataRow(":gg^^ wp", "gg^^ wp")]
+        public void AChatLineKeepsACaretInItsFirstWord(string line, string message)
+        {
+            Assert.AreEqual(message, ((FamilyChatPacket)Deserializer.Deserialize(line)).Message);
+        }
+
+        [TestMethod]
         public void PacketEndingWithNullableMakeItOptional()
         {
             var packet = Deserializer.Deserialize("npc_req 2 2075");

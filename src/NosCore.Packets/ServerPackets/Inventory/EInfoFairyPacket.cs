@@ -49,10 +49,10 @@ namespace NosCore.Packets.ServerPackets.Inventory
         public long Price { get; set; }
 
         [PacketIndex(7)]
-        public byte Unknown2 { get; set; }
+        public TradeRestriction TradeRestriction { get; set; }
 
         [PacketIndex(8)]
-        public byte Unknown3 { get; set; }
+        public FairyGrowth Growth { get; set; }
 
         [PacketIndex(9)]
         public long ExperienceLeft { get; set; }

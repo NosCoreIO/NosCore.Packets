@@ -347,6 +347,8 @@ namespace NosCore.Packets
                     {
                         header = header[0].ToString();
                         headerLength = 1;
+                        // What follows a chat prefix is text, in which a '^' joins nothing.
+                        isCaretJoined = false;
                         packetContent = packetContent.Insert(packetContent.IndexOf(header[0]) + 1, " ");
                     }
                 }
@@ -1007,6 +1009,13 @@ namespace NosCore.Packets
                         while (end < currentIndex + available && long.TryParse(matches[end], NumberStyles.Integer, CultureInfo.InvariantCulture, out _))
                         {
                             end++;
+                        }
+
+                        // An optional marker after the list is written like one more of its values.
+                        if (end > currentIndex && end == currentIndex + available && field.OptionalMarkerAfter is { } marker
+                            && Enum.TryParse(marker, matches[end - 1], out var named) && Enum.IsDefined(marker, named))
+                        {
+                            end--;
                         }
 
                         length = end - currentIndex;

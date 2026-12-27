@@ -6,6 +6,7 @@
 
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using NosCore.Packets.Attributes;
+using NosCore.Packets.Enumerations;
 using NosCore.Packets.Interfaces;
 using System;
 using System.Collections.Generic;
@@ -162,6 +163,20 @@ namespace NosCore.Packets.Tests
             CollectionAssert.AreEqual(new short[] { 242, 258, 340 }, shop.Skills);
             Assert.IsNull(shop.Items);
             Assert.IsNull(shop.FamilySkills);
+        }
+
+        [TestMethod]
+        [DataRow("m_list 2 4449 4452 999 -100", new short[] { 4449, 4452 }, MlistButtons.KeepOrRandomOptions)]
+        [DataRow("m_list 2 4449 999 4452 -100", new short[] { 4449, 999, 4452 }, null)]
+        [DataRow("m_list 2 4449 4452 -100", new short[] { 4449, 4452 }, null)]
+        public void TheButtonsOfAProductionWindowAreNotOneMoreItem(string line, short[] items, MlistButtons? buttons)
+        {
+            var read = (ServerPackets.Production.MlistPacket)ClientSide.Deserialize(line);
+
+            CollectionAssert.AreEqual(items, read.ItemVNums);
+            Assert.AreEqual(buttons, read.Buttons);
+            Assert.AreEqual((short)-100, read.EndOfList);
+            Assert.AreEqual(line, Engine.Serialize(read));
         }
 
         [TestMethod]

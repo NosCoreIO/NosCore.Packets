@@ -37,6 +37,8 @@ namespace NosCore.Packets
             for (var position = Fields.Length - 1; position >= 0; position--)
             {
                 Fields[position].RequiredAfter = required;
+                Fields[position].OptionalMarkerAfter = position + 1 < Fields.Length
+                    && Fields[position + 1] is { Index.IsOptional: true, Underlying: { IsEnum: true } marker } ? marker : null;
                 required += Fields[position].Index.IsOptional ? 0 : 1;
             }
 
@@ -207,6 +209,9 @@ namespace NosCore.Packets
 
         // How many of the fields after this one the line cannot leave out.
         public int RequiredAfter { get; set; }
+
+        // The enumeration of the next field when a line can leave that field out.
+        public Type? OptionalMarkerAfter { get; set; }
 
         public Type RequiredElementType => ElementType ?? throw new InvalidOperationException($"{Name} is not a list.");
 

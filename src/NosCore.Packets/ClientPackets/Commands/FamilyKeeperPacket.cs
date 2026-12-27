@@ -61,6 +61,7 @@ namespace NosCore.Packets.ClientPackets.Commands
         [PacketIndex(1, IsOptional = true)]
         public string? CharacterName { get; set; }
 
-        public FamilyKeeperAction? Action => Actions.TryGetValue(ActionWord, out var action) ? action : null;
+        // A command typed without its words is read with none.
+        public FamilyKeeperAction? Action => ActionWord is { } word && Actions.TryGetValue(word, out var action) ? action : null;
     }
 }
