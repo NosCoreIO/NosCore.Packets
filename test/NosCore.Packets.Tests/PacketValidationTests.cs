@@ -82,6 +82,12 @@ namespace NosCore.Packets.Tests
         [TestMethod]
         public void CookingStartsWithTheListMarkerAndEndsWithTheStationId()
         {
+            var preview = (PdtsePacket)Deserializer.Deserialize("pdtse 1 2288");
+            Assert.IsTrue(preview.IsValid);
+            Assert.AreEqual(PdtsePacketType.ShowRecipe, preview.Type);
+            Assert.IsFalse(preview.StartsCooking);
+            Assert.IsNull(preview.CookingStationId);
+
             var start = (PdtsePacket)Deserializer.Deserialize("pdtse 0 2288 -200");
             Assert.IsTrue(start.IsValid);
             Assert.IsTrue(start.StartsCooking);
@@ -93,6 +99,19 @@ namespace NosCore.Packets.Tests
             Assert.IsFalse(finish.StartsCooking);
             Assert.AreEqual(1234567L, finish.CookingStationId);
             Assert.AreEqual((short)2288, finish.VNum);
+        }
+
+        [TestMethod]
+        [DataRow("pdtse 1 2288 -200")]
+        [DataRow("pdtse 0 2288 -200 1")]
+        [DataRow("pdtse 0 2288 0 0 1234567")]
+        [DataRow("pdtse 0 2288 0 0 1234567 1")]
+        [DataRow("pdtse 0 2288 0 1 1234567 0")]
+        [DataRow("pdtse 0 2288 1 0 1234567 0")]
+        [DataRow("pdtse 0 2288 0 0 -2 0")]
+        public void OnlyTheCookingShapesAcceptTheMarkerOrStationId(string line)
+        {
+            Assert.IsFalse(Deserializer.Deserialize(line).IsValid, line);
         }
 
         [TestMethod]

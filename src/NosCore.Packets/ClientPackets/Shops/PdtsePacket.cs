@@ -69,7 +69,17 @@ namespace NosCore.Packets.ClientPackets.Shops
 
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
-            if (!StartsCooking && PocketOrMarker is < 0 or > byte.MaxValue)
+            if (StartsCooking)
+            {
+                if (Slot != -1 || OptionOrStationId != 0 || UseLimitedMaterials != null)
+                {
+                    yield return new ValidationResult("A cooking request ends at the list marker.");
+                }
+
+                yield break;
+            }
+
+            if (PocketOrMarker is < 0 or > byte.MaxValue)
             {
                 yield return new ValidationResult("Invalid production pocket.");
             }
