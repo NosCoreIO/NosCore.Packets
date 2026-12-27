@@ -10,7 +10,7 @@ using NosCore.Packets.Enumerations;
 
 namespace NosCore.Packets.ServerPackets.Event
 {
-    // A listed Act 6 raid team as seen by a player outside it, answering rd 6 with the leader's name.
+    // A listed raid team as seen by a player outside it, answering rd 6 with the leader's name.
     [PacketHeader("rdlstv", Scope.InGame)]
     public class RdlstvPacket : PacketBase
     {

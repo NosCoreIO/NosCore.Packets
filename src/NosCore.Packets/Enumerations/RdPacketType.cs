@@ -11,6 +11,9 @@ namespace NosCore.Packets.Enumerations
         Join = 1,
         Leave = 2,
         Kick = 3,
-        Disband = 4
+        Disband = 4,
+
+        // Clicking a team on the raid board, answered with rdlstv.
+        ShowListedTeam = 6
     }
 }

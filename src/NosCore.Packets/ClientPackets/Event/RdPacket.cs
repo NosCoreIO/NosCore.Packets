@@ -15,10 +15,17 @@ namespace NosCore.Packets.ClientPackets.Event
         [PacketIndex(0)]
         public RdPacketType Type { get; set; }
 
-        [PacketIndex(1)]
-        public long CharacterId { get; set; }
+        [PacketIndex(1, IsOptional = true)]
+        [PacketAbsentWhen(nameof(Type), RdPacketType.ShowListedTeam)]
+        public long? CharacterId { get; set; }
 
-        [PacketIndex(2)]
+        [PacketIndex(2, IsOptional = true)]
+        [PacketAbsentWhen(nameof(Type), RdPacketType.ShowListedTeam)]
         public short? Parameter { get; set; }
+
+        // The leader of the team picked on the raid board.
+        [PacketIndex(3, IsOptional = true)]
+        [PacketPresentWhen(nameof(Type), RdPacketType.ShowListedTeam)]
+        public string? LeaderName { get; set; }
     }
 }
