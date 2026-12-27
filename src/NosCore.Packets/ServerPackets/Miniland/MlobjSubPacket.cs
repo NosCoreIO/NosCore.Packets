@@ -32,7 +32,7 @@ namespace NosCore.Packets.ServerPackets.Miniland
         [PacketIndex(6)]
         public bool IsSwitchedOn { get; set; }
 
-        // Draws "In use" or "Not used" in the tooltip.
+        // 1 on a mall object that has been placed, 0 on a warehouse without that flag.
         [PacketIndex(7)]
         public bool IsInUse { get; set; }
     }
