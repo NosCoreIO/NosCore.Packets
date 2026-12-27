@@ -85,7 +85,7 @@ namespace NosCore.Packets.ClientPackets.Shops
                 yield break;
             }
 
-            if (MaterialFlag is not (null or "-1" or "0" or "1"))
+            if (MaterialFlag is not (null or "" or "-1" or "0" or "1"))
             {
                 yield return new ValidationResult("Invalid production material choice.");
             }
@@ -95,7 +95,7 @@ namespace NosCore.Packets.ClientPackets.Shops
                 yield return new ValidationResult("Invalid production pocket.");
             }
 
-            if (CookingStationId == null && OptionOrStationId != (long)Option)
+            if (CookingStationId == null && OptionOrStationId != -1 && OptionOrStationId != (long)Option)
             {
                 yield return new ValidationResult("Invalid production option.");
             }

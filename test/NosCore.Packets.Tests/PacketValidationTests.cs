@@ -103,6 +103,7 @@ namespace NosCore.Packets.Tests
 
         [TestMethod]
         [DataRow("pdtse 1 2288 -200")]
+        [DataRow("pdtse 0 2288 -200 ")]
         [DataRow("pdtse 0 2288 -200 1")]
         [DataRow("pdtse 0 2288 -200 -1")]
         [DataRow("pdtse 0 2288 -200 -1 1")]
@@ -155,6 +156,19 @@ namespace NosCore.Packets.Tests
             Assert.AreEqual(PdtseOption.KeepOptions, request.Option);
             Assert.IsFalse(Deserializer.Deserialize("pdtse 0 4449 0 5 3").IsValid);
             Assert.IsFalse(Deserializer.Deserialize("pdtse 0 4449 -201").IsValid);
+        }
+
+        [TestMethod]
+        [DataRow("pdtse 0 4449 0 5 KeepOptions ", PdtseOption.KeepOptions, null)]
+        [DataRow("pdtse 0 4449 0 5 KeepOptions   ", PdtseOption.KeepOptions, null)]
+        [DataRow("pdtse 0 1012 -1 -1 -1 0", PdtseOption.None, false)]
+        [DataRow("pdtse 0 1012 -1 -1 -1", PdtseOption.None, null)]
+        public void EquipmentAllowsAnAbsentOptionOrMaterialChoice(string line, PdtseOption option, bool? limited)
+        {
+            var request = (PdtsePacket)Deserializer.Deserialize(line);
+            Assert.IsTrue(request.IsValid, line);
+            Assert.AreEqual(option, request.Option);
+            Assert.AreEqual(limited, request.UseLimitedMaterials);
         }
 
         [TestMethod]
