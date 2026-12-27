@@ -102,7 +102,7 @@ fhis_cts
 fins 1 900002
 fishopen
 fmg 1 900002
-fopt 0 1	NosCore#5401
+fopt 0 1
 frank_cts 0
 frank_cts 2
 frank_cts 3
