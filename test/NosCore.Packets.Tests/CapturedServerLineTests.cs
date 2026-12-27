@@ -249,6 +249,25 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
+        public void TheCookingBarNamesTheStationAndRecipe()
+        {
+            Assert.AreEqual("pdtse 0 2288 -200", Serializer.Serialize(new ClientPackets.Shops.PdtsePacket
+            {
+                Type = PdtsePacketType.Produce, VNum = 2288, PocketOrMarker = ClientPackets.Shops.PdtsePacket.CookingMarker
+            }));
+            Assert.AreEqual("pdtse 0 1012 -1 -1 0 1", Serializer.Serialize(new ClientPackets.Shops.PdtsePacket
+            {
+                Type = PdtsePacketType.Produce, VNum = 1012, UseLimitedMaterials = true
+            }));
+            Assert.AreEqual("delay 3000 6 #pdtse^0^2288^0^0^1234567^0", Serializer.Serialize(new DelayPacket
+            {
+                Delay = 3000,
+                Type = DelayPacketType.Cooking,
+                Packet = ClientPackets.Shops.PdtsePacket.FinishCooking(2288, 1234567)
+            }));
+        }
+
+        [TestMethod]
         public void AnItemUseLeftWithoutParameterIsWrittenWithout()
         {
             Assert.AreEqual("delay 5000 7 #u_i^1^14882169^2^2^4", Serializer.Serialize(new DelayPacket

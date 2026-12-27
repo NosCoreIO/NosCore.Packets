@@ -80,6 +80,32 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
+        public void CookingStartsWithTheListMarkerAndEndsWithTheStationId()
+        {
+            var start = (PdtsePacket)Deserializer.Deserialize("pdtse 0 2288 -200");
+            Assert.IsTrue(start.IsValid);
+            Assert.IsTrue(start.StartsCooking);
+            Assert.IsNull(start.EquipmentPocket);
+            Assert.IsNull(start.CookingStationId);
+
+            var finish = (PdtsePacket)Deserializer.Deserialize("#pdtse^0^2288^0^0^1234567^0");
+            Assert.IsTrue(finish.IsValid);
+            Assert.IsFalse(finish.StartsCooking);
+            Assert.AreEqual(1234567L, finish.CookingStationId);
+            Assert.AreEqual((short)2288, finish.VNum);
+        }
+
+        [TestMethod]
+        public void AStationCanHaveTheSameNumberAsAProductionButton()
+        {
+            var request = (PdtsePacket)Deserializer.Deserialize("pdtse 0 2288 0 0 1 0");
+            Assert.AreEqual(1L, request.CookingStationId);
+            Assert.AreEqual(PdtseOption.KeepOptions, request.Option);
+            Assert.IsFalse(Deserializer.Deserialize("pdtse 0 4449 0 5 3").IsValid);
+            Assert.IsFalse(Deserializer.Deserialize("pdtse 0 4449 -201").IsValid);
+        }
+
+        [TestMethod]
         public void AProductionRequestNamesThePieceOfEquipmentPutInTheWindow()
         {
             var sword = (PdtsePacket)Deserializer.Deserialize("pdtse 0 1012 0 7 0 0");
