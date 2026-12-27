@@ -44,6 +44,7 @@ namespace NosCore.Packets.Enumerations
         CarveRunePremiumFortune = 84,
         UpgradeTattooProtected = 85,
         CarveRuneFortune = 86,
+        UpgradeSpDragonProtected = 90,
         CarveRunePremium = 91,
         UpgradeFairy = 95,
         EnchantFairy = 96,
