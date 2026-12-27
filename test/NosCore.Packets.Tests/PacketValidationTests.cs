@@ -121,6 +121,23 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
+        [DataRow("1 ", true)]
+        [DataRow("0  ", false)]
+        [DataRow("-1 ", null)]
+        public void EquipmentAllowsTrailingSpacesAfterTheMaterialChoice(string flag, bool? expected)
+        {
+            var request = (PdtsePacket)Deserializer.Deserialize($"pdtse 0 4449 0 5 KeepOptions {flag}");
+            Assert.IsTrue(request.IsValid);
+            Assert.AreEqual(expected, request.UseLimitedMaterials);
+        }
+
+        [TestMethod]
+        public void EquipmentRejectsAnotherFieldAfterTheMaterialChoice()
+        {
+            Assert.IsFalse(Deserializer.Deserialize("pdtse 0 4449 0 5 KeepOptions 1 0 ").IsValid);
+        }
+
+        [TestMethod]
         public void EquipmentStillAcceptsPocketAndButtonNames()
         {
             var request = (PdtsePacket)Deserializer.Deserialize("pdtse 0 4449 Equipment 5 KeepOptions 0");

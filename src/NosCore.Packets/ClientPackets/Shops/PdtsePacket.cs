@@ -36,7 +36,7 @@ namespace NosCore.Packets.ClientPackets.Shops
 
         // A nullable Boolean would read a trailing -1 as absent and any other non-1 token as false.
         [PacketIndex(5, IsOptional = true)]
-        public string? MaterialFlag { get; set; }
+        public string? MaterialFlag { get; set => field = value?.TrimEnd(); }
 
         public bool? UseLimitedMaterials
         {
