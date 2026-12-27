@@ -100,6 +100,15 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
+        [DataRow("pdtse 0 4449 0 5 0", PdtseOption.None)]
+        [DataRow("pdtse 0 4449 0 5 1", PdtseOption.KeepOptions)]
+        [DataRow("pdtse 0 4449 0 5 2", PdtseOption.RandomOptions)]
+        public void AProductionRequestTellsWhatBecomesOfTheOptions(string line, PdtseOption option)
+        {
+            Assert.AreEqual(option, ((PdtsePacket)Deserializer.Deserialize(line)).Option);
+        }
+
+        [TestMethod]
         public void TheTitleWindowTellsVisibilityFromEffect()
         {
             Assert.AreEqual(TitEqPacketType.ToggleVisibility, ((TitEqPacket)Deserializer.Deserialize("tit_eq 1 9300")).Mode);
