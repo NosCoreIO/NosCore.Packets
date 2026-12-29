@@ -1186,10 +1186,23 @@ namespace NosCore.Packets
         private static bool IsAbsentOptional(PacketField field, string value) =>
             value.Length == 0 && field.Underlying != null;
 
-        private static object? DeserializeDefault(PacketField field, string value) =>
-            (value == "-1" && !field.Type.IsPrimitive) || IsAbsentOptional(field, value)
-                ? field.Default
-                : TryConvert(value, field.Underlying ?? field.Type, out var converted) ? converted : new Unreadable(field);
+        private static object? DeserializeDefault(PacketField field, string value)
+        {
+            if ((value == "-1" && !field.Type.IsPrimitive) || IsAbsentOptional(field, value))
+            {
+                return field.Default;
+            }
+
+            var type = field.Underlying ?? field.Type;
+            if (TryConvert(value, type, out var converted))
+            {
+                return converted;
+            }
+
+            return field.Index.EnumNames is { IsEnum: true } names && Enum.IsDefined(names, value)
+                ? Convert.ChangeType(Enum.Parse(names, value), type, CultureInfo.InvariantCulture)
+                : new Unreadable(field);
+        }
 
         private static bool Fits(long value, Type type) => Type.GetTypeCode(type) switch
         {

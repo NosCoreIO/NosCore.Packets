@@ -73,6 +73,7 @@ namespace NosCore.Packets.Tests
         [DataRow("wopen  28 9 1361 0")]
         [DataRow("wopen 32 1 142")]
         [DataRow("m_list 2 1002 1003 1004 1006 1007 1009 1010 180 181 2127 2178 1242 1243 1244 2504 2505 5849 1014 -100")]
+        [DataRow("m_list 2 2290 2288 2289 -200")]
         [DataRow("m_list 3 10 1011 40 2029 20 2097 20 2193 3 2195 3 0")]
         [DataRow("gbex  0 4397795 6 168000")]
         public void ATracedLineReadsBackUnchanged(string line)

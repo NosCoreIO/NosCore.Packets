@@ -80,6 +80,124 @@ namespace NosCore.Packets.Tests
         }
 
         [TestMethod]
+        public void CookingStartsWithTheListMarkerAndEndsWithTheStationId()
+        {
+            var preview = (PdtsePacket)Deserializer.Deserialize("pdtse 1 2288");
+            Assert.IsTrue(preview.IsValid);
+            Assert.AreEqual(PdtsePacketType.ShowRecipe, preview.Type);
+            Assert.IsFalse(preview.StartsCooking);
+            Assert.IsNull(preview.CookingStationId);
+
+            var start = (PdtsePacket)Deserializer.Deserialize("pdtse 0 2288 -200");
+            Assert.IsTrue(start.IsValid);
+            Assert.IsTrue(start.StartsCooking);
+            Assert.IsNull(start.EquipmentPocket);
+            Assert.IsNull(start.CookingStationId);
+
+            var finish = (PdtsePacket)Deserializer.Deserialize("#pdtse^0^2288^0^0^1234567^0");
+            Assert.IsTrue(finish.IsValid);
+            Assert.IsFalse(finish.StartsCooking);
+            Assert.AreEqual(1234567L, finish.CookingStationId);
+            Assert.AreEqual((short)2288, finish.VNum);
+        }
+
+        [TestMethod]
+        [DataRow("pdtse 1 2288 -200")]
+        [DataRow("pdtse 0 2288 -200 ")]
+        [DataRow("pdtse 0 2288 -200 1")]
+        [DataRow("pdtse 0 2288 -200 -1")]
+        [DataRow("pdtse 0 2288 -200 -1 1")]
+        [DataRow("pdtse 0 2288 -200  1")]
+        [DataRow("pdtse 0 2288 0 0 1234567")]
+        [DataRow("pdtse 0 2288 0 0 1234567 invalid")]
+        [DataRow("pdtse 0 2288 0 0 1234567 2")]
+        [DataRow("pdtse 0 2288 0 0 1234567 0 1")]
+        [DataRow("pdtse 0 2288 0 0 1234567 1")]
+        [DataRow("pdtse 0 2288 0 1 1234567 0")]
+        [DataRow("pdtse 0 2288 1 0 1234567 0")]
+        [DataRow("pdtse 0 2288 0 0 -2 0")]
+        public void OnlyTheCookingShapesAcceptTheMarkerOrStationId(string line)
+        {
+            Assert.IsFalse(Deserializer.Deserialize(line).IsValid, line);
+        }
+
+        [TestMethod]
+        [DataRow("1 ", true)]
+        [DataRow("0  ", false)]
+        [DataRow("-1 ", null)]
+        public void EquipmentAllowsTrailingSpacesAfterTheMaterialChoice(string flag, bool? expected)
+        {
+            var request = (PdtsePacket)Deserializer.Deserialize($"pdtse 0 4449 0 5 KeepOptions {flag}");
+            Assert.IsTrue(request.IsValid);
+            Assert.AreEqual(expected, request.UseLimitedMaterials);
+        }
+
+        [TestMethod]
+        public void EquipmentRejectsAnotherFieldAfterTheMaterialChoice()
+        {
+            Assert.IsFalse(Deserializer.Deserialize("pdtse 0 4449 0 5 KeepOptions 1 0 ").IsValid);
+        }
+
+        [TestMethod]
+        [DataRow(83)]
+        [DataRow(256)]
+        public void EquipmentRejectsAnUndefinedPocket(int pocket)
+        {
+            var request = (PdtsePacket)Deserializer.Deserialize($"pdtse 0 4449 {pocket} 5 1 0");
+            Assert.IsFalse(request.IsValid);
+            Assert.IsNull(request.EquipmentPocket);
+        }
+
+        [TestMethod]
+        public void AButtonNameCannotReplaceTheEquipmentSlot()
+        {
+            Assert.ThrowsExactly<ArgumentException>(() => Deserializer.Deserialize("pdtse 0 4449 0 KeepOptions 0"));
+        }
+
+        [TestMethod]
+        public void EquipmentStillAcceptsPocketAndButtonNames()
+        {
+            var request = (PdtsePacket)Deserializer.Deserialize("pdtse 0 4449 Equipment 5 KeepOptions 0");
+            Assert.IsTrue(request.IsValid);
+            Assert.AreEqual(PocketType.Equipment, request.EquipmentPocket);
+            Assert.AreEqual(PdtseOption.KeepOptions, request.Option);
+            Assert.IsNull(request.CookingStationId);
+        }
+
+        [TestMethod]
+        public void CombinedButtonNamesCannotStandInForAStationId()
+        {
+            Assert.ThrowsExactly<ArgumentException>(() => Deserializer.Deserialize("pdtse 0 2288 0 0 KeepOptions,RandomOptions 0"));
+
+            var request = (PdtsePacket)Deserializer.Deserialize("pdtse 0 2288 0 0 3 0");
+            Assert.IsTrue(request.IsValid);
+            Assert.AreEqual(3L, request.CookingStationId);
+        }
+
+        [TestMethod]
+        public void AStationCanHaveTheSameNumberAsAProductionButton()
+        {
+            var request = (PdtsePacket)Deserializer.Deserialize("pdtse 0 2288 0 0 1 0");
+            Assert.AreEqual(1L, request.CookingStationId);
+            Assert.AreEqual(PdtseOption.KeepOptions, request.Option);
+            Assert.IsFalse(Deserializer.Deserialize("pdtse 0 4449 0 5 3").IsValid);
+            Assert.IsFalse(Deserializer.Deserialize("pdtse 0 4449 -201").IsValid);
+        }
+
+        [TestMethod]
+        [DataRow("pdtse 0 4449 0 5 KeepOptions ", PdtseOption.KeepOptions, null)]
+        [DataRow("pdtse 0 4449 0 5 KeepOptions   ", PdtseOption.KeepOptions, null)]
+        [DataRow("pdtse 0 1012 -1 -1 -1 0", PdtseOption.None, false)]
+        [DataRow("pdtse 0 1012 -1 -1 -1", PdtseOption.None, null)]
+        public void EquipmentAllowsAnAbsentOptionOrMaterialChoice(string line, PdtseOption option, bool? limited)
+        {
+            var request = (PdtsePacket)Deserializer.Deserialize(line);
+            Assert.IsTrue(request.IsValid, line);
+            Assert.AreEqual(option, request.Option);
+            Assert.AreEqual(limited, request.UseLimitedMaterials);
+        }
+
+        [TestMethod]
         public void AProductionRequestNamesThePieceOfEquipmentPutInTheWindow()
         {
             var sword = (PdtsePacket)Deserializer.Deserialize("pdtse 0 1012 0 7 0 0");

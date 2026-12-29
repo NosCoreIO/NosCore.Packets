@@ -198,7 +198,7 @@ namespace NosCore.Packets.Generator
 
                 var written = Property(field.Name, field.Index, field.Type, Access(type, field.Property), maxIndex, ownSeparator,
                     escapeSeparator, isFromList);
-                if (field.Index.IsOptional && Condition(type, field.Property) is { } condition)
+                if (Condition(type, field.Property) is { } condition)
                 {
                     written = $"{condition} ? {written} : null";
                 }
